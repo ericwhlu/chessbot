@@ -17,6 +17,7 @@ from flask import Flask,jsonify,request,send_from_directory,session,g
 from .game import Game,matrix_of,evaluate
 from .render import Scene,render,png_bytes,warm_renderer
 from .vision import Detector,annotate
+from .physical import PaperBoardDetector
 from .engine import suggest,engine_path
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -38,6 +39,8 @@ def create_app():
                       SESSION_COOKIE_SAMESITE='Lax',
                       SESSION_COOKIE_SECURE=os.environ.get('CHESSMATE_HTTPS')=='1')
     detector=Detector(); warm_renderer()
+    physical_detector = PaperBoardDetector()
+    physical_lock = threading.Lock()
     visitors=OrderedDict(); registry_lock=threading.RLock()
     work_slots=threading.BoundedSemaphore(2)
 
@@ -45,12 +48,14 @@ def create_app():
     def identify_visitor():
         if not request.path.startswith('/api/'):
             return
-        if request.method=='POST' and not isinstance(request.get_json(),dict):
-            raise ValueError('Expected a JSON object')
-        if request.path in ('/api/frame','/api/action-frame','/api/detect'):
+        if request.path in ('/api/frame','/api/action-frame','/api/detect','/api/physical-scan'):
             if not work_slots.acquire(blocking=False):
                 return jsonify(error='The demo is busy. Please try again in a moment.'),503
             g.has_work_slot=True
+        if request.path == '/api/physical-scan':
+            return
+        if request.method=='POST' and not isinstance(request.get_json(),dict):
+            raise ValueError('Expected a JSON object')
         now=time.monotonic()
         with registry_lock:
             for key in list(visitors):
@@ -96,6 +101,31 @@ def create_app():
 
     @app.get('/')
     def index(): return send_from_directory(ROOT/'static','index.html')
+
+    @app.get('/camera')
+    def camera_page():
+        return send_from_directory(ROOT/'static', 'camera.html')
+
+    @app.post('/api/physical-scan')
+    def physical_scan():
+        if request.mimetype != 'image/png':
+            return jsonify(error='Send a PNG image.'), 415
+        raw = request.get_data(cache=False)
+        if len(raw) < 33 or raw[:16] != b'\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR':
+            raise ValueError('Invalid PNG image.')
+        width, height = struct.unpack('>II', raw[16:24])
+        if min(width, height) < 128 or max(width, height) > 4096 or width * height > 2500000:
+            raise ValueError('Image dimensions outside the supported range. Use the camera page to resize.')
+        try:
+            frame = cv2.imdecode(np.frombuffer(raw, np.uint8), cv2.IMREAD_COLOR | cv2.IMREAD_IGNORE_ORIENTATION)
+        except cv2.error as error:
+            raise ValueError('Could not read this PNG.') from error
+        if frame is None or frame.shape[:2] != (height, width):
+            raise ValueError('Could not read this PNG.')
+        with physical_lock:
+            result, annotated, _ = physical_detector.detect(frame)
+        encoded = png_bytes(cv2.cvtColor(annotated, cv2.COLOR_BGR2RGB))
+        return jsonify(**result, debug_image='data:image/png;base64,' + base64.b64encode(encoded).decode())
 
     @app.get('/healthz')
     def health(): return jsonify(status='ok',app='Chessmate')

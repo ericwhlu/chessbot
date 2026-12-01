@@ -4,7 +4,7 @@ A runnable perception demo for the Duke chess robotics project. It renders solid
 
 ![Starting board with Fusion bases](artifacts/initial.png)
 
-## Previously deployed demo
+## Live demo
 
 **[Open Chessmate](https://chessmate-duke-robotics.onrender.com)** — hosted on Render. Friends can use it with your Mac turned off; each browser receives an independent board. The free service can take 50 seconds or more to wake after inactivity, and board state is ephemeral.
 
@@ -52,7 +52,9 @@ Free edits clear castling rights, en passant rights, and move history. Set the s
 
 ## Read the physical lab board
 
-Mount the webcam above the flat printed board and frame all 12 columns, including the four AprilTag 36h11 markers. With the project environment active, close any camera preview, then run:
+Open the [physical board scanner](https://chessmate-duke-robotics.onrender.com/camera) on the computer connected to the webcam. Choose **Start camera**, select the Logitech if needed, and click **Scan this frame**. **Open photo** also accepts a saved board image. Only the selected frame is sent to the service. The annotated view and downloadable report include square labels, slot occupancy, and any review warnings.
+
+For local scans, mount the webcam above the flat printed board and frame all 12 columns, including the four AprilTag 36h11 markers. With the project environment active, close any camera preview, then run:
 
 ```bash
 python -m chess_vision.camera --camera 0
@@ -65,6 +67,10 @@ Replay a saved frame through the same detector:
 ```bash
 python -m chess_vision.camera --image ~/pawn-e4.png
 ```
+
+The local webcam command compares three consecutive frames and asks for a retry if their placements or slot states disagree. The browser and saved-file modes read one frame per scan. A review result is a tentative placement. Inspect the listed square or slot in the annotated view and rescan after clearing it. Missing or misplaced tags, poor checkerboard contrast, and a cropped layout can prevent a scan entirely.
+
+Repeat the optical regression with your original images using `PYTHONPATH=. python tests/physical_replay.py --empty EMPTY.png --pawn PAWN_E4.png --lineup SIX_PIECES.png`. The expected lineup is king through bishop on b4–g4 in the supplied order K, Q, N, P, R, B. The test checks the three original frames and six transformations of each, including reduced resolution and changed brightness. These transformations reuse the same three layouts.
 
 The scan requires all four tags and the full footprint in view. It recognizes the orange prints as one side, using uppercase FEN letters. Capture slots report orange occupancy. For a two-color set, the second filament needs its own segmentation and validation. The command reads the camera and saves local results.
 

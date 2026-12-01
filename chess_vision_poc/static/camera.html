@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Board scanner · Chessmate</title>
+<link rel="stylesheet" href="/static/style.css"><link rel="stylesheet" href="/static/camera.css"><script src="/static/camera.js" defer></script></head>
+<body><header><div class="brand"><span class="brand-icon">♞</span><div><strong>CHESSMATE</strong><small>DUKE ROBOTICS</small></div></div><a href="/" class="local">Interactive board →</a></header>
+<main><h1>Physical board scanner</h1><p>Frame all four corner tags and keep hands clear. Scan an orange set from your camera or a board photo.</p>
+<div class="workspace scanner">
+<section class="panel"><h2>Camera or photo</h2>
+<div class="controls"><button id="start" type="button">Start camera</button><label class="upload">Open photo<input id="file" type="file" accept="image/png,image/jpeg,image/webp"></label></div>
+<div id="live" hidden><label>Camera <select id="devices"></select></label><video id="video" autoplay muted playsinline></video><button class="primary" id="scan" disabled>Scan this frame</button></div>
+<p class="hint">A scan sends one image to Chessmate for processing. The server does not save the image.</p></section>
+<section class="panel"><h2>Scan result</h2><p id="status" role="status">Waiting for a board image.</p>
+<div id="result" hidden><img id="annotated" alt="Top-down camera scan with piece and capture-slot labels">
+<ul id="warnings"></ul><h3>Piece placement</h3><code id="placement"></code>
+<p class="hint">Uppercase symbols represent orange pieces. The scanner reads one filament color.</p>
+<h3>Capture slots</h3><p id="slots"></p><p class="hint">The four corner tags occupy reserved slots. A + marks an occupied slot and a ? marks one to check.</p>
+<button id="save">Download scan report</button></div></section></div>
+</main></body></html>

@@ -54,13 +54,26 @@ def placement_fen(matrix):
     return '/'.join(ranks)
 
 
+def centered_feature(vector):
+    image = vector.reshape(32, 32)
+    moments = cv2.moments(image)
+    if moments['m00'] == 0:
+        return vector
+    dx = 15.5 - moments['m10'] / moments['m00']
+    dy = 15.5 - moments['m01'] / moments['m00']
+    return cv2.warpAffine(image, np.float32([[1, 0, dx], [0, 1, dy]]), (32, 32)).ravel()
+
+
 class Detector:
-    def __init__(self,path=MODEL):
+    def __init__(self,path=MODEL, *, center_silhouettes=False):
         if not Path(path).exists():
             raise FileNotFoundError('Build the synthetic template model: python -m chess_vision.train')
         with np.load(path,allow_pickle=False) as data:
             self.templates = data['features'].astype(np.float32)
             self.labels = data['labels']
+        self.center_silhouettes = center_silhouettes
+        if center_silhouettes:
+            self.templates = np.stack([centered_feature(f) for f in self.templates])
         self.mass = self.templates.sum(1)
         self.kinds = np.array(list('PNBRQK'))
 
@@ -78,6 +91,8 @@ class Detector:
                 symbol='.'; similarity=1.; margin=1.; confidence=1.
                 if occupied>70:
                     f=feature(white if white_count>black_count else black)
+                    if self.center_silhouettes:
+                        f = centered_feature(f)
                     intersection=np.minimum(self.templates,f).sum(1)
                     scores=intersection/(self.mass+f.sum()-intersection+1e-6)
                     class_scores=np.array([scores[self.labels==k].max() for k in self.kinds])

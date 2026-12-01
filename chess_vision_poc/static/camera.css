@@ -1,0 +1,15 @@
+.scanner {margin-top:24px}
+.scanner .panel {padding:24px;min-width:0}
+.scanner h2 {margin:0 0 16px}
+.scanner h3 {font-size:15px;margin:18px 0 8px}
+.controls {display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.upload {position:relative;overflow:hidden;display:inline-block;border:1px solid var(--line);border-radius:7px;cursor:pointer;padding:10px 16px}
+.upload:focus-within {outline:2px solid var(--mint)}
+.upload input {position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+#live {margin-top:18px}
+#live label {display:block}
+.scanner video,.scanner img {display:block;width:100%;height:auto;border-radius:5px;margin:12px 0}
+#placement {display:block;overflow-wrap:anywhere}
+#warnings {padding-left:20px;color:#f6c389}
+.scanner .hint {font-size:12px;margin-top:14px}
+a.local {color:var(--mint);text-decoration:none}
