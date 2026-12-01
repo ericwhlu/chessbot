@@ -50,6 +50,24 @@ In Play mode, python-chess validates moves, captures, castling, en passant, and 
 
 Free edits clear castling rights, en passant rights, and move history. Set the side to move in Edit. To specify complete metadata, load a full FEN in Edit and then switch to Play. Invalid edited configurations remain available for perception experiments, but cannot enter Play or Stockfish analysis.
 
+## Read the physical lab board
+
+Mount the webcam above the flat printed board and frame all 12 columns, including the four AprilTag 36h11 markers. With the project environment active, close any camera preview, then run:
+
+```bash
+python -m chess_vision.camera --camera 0
+```
+
+Press **Enter** once the board is still and clear of hands. The command reports the center 8×8 placement FEN and the occupied capture slots. Slot names use `L2`, `L1`, `R1`, or `R2` and a rank from 1 to 8. The four tag cells are reserved. Each valid scan saves the raw frame, annotated 12×8 board, orange mask, and JSON in `~/chessmate-camera-results`.
+
+Replay a saved frame through the same detector:
+
+```bash
+python -m chess_vision.camera --image ~/pawn-e4.png
+```
+
+The scan requires all four tags and the full footprint in view. It recognizes the orange prints as one side, using uppercase FEN letters. Capture slots report orange occupancy. For a two-color set, the second filament needs its own segmentation and validation. The command reads the camera and saves local results.
+
 ## Physical geometry
 
 The base outlines and plate height use Eric’s [Fusion STEP measurements](../models/chessbot/meshes) on a 50 mm square. The grip and upper pieces use the demo geometry. The Fusion [top-view renders](../models/chessbot/renders) are held out of fitting. The regression check segments their silhouettes, scales them to the CAD widths, and tests all six in both synthetic piece colors.
@@ -194,7 +212,7 @@ The engine receives the **detected** piece-placement FEN plus maintained turn, c
 
 An independent caller can use `Detector().detect(rgb_image, calibration)` without starting the app or constructing a game. Row 0 is rank 8; row 7 is rank 1. Columns are a through h. Symbols are `PNBRQK`, lowercase equivalents, and `.` for empty squares. `placement_fen` contains only the piece-placement field, not inferred game metadata.
 
-Next work for a physical prototype: calibrate the real camera, model lens distortion, collect labeled images of printed pieces, replace or adapt material segmentation, and evaluate occlusion on real scenes. A learned image classifier could replace `vision.py` while preserving its pixel/calibration-only interface. ROS, Kinova control, grasp planning, automatic move execution, and real-camera recognition remain outside this delivered PoC.
+The physical camera runner uses AprilTags to locate the printed board and the existing template matcher to classify orange silhouettes. Lens calibration, two-color recognition, and validation across lighting, rotations, occlusion, and crowded positions remain next steps.
 
 ## Primary references
 
