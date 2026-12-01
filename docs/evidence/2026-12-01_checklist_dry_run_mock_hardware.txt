@@ -1,0 +1,316 @@
+Dry run of docs/real_arm_first_session.md, 2026-12-01
+=====================================================
+
+Where: a Mac (Apple Silicon), image chessbot-jazzy-moveit (docker/jazzy-moveit/Dockerfile), the
+repository mounted read-only at /chessbot, branch feature/integration @ 0b969a7 plus the
+uncommitted checklist. chess_brain and chessbot_sim_ros were built under /tmp/ws in the container.
+
+What: every command of the checklist except the bring-up of the real arm (step 2's two launch
+lines), against `ros2 launch chess_brain mock_gen3_lite.launch.py`: the Gen3 Lite on ros2_control
+mock hardware with MoveIt, no simulation clock, which is the code path of the real arm. For the
+camera steps a stand-in camera published frames rendered by the MuJoCo simulation on
+/camera/image_raw and /camera/camera_info; after about a minute the simulated human played e2e4.
+
+What this does not show: mock hardware has no physics and nothing to grip. A finger always ends
+where it was told to go, so every reading is the commanded value (0.80 after closing) and with the
+grasp check on every grasp is a miss. The stand-in camera's board has 50 mm squares and Hao's
+rendered pieces; no real camera, tag print or printed piece was involved. The stand-in camera does
+not see what the mock arm does, hence the arm_mismatch at the end of step 15.
+
+The scripts that ran this are not in the repository. Lines beginning with ##### are theirs; the
+seconds after "sent id" are the time until arm_done. The Settings lines are left out.
+
+Result: all steps did what the checklist says. Two things were found on the way and are in the
+checklist: `ros2 run ... -p detector_config:='{...}'` is refused by rcl (the JSON has to be wrapped
+as a YAML string), and with park:=retract the arm still waited at WORK from start-up until its
+first move. That was changed the same day (start-up now goes to the parking pose); the run with
+the change is the last section of this file. Parts 1 and 2 below are from before the change.
+
+====================================================================================================
+Part 1: the arm (steps 2 to 11; the script ran the reach check of step 3 last)
+====================================================================================================
+colcon exit 0
+stockfish: /usr/games/stockfish
+python-chess 1.11.2
+move_group is up
+
+##### step 2: names
+name:
+- joint_1
+- joint_2
+- joint_3
+- joint_4
+- joint_5
+- joint_6
+- right_finger_bottom_joint
+position:
+- 0.0
+/gen3_lite_2f_gripper_controller/gripper_cmd
+
+##### step 4: gripper action
+Goal accepted with ID: d2e311f3ea744258be8863c8fec96db0
+
+Result:
+    position: 0.5
+effort: 0.0
+stalled: false
+reached_goal: true
+
+Goal finished with status: SUCCEEDED
+pymoveit2 GripperCommand max_effort lines: ['max_effort: float = 0.0,', '- `max_effort` - Max effort applied when closing', 'max_effort = finite_float(max_effort, "max_effort")', 'self.__max_effort = max_effort']
+
+##### step 5: 50 mm too high, travel_clearance 0.10
+[INFO] [arm_adapter]: arm_adapter ready: executor chess_brain.kinova_executor:pick_and_place; a1 at (0.472, -0.140, -0.0060), h8 at (0.192, 0.140, -0.0060); grip direction: auto; looking at the board before moving: off
+[INFO] [arm_adapter]: executor prepared: the arm is ready
+sent id 1
+  47 s
+[chess_kinova_arm]: action 1/1: a1 (0.472, -0.140) -> h1 (0.472, 0.140)
+[chess_kinova_arm]: a1: fingers closed at 0.80
+[arm_adapter]: arm_done: id 1 ok
+sent id 2
+  38 s
+[chess_kinova_arm]: a1: fingers closed at 0.80
+[chess_kinova_arm]: action 1/1: h8 (0.192, 0.140) -> a8 (0.192, -0.140)
+[chess_kinova_arm]: h8: fingers closed at 0.80
+[arm_adapter]: arm_done: id 2 ok
+
+##### step 6: true height, empty board
+[INFO] [arm_adapter]: arm_adapter ready: executor chess_brain.kinova_executor:pick_and_place; a1 at (0.472, -0.140, -0.0560), h8 at (0.192, 0.140, -0.0560); grip direction: auto; looking at the board before moving: off
+[INFO] [arm_adapter]: executor prepared: the arm is ready
+sent id 3
+  53 s
+[chess_kinova_arm]: action 1/1: a1 (0.472, -0.140) -> h1 (0.472, 0.140)
+[chess_kinova_arm]: a1: fingers closed at 0.80
+[arm_adapter]: arm_done: id 3 ok
+sent id 4
+  40 s
+[chess_kinova_arm]: a1: fingers closed at 0.80
+[chess_kinova_arm]: action 1/1: d8 (0.192, -0.020) -> e8 (0.192, 0.020)
+[chess_kinova_arm]: d8: fingers closed at 0.80
+[arm_adapter]: arm_done: id 4 ok
+##### step 7: one piece
+sent id 5
+  41 s
+[chess_kinova_arm]: d8: fingers closed at 0.80
+[chess_kinova_arm]: action 1/1: d5 (0.312, -0.020) -> d4 (0.352, -0.020)
+[chess_kinova_arm]: d5: fingers closed at 0.80
+[arm_adapter]: arm_done: id 5 ok
+
+##### step 8: between neighbours
+[INFO] [arm_adapter]: arm_adapter ready: executor chess_brain.kinova_executor:pick_and_place; a1 at (0.472, -0.140, -0.0560), h8 at (0.192, 0.140, -0.0560); grip direction: auto; looking at the board before moving: off
+[INFO] [arm_adapter]: executor prepared: the arm is ready
+sent id 6
+  42 s
+[chess_kinova_arm]: action 1/1: d4 (0.352, -0.020) -> d6 (0.272, -0.020); fingers open along 135 deg at the pick, 135 deg at the place
+[chess_kinova_arm]: d4: fingers closed at 0.80
+[arm_adapter]: arm_done: id 6 ok
+##### step 10: capture
+sent id 7
+  75 s
+[chess_kinova_arm]: d4: fingers closed at 0.80
+[chess_kinova_arm]: action 1/2: d5 (0.312, -0.020) -> DISCARD (0.352, -0.210); fingers open along 135 deg at the pick, 135 deg at the place
+[chess_kinova_arm]: d5: fingers closed at 0.80
+[chess_kinova_arm]: action 2/2: e4 (0.352, 0.020) -> d5 (0.312, -0.020); fingers open along 90 deg at the pick, 90 deg at the place
+[chess_kinova_arm]: e4: fingers closed at 0.80
+[arm_adapter]: arm_done: id 7 ok
+
+##### step 9: grasp check on (mock fingers always reach 0.8, so every grasp is a miss here)
+[INFO] [arm_adapter]: arm_adapter ready: executor chess_brain.kinova_executor:pick_and_place; a1 at (0.472, -0.140, -0.0560), h8 at (0.192, 0.140, -0.0560); grip direction: auto; looking at the board before moving: off
+[INFO] [arm_adapter]: executor prepared: the arm is ready
+sent id 8
+  25 s
+[chess_kinova_arm]: action 1/1: e5 (0.312, 0.020) -> e4 (0.352, 0.020)
+[arm_adapter]: arm_done: id 8 FAILED at action 0: grasp missed at e5: the fingers closed on nothing (reading 0.80); no piece was moved
+
+##### step 11: brain + operator
+[arm_adapter_node-3] [INFO] [arm_adapter]: arm_adapter ready: executor chess_brain.kinova_executor:pick_and_place; a1 at (0.472, -0.140, -0.0560), h8 at (0.192, 0.140, -0.0560); grip direction: auto; looking at the board before moving: off
+[arm_adapter_node-3] [INFO] [arm_adapter]: executor prepared: the arm is ready
+--- launch log
+[arm_adapter_node-3] [INFO] [arm_adapter]: arm_actions: id 810601 move e7e6 (1 action(s))
+[arm_adapter_node-3] [INFO] [chess_kinova_arm]: action 1/1: e7 (0.232, 0.020) -> e6 (0.272, 0.020); fingers open along 135 deg at the pick, 135 deg at the place
+[arm_adapter_node-3] [INFO] [chess_kinova_arm]: e7: fingers closed at 0.80
+[arm_adapter_node-3] [INFO] [arm_adapter]: arm_done: id 810601 ok
+--- operator console
+    (just Enter)        press the detect button: asks vision for one detection
+                        (publishes "button" on chessbot/detect_request)
+    start               start the game without waiting for the start position
+    reset               start a new game
+    retry               re-send the robot's move after an arm failure / retry the engine
+    move <uci>          answer status ambiguous_move: say which candidate was played (move e4d5)
+    <placement FEN>     act as vision yourself: publish this placement on
+                        chessbot/detected_fen (e.g. pasted from the detector's web demo)
+    help                show this text
+    quit                leave
+[brain] setup / setup - waiting for a stable detection of the start position (or cmd: start)   (white to move)
+[you] cmd: start
+[brain] wait_human / waiting_human   (white to move)
+[you] published placement rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR
+[brain] thinking / thinking   (black to move)
+[brain] executing / executing - e7e6   (black to move)
+[brain] wait_human / waiting_human - robot move done; waiting for a detection taken after the arm finished   (white to move)
+
+##### step 3: reach check
+[INFO] [chess_reach_check]: checking the board: a1 at (0.472, -0.140), h8 at (0.192, 0.140), surface z -0.0560; carrying at z 0.251, gripping at z 0.121 (end_effector_link in base_link); 30 places for
+  8  # # # # # # # #
+  7  # # # # # # # #
+  6  # # # # # # # #
+  5  # # # # # # # #
+  4  # # # # # # # #
+  3  # # # # # # # #
+  2  # # # # # # # #
+  1  # # # # # # # #
+     a b c d e f g h
+  squares fully reachable: 64 of 64
+  places for captured pieces, in the order they are filled (8 per column): ######## ######## ######## ######
+  room for all 30 captured pieces (a game can need 30)
+  off-board: SPARE_Q_B #  SPARE_Q_W #
+  by joint angles alone (no collision check): 64 of 64 squares
+  MoveIt and the kinematics agree on every location, at both heights
+reach_check took 193 s
+##### finished
+
+====================================================================================================
+Added after the review: step 6's pass 20 mm too high, with the shell variables of step 4, and the
+message for an open_position that the default missed_reading does not allow
+====================================================================================================
+##### step 6: 20 mm too high (surface_z -0.036, travel_clearance 0.13), with the GRIP variable
+[INFO] [arm_adapter]: arm_adapter ready: executor chess_brain.kinova_executor:pick_and_place; a1 at (0.472, -0.140, -0.0360), h8 at (0.192, 0.140, -0.0360); grip direction: auto; looking at the board before moving: off
+[INFO] [arm_adapter]: executor prepared: the arm is ready
+sent id 101
+[INFO] [chess_kinova_arm]: action 1/1: a1 (0.472, -0.140) -> h1 (0.472, 0.140)
+[INFO] [chess_kinova_arm]: a1: fingers closed at 0.80
+[INFO] [arm_adapter]: arm_done: id 101 ok
+
+##### what the node says when open_position 0.70 meets the default missed_reading 0.75
+[ERROR] [arm_adapter]: executor could not prepare: ValueError: kinova_executor settings: missed_reading must be more than 0.06 above open_position and at most 0.8 (it will try again on the first move)
+##### finished
+
+====================================================================================================
+Part 2: the camera (steps 13 to 15) with the stand-in camera
+====================================================================================================
+colcon exit 0
+move_group still running
+[INFO] [fake_camera]: publishing 1120x840 frames of the start position
+
+##### step 13: the camera's topics
+/camera/camera_info
+/camera/image_raw
+average rate: 1.808
+k:
+- 921.605887089316
+- 0.0
+- 559.5
+- 0.0
+- 921.605887089316
+- 419.5
+- 0.0
+- 0.0
+- 1.0
+
+##### step 14: the detector alone
+[INFO] [vision_adapter]: vision_adapter ready: detector chessbot_sim_ros.camera_detector:detect; output occupancy; images from '/camera/image_raw'; camera info from '/camera/camera_info'; detecting every 1s and on request
+lines 'detected_occupancy': 71; 'no detection published': 0
+  1 x  detected_occupancy (first_image): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+ 42 x  detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+ 28 x  detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e4 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [fake_camera]: the simulated human played e2e4
+
+##### step 15: a game with the camera (real-arm executor on mock hardware)
+[INFO] [fake_camera]: publishing 1120x840 frames of the start position
+the game started by itself from the camera's start position
+--- launch log, key lines
+[INFO] [vision_adapter]: vision_adapter ready: detector chessbot_sim_ros.camera_detector:detect; output occupancy; images from '/camera/image_raw'; camera info from '/camera/camera_info'; detecting every 1s and on request
+[INFO] [arm_adapter]: arm_adapter ready: executor chess_brain.kinova_executor:pick_and_place; a1 at (0.472, -0.140, -0.0560), h8 at (0.192, 0.140, -0.0560); grip direction: auto; looking at the board before moving: occupancy
+[INFO] [arm_adapter]: executor prepared: the arm is ready
+[INFO] [arm_adapter]: arm_actions: id 850301 move e7e5 (1 action(s))
+[INFO] [chess_kinova_arm]: action 1/1: e7 (0.232, 0.020) -> e5 (0.312, 0.020); fingers open along 135 deg at the pick, 135 deg at the place
+[INFO] [arm_adapter]: arm_done: id 850301 ok
+--- operator console
+[brain] setup / setup - waiting for a stable detection of the start position (or cmd: start)   (white to move)
+[brain] wait_human / waiting_human   (white to move)
+[brain] thinking / thinking   (black to move)
+[brain] executing / executing - e7e5   (black to move)
+[brain] wait_human / waiting_human - robot move done; waiting for a detection taken after the arm finished   (white to move)
+[brain] wait_human / arm_mismatch - squares now empty: e5; now occupied: e7 matches no legal move from rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR   (white to move)
+[INFO] [fake_camera]: the simulated human played e2e4
+##### finished
+
+====================================================================================================
+`ros2 run` with the detector's settings: one layer of quotes is refused, two are accepted
+====================================================================================================
+$ ros2 run chess_brain vision_adapter_node --ros-args ... -p detector_config:='{"tags": "/chessbot/chessbot_sim/tags.json", "square_size": 0.04}'
+rclpy._rclpy_pybind11.RCLError: failed to initialize rcl: Couldn't parse parameter override rule: '-p detector_config:={"tags": "/chessbot/chessbot_sim/tags.json", "square_size": 0.04}'. Error: Unknown YAML event, at ./src/parse.c:957, at ./src/rcl/arguments.c
+$ ros2 run chess_brain vision_adapter_node --ros-args -p output:=occupancy -p detector_config:="'{\"tags\": \"/chessbot/chessbot_sim/tags.json\", \"square_size\": 0.04}'"
+[INFO] [vision_adapter]: vision_adapter ready: NO DETECTOR (set -p detector:=package.module:function); output occupancy; images from 'chessbot/camera/image'; detecting on request
+
+====================================================================================================
+After the change to start-up (kinova_executor.PickPlace.prepare goes to the parking pose):
+default, park:=retract with moves from RETRACT, a second start from RETRACT, and step 15 again
+====================================================================================================
+Same container set-up, the workspace rebuilt from the changed source. The helper that printed the
+joint angles failed after section A and its error output is left out here.
+colcon exit 0
+move_group is up
+
+##### A. default (park work): start-up
+[INFO] [chess_kinova_arm]: arm ready at the WORK pose
+[INFO] [arm_adapter]: executor prepared: the arm is ready
+joints now: [0.4, 0.021, 2.27, -1.569, -0.841, 1.97]
+
+##### B. park:=retract: start-up from the WORK pose the arm was left in, then moves from RETRACT
+[INFO] [chess_kinova_arm]: arm ready at the RETRACT pose
+[INFO] [arm_adapter]: executor prepared: the arm is ready
+sent id 1
+  63 s
+[chess_kinova_arm]: action 1/1: a1 (0.472, -0.140) -> h1 (0.472, 0.140)
+[arm_adapter]: arm_done: id 1 ok
+sent id 2
+  50 s
+[chess_kinova_arm]: action 1/1: d8 (0.192, -0.020) -> e8 (0.192, 0.020)
+[arm_adapter]: arm_done: id 2 ok
+sent id 3
+  84 s
+[chess_kinova_arm]: action 1/2: d5 (0.312, -0.020) -> DISCARD (0.352, -0.210); fingers open along 135 deg at the pick, 135 deg at the place
+[chess_kinova_arm]: action 2/2: e4 (0.352, 0.020) -> d5 (0.312, -0.020); fingers open along 90 deg at the pick, 90 deg at the place
+[arm_adapter]: arm_done: id 3 ok
+planning / execution warnings in this run: 14
+
+##### C. second start with park:=retract, the arm already at RETRACT
+[INFO] [chess_kinova_arm]: arm ready at the RETRACT pose
+[INFO] [arm_adapter]: executor prepared: the arm is ready
+
+##### D. step 15 of the checklist again: camera, brain, park:=retract
+[INFO] [chess_kinova_arm]: arm ready at the RETRACT pose
+[INFO] [arm_adapter]: executor prepared: the arm is ready
+[INFO] [arm_adapter]: arm_actions: id 34601 move e7e6 (1 action(s))
+[INFO] [chess_kinova_arm]: action 1/1: e7 (0.232, 0.020) -> e6 (0.272, 0.020); fingers open along 135 deg at the pick, 135 deg at the place
+[INFO] [arm_adapter]: arm_done: id 34601 ok
+[brain] setup / setup - waiting for a stable detection of the start position (or cmd: start)   (white to move)
+[brain] wait_human / waiting_human   (white to move)
+[brain] thinking / thinking   (black to move)
+[brain] executing / executing - e7e6   (black to move)
+[brain] wait_human / waiting_human - robot move done; waiting for a detection taken after the arm finished   (white to move)
+[brain] wait_human / arm_mismatch - squares now empty: e6; now occupied: e7 matches no legal move from rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR   (white to move)
+##### finished
+
+The 14 warnings of section B are all from one carry, the captured piece from d5 to the first place
+for captured pieces: the straight line could not be planned with either turn of the gripper, and
+the arm then took a path of MoveIt's own choosing (arm_done ok). From the WORK pose the same
+capture was planned without a warning (Part 1 above, step 10). Lines of that carry:
+[INFO] [chess_kinova_arm]: action 1/2: d5 (0.312, -0.020) -> DISCARD (0.352, -0.210); fingers open along 135 deg at the pick, 135 deg at the place
+[WARN] [chess_kinova_arm]: Planning failed! Cartesian planner completed 0.1 of the trajectory, less than the threshold 0.999.
+[WARN] [chess_kinova_arm]: Planning attempt 1 of 3 for a straight-line motion to (0.352, -0.210, 0.251), tool yaw 45 deg failed.
+[WARN] [chess_kinova_arm]: Planning failed! Cartesian planner completed 0.1 of the trajectory, less than the threshold 0.999.
+[WARN] [chess_kinova_arm]: Planning attempt 2 of 3 for a straight-line motion to (0.352, -0.210, 0.251), tool yaw 45 deg failed.
+[WARN] [chess_kinova_arm]: Planning failed! Cartesian planner completed 0.1 of the trajectory, less than the threshold 0.999.
+[WARN] [chess_kinova_arm]: Planning attempt 3 of 3 for a straight-line motion to (0.352, -0.210, 0.251), tool yaw 45 deg failed.
+[ERROR] [chess_kinova_arm]: Could not plan or execute a straight-line motion to (0.352, -0.210, 0.251), tool yaw 45 deg.
+[WARN] [chess_kinova_arm]: Planning failed! Cartesian planner completed 0.6666666666666666 of the trajectory, less than the threshold 0.999.
+[WARN] [chess_kinova_arm]: Planning attempt 1 of 3 for a straight-line motion to (0.352, -0.210, 0.251), tool yaw -135 deg failed.
+[WARN] [chess_kinova_arm]: Planning failed! Cartesian planner completed 0.6666666666666666 of the trajectory, less than the threshold 0.999.
+[WARN] [chess_kinova_arm]: Planning attempt 2 of 3 for a straight-line motion to (0.352, -0.210, 0.251), tool yaw -135 deg failed.
+[WARN] [chess_kinova_arm]: Planning failed! Cartesian planner completed 0.6666666666666666 of the trajectory, less than the threshold 0.999.
+[WARN] [chess_kinova_arm]: Planning attempt 3 of 3 for a straight-line motion to (0.352, -0.210, 0.251), tool yaw -135 deg failed.
+[ERROR] [chess_kinova_arm]: Could not plan or execute a straight-line motion to (0.352, -0.210, 0.251), tool yaw -135 deg.
+[INFO] [chess_kinova_arm]: action 2/2: e4 (0.352, 0.020) -> d5 (0.312, -0.020); fingers open along 90 deg at the pick, 90 deg at the place
+[INFO] [arm_adapter]: arm_done: id 3 ok
