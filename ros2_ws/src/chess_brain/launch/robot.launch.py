@@ -75,7 +75,7 @@ KINOVA = {
     "open_position": ("0.5", float, "finger joint when open over the board (0 = fully open)"),
     "grasp_check": ("true", bool, "check every finger command against the measured position"),
     "missed_reading": ("0.75", float, "finger position at or above this after closing = no piece"),
-    "park": ("work", str, "where the arm waits between moves: work or retract"),
+    "park": ("work", str, "where the arm waits, at start-up and between moves: work or retract"),
     "add_table": ("true", bool, "add the lab table and mount to MoveIt's planning scene"),
 }
 

@@ -145,7 +145,9 @@ def detect(image_bgr):
 
 Either kind of detector may take a second parameter, `camera`: the intrinsic matrix `k`, the
 distortion `d`, `width`, `height` and `frame_id` from the `sensor_msgs/CameraInfo` topic named by
-`-p camera_info_topic:=...`, plus `config`, the JSON object in `-p detector_config:='{...}'`.
+`-p camera_info_topic:=...`, plus `config`, the JSON object in `detector_config`. As a launch
+argument that is `detector_config:='{...}'`; with `ros2 run` the JSON has to be wrapped as a YAML
+string, `-p detector_config:="'{\"square_size\": 0.04}'"`, or rcl refuses the parameter.
 `chessbot_sim_ros.camera_detector:detect` is such a detector: the AprilTag + YOLO perception of
 `chessbot_sim/`, unchanged (see that package's README for what it needs and what was checked).
 
@@ -255,15 +257,17 @@ and the command fails with the reason; chess_brain then waits for the operator a
 failure. `robot.launch.py` turns the check on by itself when `observation:=occupancy` and a detector
 is set (`check_squares:=off` to overrule). The parked arm must not hide the board from the camera:
 at the WORK pose the gripper hangs over the ranks nearest the arm in the board placements used so
-far, so an overhead camera needs `park:=retract` or another parking pose.
+far, so an overhead camera needs `park:=retract` or another parking pose. The arm waits at its
+parking pose from start-up on, also before its first move.
 
 ## Running on the course's Kinova Gen3 Lite
 
 `chess_brain.kinova_executor:pick_and_place` is a ready executor for the arm used in Lab 6 and the
 midterm (Gen3 Lite, MoveIt through `pymoveit2`). It moves a piece with the Lab 6 block-stacking
 sequence: above the square → open → straight down → close → straight up → straight across at the
-carrying height → straight down → open → straight up, then parks at the WORK pose after the last
-action of a move. It runs in Gazebo and on the real arm with the same command, like the labs.
+carrying height → straight down → open → straight up, then parks after the last action of a move
+(at the WORK pose, or at RETRACT with `park:=retract`). It runs in Gazebo and on the real arm with
+the same command, like the labs.
 
 **Status: unit tests, and in Gazebo on 2026-11-26 it moved the Lab 6 blocks as stand-in pieces (a
 single move, a two-action capture, a missed grasp reported as a failure; see
@@ -337,7 +341,8 @@ of 2026-10-15) the simulated gripper does not move
    ros2 run chess_brain operator_node           # second shell: paste placement FENs
    ```
 
-   **The arm moves to WORK as soon as the launch starts.** `grasp_check:=false` is for Gazebo
+   **The arm moves to its parking pose as soon as the launch starts** (WORK, or RETRACT with
+   `park:=retract`), from wherever it was left. `grasp_check:=false` is for Gazebo
    without pieces (the fingers close on nothing); leave it on with real pieces. Drop `use_sim_time`
    on the real arm. A move takes roughly a minute at these speeds, hence `arm_timeout:=300`.
    In Gazebo a move with an object in the gripper took 4 to 5 minutes of wall time (the simulation
@@ -346,14 +351,14 @@ of 2026-10-15) the simulated gripper does not move
 | Parameter | Default | Meaning |
 |---|---|---|
 | `speed` / `slow_speed` | `0.2` / `0.1` | velocity and acceleration scaling of the moves at carrying height and of every return to the parking pose / of the descents and lifts. Above `max_speed` is refused |
-| `max_speed` | `0` | upper limit for both. `0` = the default limit: 0.2 on the real arm (what the midterm required of every motion there), 1.0 when `use_sim_time` is true. A value from 0.01 to 1.0 is the limit wherever the arm runs, e.g. `max_speed:=0.6 speed:=0.6 slow_speed:=0.3`; the arm node warns when it is above 0.2 outside simulation. The first move after start-up (to WORK, from wherever the arm was left) stays at 0.2 at most. With MoveIt on mock hardware one move (a1 to h1 on 40 mm squares) took about 53 s at 0.2 / 0.1 and about 32 s at 0.6 / 0.3; nothing above 0.2 has run on the real arm |
+| `max_speed` | `0` | upper limit for both. `0` = the default limit: 0.2 on the real arm (what the midterm required of every motion there), 1.0 when `use_sim_time` is true. A value from 0.01 to 1.0 is the limit wherever the arm runs, e.g. `max_speed:=0.6 speed:=0.6 slow_speed:=0.3`; the arm node warns when it is above 0.2 outside simulation. The first move after start-up (to the parking pose, from wherever the arm was left) stays at 0.2 at most. With MoveIt on mock hardware one move (a1 to h1 on 40 mm squares) took about 53 s at 0.2 / 0.1 and about 32 s at 0.6 / 0.3; nothing above 0.2 has run on the real arm |
 | `grip_height` | `0.02` | fingertips above the square when closing on a piece (m) |
 | `travel_clearance` | `0.15` | fingertips above the board while carrying (m); must clear the tallest piece plus the carried one |
 | `place_clearance` | `0.003` | a piece is released this much higher than it was gripped (m) |
 | `open_position` | `0.5` | finger joint when open over the board; 0 = fully open, wider than a square allows. **How wide 0.5 is has not been measured on the real gripper.** A straight line through the Lab 6 readings (0.80 closed, about 0.44 on a 50 mm block in Gazebo) gives about 42 mm; the manufacturer's finger meshes give about 60 mm, which touches the neighbouring pieces. Set it from a measured width |
 | `grasp_check` | `true` | check every finger command on the measured finger position: opened before descending, closed on *something*, still holding before the release, opened at the release |
 | `missed_reading` | `0.75` | a finger reading at or above this after closing means "no piece" |
-| `park` | `work` | where the arm waits between moves: `work` or `retract` (it must not hide the board from the camera) |
+| `park` | `work` | where the arm goes at start-up and waits between moves: `work` or `retract` (it must not hide the board from the camera). From `retract` every move starts in the arm's folded pose: on mock hardware one straight-line carry out of five could then not be planned and MoveIt chose its own path instead; from `work` that did not happen in a 48-ply game |
 | `add_table` | `true` | add the lab table and mount to MoveIt's planning scene |
 | `floor_z` | `-0.0627` | the tabletop; a `surface_z` that would send the fingertips below it is refused |
 | `gripper_length` | `0.157` | fingertips below `end_effector_link` (m), measured in Lab 6 with the fingers fully open |

@@ -114,7 +114,7 @@ class Settings:
     max_speed: float = LAB_SPEED_LIMIT  # upper limit for both; see speed_limit()
     grasp_check: bool = True         # check every finger command against the measured position
     missed_reading: float = 0.75     # finger position at or above this after closing = no piece
-    park: str = "work"               # where to go after the last action of a move: work | retract
+    park: str = "work"               # where to wait, at start-up and after every move: work | retract
     floor_z: float = TABLE_TOP_Z     # the fingertips are never sent below this (base_link z, m)
 
     def __post_init__(self) -> None:
@@ -171,7 +171,12 @@ class PickPlace:
 
     # ------------------------------------------------------------------ start-up
     def prepare(self) -> Optional[str]:
-        """Wait for MoveIt, add the table to the planning scene and go to WORK. Safe to call again.
+        """Wait for MoveIt, add the table to the planning scene and go to the parking pose. Safe
+        to call again.
+
+        The parking pose is the one the arm returns to after every move (``park``), so that it
+        waits in the same place before its first move as between moves: with ``park`` = retract
+        it is out of an overhead camera's view from the start, not only after it has moved once.
 
         This first move starts from wherever the arm was left, so it never goes faster than the
         default limit, whatever ``speed`` and ``max_speed`` say.
@@ -181,10 +186,11 @@ class PickPlace:
         if not self._arm.wait_until_ready():
             return "MoveIt is not ready (are the arm's bring-up and MoveIt running?)"
         self._arm.add_table()
-        if not self._arm.move_to_joints(list(WORK), min(self._s.speed, LAB_SPEED_LIMIT)):
-            return "could not move the arm to its WORK pose"
+        name = self._s.park.upper()   # WORK or RETRACT
+        if not self._arm.move_to_joints(list(PARK_POSES[self._s.park]), min(self._s.speed, LAB_SPEED_LIMIT)):
+            return f"could not move the arm to its {name} pose"
         self._ready = True
-        self._log("arm ready at the WORK pose")
+        self._log(f"arm ready at the {name} pose")
         return None
 
     def operator_cleared(self) -> None:
@@ -481,7 +487,8 @@ def _get_runner() -> PickPlace:
 def prepare() -> Optional[str]:
     """Bring the arm up before the first move (arm_adapter_node calls this once at start-up).
 
-    MOVES THE ARM to its WORK pose. Returns None when ready, else the reason.
+    MOVES THE ARM to its parking pose (WORK, or RETRACT with park = retract). Returns None when
+    ready, else the reason.
     """
     return _get_runner().prepare()
 

@@ -325,6 +325,38 @@ def test_park_pose_can_be_retract():
     assert arm.calls[-1] == ("joints", RETRACT, S.speed)
 
 
+def test_the_arm_waits_at_its_parking_pose_from_the_start_not_only_after_its_first_move():
+    """With park = retract an overhead camera must see the whole board before the robot's first
+    move too (the robot playing black waits there for the human's move): start-up goes to
+    RETRACT, never to WORK."""
+    arm, lines = FakeArm(), []
+    runner = PickPlace(arm, Settings(park="retract"), log=lines.append)
+    assert runner.prepare() is None
+    assert arm.calls == [("ready",), ("table",), ("joints", RETRACT, S.speed)]
+    assert lines == ["arm ready at the RETRACT pose"]
+    assert runner(PICK, PLACE, INFO) is None
+    assert [call[1] for call in arm.calls if call[0] == "joints"] == [RETRACT, RETRACT]
+    assert arm.violations == []
+
+
+def test_the_default_parking_pose_at_start_up_is_still_work():
+    arm, lines = FakeArm(), []
+    assert PickPlace(arm, S, log=lines.append).prepare() is None
+    assert arm.calls == PREPARE and lines == ["arm ready at the WORK pose"]
+
+
+def test_the_first_move_to_retract_is_not_fast_either():
+    fast = Settings(speed=0.6, slow_speed=0.3, max_speed=speed_limit(simulated=False, max_speed=0.6), park="retract")
+    arm = FakeArm()
+    assert PickPlace(arm, fast).prepare() is None
+    assert arm.calls[-1] == ("joints", RETRACT, 0.2)
+
+
+def test_prepare_names_the_pose_it_could_not_reach():
+    reason = PickPlace(FakeArm(fail_joints={0}), Settings(park="retract")).prepare()
+    assert "RETRACT" in reason and "WORK" not in reason
+
+
 def test_carrying_height_follows_the_higher_surface():
     high = (0.20, 0.20, SURFACE + 0.03)                     # e.g. a raised tray for captured pieces
     travel = S.travel_z(SURFACE + 0.03)
