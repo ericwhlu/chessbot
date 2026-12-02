@@ -1,0 +1,62 @@
+Step 6 - lower. First part: surface given 20 mm too high (node log step_06a_arm_node.log); expected fingertips 34 mm above the board (checklist: 30 to 40). One command at a time, each after a go from David.
+
+---- 20:03:43  id 9  a1 -> h1, 20 mm too high. David: go.
+$ send '"actions": [{"pick": "a1", "place": "h1"}]'    (id 9)
+sent id 9 (ros2 topic pub exit 0)
+waited 55 s; arm_done seen
+arm node log since the command:
+[INFO] [1796173425.693136905] [arm_adapter]: arm_actions: id 9 move test (1 action(s))
+[INFO] [1796173425.755964895] [chess_kinova_arm]: action 1/1: a1 (0.468, -0.140) -> h1 (0.468, 0.140)
+[INFO] [1796173443.463022115] [chess_kinova_arm]: a1: fingers closed at 0.80
+[INFO] [1796173478.304369090] [arm_adapter]: arm_done: id 9 ok
+20:06 David: the fingertips stopped "about 30" mm above the board (by eye). Expected 34; the checklist's pass is 30-40.
+   -> first part of step 6 passed, at the low end. About 4 mm lower than computed, on the far rank (the arm stretched out).
+Finger geometry from the robot's model (tf at WORK, finger 0.58): finger pivot about 30 mm off the centre line and
+   71 mm below end_effector_link, tip 168 mm below it and 14.5 mm off centre -> a finger about 98 mm long, leaning
+   9 deg inwards. Fully open (150 mm) it leans 27 deg outwards: tips about 10 mm higher. That is the 11 mm between
+   the code's gripper_length 0.157 ("fingers open") and the 0.168 measured at 0.58. Closing from 0.58 to 0.8 makes
+   the tips rise (up to 3.5 mm), not sink.
+
+==== Second part: TRUE height (node log step_06b_arm_node.log); expected fingertips 14 mm above the board (10-14 on the far rank).
+Before the command: webcam frame5_before_true_height, scanner: board empty (8/8/8/8/8/8/8/8; d8 flagged = the gripper at WORK).
+
+---- 20:07:17  id 10  a1 -> h1 at the true height, board empty. David: go.
+$ send '"actions": [{"pick": "a1", "place": "h1"}]'    (id 10)
+sent id 10 (ros2 topic pub exit 0)
+waited 57 s; arm_done seen
+arm node log since the command:
+[INFO] [1796173640.050126372] [arm_adapter]: arm_actions: id 10 move test (1 action(s))
+[INFO] [1796173640.089890763] [chess_kinova_arm]: action 1/1: a1 (0.468, -0.140) -> h1 (0.468, 0.140)
+[INFO] [1796173658.060089854] [chess_kinova_arm]: a1: fingers closed at 0.80
+[INFO] [1796173694.410420264] [arm_adapter]: arm_done: id 10 ok
+20:09 David after a1 -> h1 at the true height: "accurate; but it seems a little too low, make it a little higher".
+   (How high and whether the board was touched: not said; asked.) Nominal fingertip height was 14 mm; at the
+   20-mm-too-high run he saw about 30 where 34 was computed, so about 10 mm is likely here on the far rank.
+   Proposed: grip_height 0.014 -> 0.018 (4 mm higher). d8 -> e8 (near rank) not sent yet.
+David: 'go, raise it by 4 mm' -> grip_height 0.018. (Touched or not: not answered.)
+
+==== True height with grip_height 0.018 (node log step_06c_arm_node.log); nominal fingertips 18 mm, about 14 expected on the far rank.
+
+---- 20:11:20  id 11  a1 -> h1 at the true height, grip_height 0.018, board empty. David: go.
+$ send '"actions": [{"pick": "a1", "place": "h1"}]'    (id 11)
+sent id 11 (ros2 topic pub exit 0)
+waited 56 s; arm_done seen
+arm node log since the command:
+[INFO] [1796173882.683705210] [arm_adapter]: arm_actions: id 11 move test (1 action(s))
+[INFO] [1796173882.727972076] [chess_kinova_arm]: action 1/1: a1 (0.468, -0.140) -> h1 (0.468, 0.140)
+[INFO] [1796173900.947752922] [chess_kinova_arm]: a1: fingers closed at 0.80
+[INFO] [1796173936.952558968] [arm_adapter]: arm_done: id 11 ok
+20:13 David: this height is right (far rank, grip_height 0.018).
+
+---- 20:13:04  id 12  d8 -> e8 at the true height, grip_height 0.018, board empty. David: 'right, go'.
+$ send '"actions": [{"pick": "d8", "place": "e8"}]'    (id 12)
+sent id 12 (ros2 topic pub exit 0)
+waited 45 s; arm_done seen
+arm node log since the command:
+[INFO] [1796173987.153136569] [arm_adapter]: arm_actions: id 12 move test (1 action(s))
+[INFO] [1796173987.205637601] [chess_kinova_arm]: action 1/1: d8 (0.188, -0.020) -> e8 (0.188, 0.020)
+[INFO] [1796173999.709529320] [chess_kinova_arm]: d8: fingers closed at 0.80
+[INFO] [1796174029.344777966] [arm_adapter]: arm_done: id 12 ok
+20:15 David about the near rank (d8 -> e8): "perfect".
+==== Step 6 PASSED at the true height with grip_height 0.018 (by David's eye; no height number given).
+     With grip_height 0.014 the fingertips on the far rank were "a little too low".

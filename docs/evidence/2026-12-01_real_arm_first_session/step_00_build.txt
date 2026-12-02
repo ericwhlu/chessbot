@@ -1,0 +1,48 @@
+Step 0 - in the container: setup_deps.sh and colcon build (no arm involved)
+Date: 2026-12-01 18:11 EST. Container: chess (course command, repository mounted at /chessbot), image kinova-jazzy-latest (2026-10-15).
+Repository at c074d04. Shell: docker exec, with /tmp/chess_env.sh = the image entrypoint's four source lines.
+
+$ bash /chessbot/ros2_ws/src/chess_brain/scripts/setup_deps.sh
+[setup_deps] installing stockfish with apt-get ...
+Selecting previously unselected package stockfish.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 196584 files and directories currently installed.)
+Preparing to unpack .../stockfish_16-1build1_amd64.deb ...
+Unpacking stockfish (16-1build1) ...
+Setting up stockfish (16-1build1) ...
+[setup_deps] installing python-chess for /usr/bin/python3 into /usr/local/lib/python3.12/dist-packages ...
+
+[notice] A new release of pip is available: 26.2.1 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+[setup_deps] python-chess OK for /usr/bin/python3: 1.11.2 /usr/local/lib/python3.12/dist-packages/chess/__init__.py
+[setup_deps] stockfish OK: /usr/games/stockfish
+exit code: 0
+
+$ cd /chessbot/ros2_ws && colcon build --symlink-install --packages-select chess_brain
+Starting >>> chess_brain
+Finished <<< chess_brain [1.98s]
+
+Summary: 1 package finished [2.14s]
+exit code: 0
+
+$ source install/setup.bash; checks
+ros2 pkg prefix chess_brain: /chessbot/ros2_ws/install/chess_brain
+executables:
+chess_brain arm_adapter_node
+chess_brain brain_node
+chess_brain chess_cli
+chess_brain operator_node
+chess_brain reach_check
+chess_brain sim_world_node
+chess_brain vision_adapter_node
+launch files: brain.launch.py mock_gen3_lite.launch.py robot.launch.py sim_game.launch.py 
+shebang of arm_adapter_node: #!/usr/bin/python3
+import with /usr/bin/python3: ok; chess 1.11.2 ; pymoveit2 /opt/kortex_ws/install/pymoveit2/lib/python3.12/site-packages/pymoveit2/__init__.py
+default Settings: Settings(gripper_length=0.157, grip_height=0.02, travel_clearance=0.15, place_clearance=0.003, open_position=0.5, speed=0.2, slow_speed=0.1, max_speed=0.2, grasp_check=True, missed_reading=0.75, park='work', floor_z=-0.0627)
+
+$ chown -R "$(stat -c %u:%g /chessbot)" /chessbot/ros2_ws/{build,install,log}   (README: hand the build directories back to the host user)
+exit code: 0
+drwxr-xr-x 3 1002 1003 4096 Dec  1 23:12 /chessbot/ros2_ws/build
+drwxr-xr-x 3 1002 1003 4096 Dec  1 23:12 /chessbot/ros2_ws/install
+drwxr-xr-x 3 1002 1003 4096 Dec  1 23:12 /chessbot/ros2_ws/log
+
+Result: step 0 done at 18:12 EST. setup_deps.sh exit 0 (stockfish 16, python-chess 1.11.2 for /usr/bin/python3); colcon build exit 0; nodes start with /usr/bin/python3; chess_brain.kinova_arm and pymoveit2 import. No ROS node was started; the arm was not involved.

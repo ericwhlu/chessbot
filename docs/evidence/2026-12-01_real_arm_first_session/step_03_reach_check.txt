@@ -1,0 +1,50 @@
+Step 3 - reach check (nothing moves: FK/IK questions to MoveIt and three collision boxes in its planning scene)
+Started 2026-12-01 18:44:27 EST in container chess, bring-up of step 2 running.
+Board numbers: s 0.040, m 0.020, c 0 (as placed by David, not measured), t = 0 (paper straight on the mat).
+PROVISIONAL: the height of the surface the pieces stand on is still to be measured (a plastic sheet was mentioned).
+Arm joints before (from step_02_bringup_check.txt): -0.0520 0.4096 2.3973 -1.5355 -0.6989 -1.5176, finger 0.5445
+
+$ ros2 run chess_brain reach_check --ros-args -p square_size:=0.04 -p board_x:=0.4924 -p board_y:=-0.16 -p board_yaw_deg:=90.0 -p offboard_drop:=0.0 -p discard_x:=-0.05 -p discard_y:=0.14 -p surface_z:=-0.0627 -p spare_q_w_x:=0.38 -p spare_q_b_x:=0.38
+[INFO] [1796168677.348325548] [chess_reach_check]: MoveIt is ready.
+[INFO] [1796168677.388652309] [chess_reach_check]: end_effector_link: this package's kinematics and MoveIt differ by 0.00 mm.
+[INFO] [1796168677.924702646] [chess_reach_check]: Added the table and mount to MoveIt's planning scene.
+[INFO] [1796168677.974158992] [chess_reach_check]: checking the board: a1 at (0.472, -0.140), h8 at (0.192, 0.140), surface z -0.0627; carrying at z 0.244, gripping at z 0.114 (end_effector_link in base_link); 30 places for captured pieces; asking MoveIt's compute_ik (collision-aware), starting from this package's own solutions. This takes several minutes.
+  ... 16 of 192 poses checked
+  ... 32 of 192 poses checked
+  ... 48 of 192 poses checked
+  ... 64 of 192 poses checked
+  ... 80 of 192 poses checked
+  ... 96 of 192 poses checked
+  ... 112 of 192 poses checked
+  ... 128 of 192 poses checked
+  ... 144 of 192 poses checked
+  ... 160 of 192 poses checked
+  ... 176 of 192 poses checked
+  ... 192 of 192 poses checked
+  8  # # # # # # # #
+  7  # # # # # # # #
+  6  # # # # # # # #
+  5  # # # # # # # #
+  4  # # # # # # # #
+  3  # # # # # # # #
+  2  # # # # # # # #
+  1  # # # # # # # #
+     a b c d e f g h
+  squares fully reachable: 64 of 64
+  places for captured pieces, in the order they are filled (8 per column): ######## ######## ######## ######
+  room for all 30 captured pieces (a game can need 30)
+  off-board: SPARE_Q_B #  SPARE_Q_W #
+  by joint angles alone (no collision check): 64 of 64 squares
+  MoveIt and the kinematics agree on every location, at both heights
+exit code: 0
+
+Finished 18:46:54. Arm joints after:
+position:
+- -0.05199928554823252
+- 0.4095883166997886
+- 2.3975885356476643
+- -1.5355414002844272
+- -0.69892425753814
+- -1.5175650629263924
+- 0.544481453704834
+velocity:

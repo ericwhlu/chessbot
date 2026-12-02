@@ -1,0 +1,62 @@
+Step 1 - the board and its numbers (in progress)
+Date: 2026-12-01 18:20 EST
+
+Told by David (not measured here):
+  s = 0.040 m ("this time the size is right, 40 mm")
+  t ~ 0: the board is a single sheet of paper lying on the table
+  m, c: not given yet (David asked what they are)
+  widest piece head / stem: not given yet
+
+New on GitHub while we worked (fetched 18:15, NOT merged; the working tree stays at c074d04):
+  origin/main 2168f96 -> 3f1730e, author ericwhlu, 2026-12-01 17:20
+  "added 8x12 board and 4 apriltags as pdfs"
+    docs/Chessbot_480x320mm_True_Size.pdf   1 page, 1360.63 x 907.087 pt = 480.0 x 320.0 mm
+    docs/tag36h11_ID0.pdf ... ID3.pdf       1 page each, 113.386 pt = 40.0 mm square
+  What the board PDF shows: 12 columns x 8 rows of 40 mm cells, no margin. The middle 8 columns are
+  the chessboard (a1 dark, bottom left as drawn); 2 extra columns (80 mm) of empty cells on the
+  a-file side and on the h-file side; one AprilTag in each of the four corner cells of the sheet.
+  The printed tag (black square) is about 30 mm inside its 40 mm cell.
+  -> rank 1's and rank 8's outer edges are the edges of the sheet (no margin on those two sides).
+  -> the checklist's Part 2 expects 40 mm tags and a tag layout file for this board; neither is
+     there (tags are about 30 mm, no layout file in the commit). Part 2 is not for today.
+
+Consequences for the checklist's numbers with a paper board (t ~ 0), to be confirmed with m and c:
+  surface_z     = -0.0627 + t = -0.0627     (checklist example: -0.056 for a 6.6 mm board)
+  offboard_drop = t           = 0.0         (checklist example: 0.0066)
+  step 5 "50 mm too high":  surface_z = -0.0127, travel_clearance 0.10
+  step 6 "20 mm too high":  surface_z = -0.0427, travel_clearance 0.13
+  The gripping height of end_effector_link becomes 0.1143 m instead of 0.121 m (6.6 mm lower than
+  the placement that gave 64/64 in Gazebo): step 3 (reach check) decides.
+
+---- added 18:35 EST: teammates' vision work on GitHub (fetched, NOT merged; working tree stays at c074d04)
+origin/jog-branch 05eda0c -> 4dd78dc, author Atharva Jog:
+  652a41c 2026-12-01 17:56  Read the tagged physical Chessmate board and capture slots
+  4dd78dc 2026-12-01 18:21  Calibrate and verify orange board scans from a webcam or photo
+  Directory chess_vision_poc/ (stand-alone, no ROS). New today: chess_vision/physical.py, chess_vision/camera.py,
+  static/camera.{html,js,css}, tests/test_physical.py, tests/physical_replay.py.
+  What it does (read from the code and its README, not run here):
+   - finds the 12 x 8 sheet from the four AprilTags 36h11 (ids 0..3) by a homography of the tag centres;
+     no camera matrix, no lens undistortion;
+   - keeps only ORANGE pixels (HSV 3..32, S >= 85, V >= 55) and classifies each square's silhouette with the
+     template matcher fitted on synthetic renders -> a placement FEN, all pieces in upper case;
+     "Only orange is recognized"; another colour gives a warning "possible obstruction or unrecognized piece color";
+   - reports the cells of the two extra columns on each side as capture slots L2 L1 R1 R2, ranks 1..8;
+   - python -m chess_vision.camera --camera 0   (OpenCV VideoCapture, 1920x1080 MJPG, three frames must agree)
+     or the hosted page .../camera (the frame is uploaded to that service).
+   - its own README: checked on three real photographs (empty board, one pawn on e4, six pieces in a row) and
+     transformations of them; two-colour recognition and lens calibration are "next steps".
+  Not connected to chess_brain: no detect(image) wrapper, and its FEN has one colour only.
+
+Tag ids on the board drawing (docs/Chessbot_480x320mm_True_Size.pdf rendered at 100 dpi, decoded with
+cv2.aruco 4.6.0 in the container): as drawn, id 0 top left, id 1 top right, id 2 bottom right, id 3 bottom left;
+black square of each tag 29.7 mm; a1 (dark) is the bottom-left playing square as drawn.
+jog-branch physical.py expects exactly this: id 0 beside a8, id 1 beside h8, id 2 beside h1, id 3 beside a1.
+  -> rank 8's edge is the edge with tags 0 and 1. For the arm the two ways round are the same; for the camera
+     later they are not. Lay the sheet with the 0/1 edge towards the arm.
+  -> the arm's places for captured pieces (discard_x -0.05, discard_y 0.14, 50 mm apart; the step is fixed in
+     board_frame.py) do not fall on the sheet's 40 mm capture cells (centres at -0.02 / -0.06). Matters only
+     once a camera reads the capture slots.
+
+Detector already in our branch (chessbot_sim_ros.camera_detector): occupied squares only, needs the camera
+matrix, a tag layout file for this sheet (none exists; tags are 30 mm, not 40), torch + ultralytics, and a camera
+driver in the container (the chess container was started without --device /dev/video0). Never run on a real camera.

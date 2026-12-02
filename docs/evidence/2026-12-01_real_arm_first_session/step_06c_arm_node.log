@@ -1,0 +1,62 @@
+# Step 6, true height, fingertips 4 mm higher: grip_height 0.018 (was 0.014). surface_z -0.0607, travel_clearance default 0.15.
+# Started 2026-12-01 20:10:44 EST after David's go. The arm stands at WORK already.
+# $ ros2 run chess_brain arm_adapter_node --ros-args -p executor:=chess_brain.kinova_executor:pick_and_place -p square_size:=0.04 -p board_x:=0.4884 -p board_y:=-0.16 -p board_yaw_deg:=90.0 -p offboard_drop:=0.0 -p discard_x:=-0.05 -p discard_y:=0.14 -p surface_z:=-0.0607 -p open_position:=0.58 -p grip_gap:=0.029 -p grip_piece_radius:=0.010 -p missed_reading:=0.80 -p grip_height:=0.018 -p gripper_length:=0.168 -p grasp_check:=false
+# stop (only after arm_done, arm at WORK): docker exec chess pkill -INT -f arm_adapter_node
+[WARN] [1796173846.818746367] [arm_adapter]: preparing the executor now: THE ARM MAY MOVE
+[INFO] [1796173846.823118348] [arm_adapter]: arm_adapter ready: executor chess_brain.kinova_executor:pick_and_place; a1 at (0.468, -0.140, -0.0607), h8 at (0.188, 0.140, -0.0607); grip direction: auto; looking at the board before moving: off
+[INFO] [1796173846.987939521] [chess_kinova_arm]: kinova_executor: Settings(gripper_length=0.168, grip_height=0.018, travel_clearance=0.15, place_clearance=0.003, open_position=0.58, speed=0.2, slow_speed=0.1, max_speed=0.2, grasp_check=False, missed_reading=0.8, park='work', floor_z=-0.0627)
+[INFO] [1796173851.324349572] [chess_kinova_arm]: MoveIt is ready.
+[INFO] [1796173851.355269934] [chess_kinova_arm]: end_effector_link: this package's kinematics and MoveIt differ by 0.00 mm.
+[INFO] [1796173851.902819371] [chess_kinova_arm]: Added the table and mount to MoveIt's planning scene.
+[INFO] [1796173852.123459994] [chess_kinova_arm]: arm ready at the WORK pose
+[INFO] [1796173852.175010465] [arm_adapter]: executor prepared: the arm is ready
+[INFO] [1796173882.683705210] [arm_adapter]: arm_actions: id 11 move test (1 action(s))
+[INFO] [1796173882.727972076] [chess_kinova_arm]: action 1/1: a1 (0.468, -0.140) -> h1 (0.468, 0.140)
+[INFO] [1796173900.947752922] [chess_kinova_arm]: a1: fingers closed at 0.80
+[INFO] [1796173936.952558968] [arm_adapter]: arm_done: id 11 ok
+[INFO] [1796173987.153136569] [arm_adapter]: arm_actions: id 12 move test (1 action(s))
+[INFO] [1796173987.205637601] [chess_kinova_arm]: action 1/1: d8 (0.188, -0.020) -> e8 (0.188, 0.020)
+[INFO] [1796173999.709529320] [chess_kinova_arm]: d8: fingers closed at 0.80
+[INFO] [1796174029.344777966] [arm_adapter]: arm_done: id 12 ok
+[INFO] [1796174106.029125684] [arm_adapter]: arm_actions: id 13 move test (1 action(s))
+[INFO] [1796174106.068930399] [chess_kinova_arm]: action 1/1: d5 (0.308, -0.020) -> d4 (0.348, -0.020)
+[INFO] [1796174119.391893761] [chess_kinova_arm]: d5: fingers closed at 0.82
+[INFO] [1796174148.446378519] [arm_adapter]: arm_done: id 13 ok
+[INFO] [1796174405.236740191] [arm_adapter]: arm_actions: id 14 move test (1 action(s))
+[INFO] [1796174405.256441420] [chess_kinova_arm]: action 1/1: d5 (0.308, -0.020) -> d4 (0.348, -0.020)
+[INFO] [1796174418.712462106] [chess_kinova_arm]: d5: fingers closed at 0.75
+[INFO] [1796174447.838485032] [arm_adapter]: arm_done: id 14 ok
+[INFO] [1796174587.652104917] [arm_adapter]: arm_actions: id 15 move test (1 action(s))
+[INFO] [1796174587.681002201] [chess_kinova_arm]: action 1/1: d5 (0.308, -0.020) -> d4 (0.348, -0.020)
+[INFO] [1796174601.186579298] [chess_kinova_arm]: d5: fingers closed at 0.79
+[INFO] [1796174630.197384498] [arm_adapter]: arm_done: id 15 ok
+[INFO] [1796174783.344907449] [arm_adapter]: arm_actions: id 16 move test (1 action(s))
+[INFO] [1796174783.394136656] [chess_kinova_arm]: action 1/1: d5 (0.308, -0.020) -> d4 (0.348, -0.020); fingers open along 0 deg at the pick, 0 deg at the place
+[INFO] [1796174796.948687859] [chess_kinova_arm]: d5: fingers closed at 0.79
+[INFO] [1796174826.145031658] [arm_adapter]: arm_done: id 16 ok
+[INFO] [1796174901.041607022] [arm_adapter]: arm_actions: id 17 move test (1 action(s))
+[INFO] [1796174901.079468513] [chess_kinova_arm]: action 1/1: d5 (0.308, -0.020) -> d4 (0.348, -0.020); fingers open along 0 deg at the pick, 0 deg at the place
+[INFO] [1796174915.725636713] [chess_kinova_arm]: d5: fingers closed at 0.80
+[INFO] [1796174945.251408931] [arm_adapter]: arm_done: id 17 ok
+[INFO] [1796175008.270770462] [arm_adapter]: arm_actions: id 18 move test (1 action(s))
+[INFO] [1796175008.310209968] [chess_kinova_arm]: action 1/1: d5 (0.308, -0.020) -> d4 (0.348, -0.020); fingers open along 135 deg at the pick, 135 deg at the place
+[INFO] [1796175021.708203994] [chess_kinova_arm]: d5: fingers closed at 0.80
+[INFO] [1796175050.763697248] [arm_adapter]: arm_done: id 18 ok
+[INFO] [1796175122.666530446] [arm_adapter]: arm_actions: id 19 move test (1 action(s))
+[INFO] [1796175122.707370548] [chess_kinova_arm]: action 1/1: d5 (0.308, -0.020) -> d4 (0.348, -0.020); fingers open along 135 deg at the pick, 135 deg at the place
+[INFO] [1796175136.140928773] [chess_kinova_arm]: d5: fingers closed at 0.80
+[INFO] [1796175165.260520421] [arm_adapter]: arm_done: id 19 ok
+[INFO] [1796175412.149637627] [arm_adapter]: arm_actions: id 20 move test (2 action(s))
+[INFO] [1796175412.202747471] [chess_kinova_arm]: action 1/2: c5 (0.308, -0.060) -> DISCARD (0.348, -0.210); fingers open along 90 deg at the pick, 90 deg at the place
+[INFO] [1796175425.700205686] [chess_kinova_arm]: c5: fingers closed at 0.80
+[INFO] [1796175449.779789008] [chess_kinova_arm]: action 2/2: d4 (0.348, -0.020) -> c5 (0.308, -0.060); fingers open along 135 deg at the pick, 135 deg at the place
+[INFO] [1796175462.554151557] [chess_kinova_arm]: d4: fingers closed at 0.81
+[INFO] [1796175490.861836068] [arm_adapter]: arm_done: id 20 ok
+[INFO] [1796175655.038428097] [arm_adapter]: arm_actions: id 21 move test (1 action(s))
+[INFO] [1796175655.092792245] [chess_kinova_arm]: action 1/1: a1 (0.468, -0.140) -> h1 (0.468, 0.140); fingers open along 90 deg at the pick, 90 deg at the place
+[INFO] [1796175672.761213623] [chess_kinova_arm]: a1: fingers closed at 0.82
+[INFO] [1796175708.815442411] [arm_adapter]: arm_done: id 21 ok
+[INFO] [1796175784.559845789] [arm_adapter]: arm_actions: id 22 move test (1 action(s))
+[INFO] [1796175784.615193837] [chess_kinova_arm]: action 1/1: h1 (0.468, 0.140) -> a8 (0.188, -0.140); fingers open along 90 deg at the pick, 90 deg at the place
+[INFO] [1796175802.203917952] [chess_kinova_arm]: h1: fingers closed at 0.81
+[INFO] [1796175837.952888634] [arm_adapter]: arm_done: id 22 ok

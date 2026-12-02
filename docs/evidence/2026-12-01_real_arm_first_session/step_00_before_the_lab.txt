@@ -1,0 +1,50 @@
+Step 0 (before the lab) - host side, read-only checks and checkout
+Date: 2026-12-01, started 16:51 EST. Lab bench PC, Ubuntu 24.04.5 x86_64.
+
+ROS 2 Jazzy: not on the host; only in the course Docker image
+  ghcr.io/mems-intro-to-robotics/mems-robotics-toolkit:kinova-jazzy-latest
+  created 2026-10-15T22:26:31Z, id sha256:21ec63baffdb...
+  (the build in which the SIMULATED gripper does not move in Gazebo; real gripper unknown)
+
+Repository: /home/labuser/chessbot
+  $ git fetch origin
+     0b969a7..c074d04  feature/integration -> origin/feature/integration
+  $ git checkout feature/integration
+     Switched to a new branch 'feature/integration'
+  HEAD: c074d04 (confirmed), working tree clean
+  ros2_ws/build/chess_brain, ros2_ws/install/chess_brain: did not exist (nothing to remove)
+  docs/real_arm_first_session.md: present, 476 lines
+
+Arm: not connected to this computer yet. eno1 DOWN, no USB network device (ip -br addr, lsusb).
+  IP address: to be given by the TA. Not recorded in this directory.
+
+Camera: Logitech C920 (/dev/video0, /dev/video1).
+  In the image (ros2 pkg list | grep -E "usb_cam|v4l2_camera|camera_calibration|image_tools"):
+     camera_calibration, camera_calibration_parsers, image_tools  (also cv_bridge)
+     NOT there: usb_cam, v4l2_camera  -> no camera driver in the image
+
+Image facts read from a throwaway container (docker run --rm --network none):
+  entrypoint /entrypoint.sh sources: /opt/ros/jazzy/setup.bash, /opt/gz_ros2_control_ws/install/setup.bash,
+     /opt/kortex_ws/install/setup.bash, /opt/ros_python/bin/activate (a virtualenv)
+  /root/.bashrc also sets: ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST, ROBOT=gen3_lite, GRIPPER=gen3_lite_2f, ROBOT_IP (a default)
+  pymoveit2: /opt/kortex_ws/install/pymoveit2; MoveIt2.plan has no timeout_sec, wait_until_executed takes no arguments
+  python-chess and stockfish: not in the image (setup_deps.sh needed in every new container)
+
+CHECKLIST PROBLEM FOUND (step 2), before anything was started:
+  The checklist starts two launches:
+     ros2 launch kortex_bringup gen3_lite.launch.py robot_ip:=IP gripper:=gen3_lite_2f launch_rviz:=false
+     ros2 launch kinova_gen3_lite_moveit_config robot.launch.py robot_ip:=IP launch_driver:=false
+  In this image kinova_gen3_lite_moveit_config/launch/robot.launch.py has no launch_driver argument
+  (its arguments: robot_ip, use_fake_hardware, gripper_max_velocity, gripper_max_force,
+  use_internal_bus_gripper_comm, use_external_cable, use_sim_time, launch_rviz) and it starts
+  ros2_control_node, the controller spawners and move_group itself. An unknown launch argument is
+  ignored by ros2 launch. The image's own /root/.bashrc says:
+     # Real hardware. kinova-moveit starts the driver, controllers, MoveIt, and RViz in one
+     # launch. kinova-driver is the driver and controllers without MoveIt; running both
+     # starts two controller managers and the controllers fail.
+     alias kinova-driver='ros2 launch kortex_bringup gen3_lite.launch.py robot_ip:=$ROBOT_IP gripper:=$GRIPPER launch_rviz:=false'
+     alias kinova-moveit='ros2 launch kinova_gen3_lite_moveit_config robot.launch.py robot_ip:=$ROBOT_IP'
+  So step 2 as written would start two drivers / controller managers for one arm.
+  Not decided here: David and the TA choose the bring-up command (Lab 6 handout).
+
+Not done yet: container start, setup_deps.sh, colcon build (waiting for the container command).

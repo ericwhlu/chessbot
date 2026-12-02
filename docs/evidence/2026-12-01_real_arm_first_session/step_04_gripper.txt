@@ -1,0 +1,517 @@
+Step 4 - gripper: opening widths and readings (only the fingers move). 2026-12-01, container chess, bring-up of step 2 running.
+Every command below was sent one at a time after a go from David (TA present, hand on the emergency stop).
+Arm joints stay at -0.0520 0.4096 2.3976 -1.5355 -0.6989 -1.5176 throughout.
+
+---- 18:57:46  command 1: open fully (0.0). David: go.
+finger reading before (/joint_states):- 0.5444833076477051
+$ ros2 action send_goal /gen3_lite_2f_gripper_controller/gripper_cmd control_msgs/action/GripperCommand "{command: {position: 0.0, max_effort: 0.0}}"
+Waiting for an action server to become available...
+Sending goal:
+     command:
+  position: 0.0
+  max_effort: 0.0
+
+Goal accepted with ID: c1f27d54d69246a7a8a914b596199cae
+
+Result:
+    position: 0.008696462666988373
+effort: 0.0
+stalled: false
+reached_goal: true
+
+Goal finished with status: SUCCEEDED
+exit code: 0
+finger reading after  (/joint_states):- -0.006015485054254532   at 18:57:55
+David: free width between the fingertips at 0.0 = 150 mm (fingers seen to open).
+
+---- 19:01:09  command 2: close to 0.3. David: '150 go'.
+finger reading before (/joint_states):- -0.006047502261400223
+$ ros2 action send_goal /gen3_lite_2f_gripper_controller/gripper_cmd control_msgs/action/GripperCommand "{command: {position: 0.3, max_effort: 0.0}}"
+Waiting for an action server to become available...
+Sending goal:
+     command:
+  position: 0.3
+  max_effort: 0.0
+
+Goal accepted with ID: 701031c72d3942cf8b98afdc73aabff9
+
+Result:
+    position: 0.29073213844299317
+effort: 0.0
+stalled: false
+reached_goal: true
+
+Goal finished with status: SUCCEEDED
+exit code: 0
+finger reading after  (/joint_states):- 0.3004013465881348   at 19:01:17
+David: free width between the fingertips at 0.3 = 90-93 mm. (No go in that message: nothing sent.)
+
+---- 19:03:15  command 3: close to 0.4. David: go.
+finger reading before (/joint_states):- 0.30042677650451666
+$ ros2 action send_goal /gen3_lite_2f_gripper_controller/gripper_cmd control_msgs/action/GripperCommand "{command: {position: 0.4, max_effort: 0.0}}"
+Waiting for an action server to become available...
+Sending goal:
+     command:
+  position: 0.4
+  max_effort: 0.0
+
+Goal accepted with ID: c3d093f07e0947ebb1b4ca448f4d31d9
+
+Result:
+    position: 0.390549813079834
+effort: 0.0
+stalled: false
+reached_goal: true
+
+Goal finished with status: SUCCEEDED
+exit code: 0
+finger reading after  (/joint_states):- 0.4000985149383545   at 19:03:23
+David: free width between the fingertips at 0.4 = 65 mm.
+
+---- 19:03:59  command 4: close to 0.5. David: '65 go'.
+finger reading before (/joint_states):- 0.40013995056152346
+$ ros2 action send_goal /gen3_lite_2f_gripper_controller/gripper_cmd control_msgs/action/GripperCommand "{command: {position: 0.5, max_effort: 0.0}}"
+Waiting for an action server to become available...
+Sending goal:
+     command:
+  position: 0.5
+  max_effort: 0.0
+
+Goal accepted with ID: 2871eec1a8f04ca68ce0c8cb7048e1fd
+
+Result:
+    position: 0.4900859355926514
+effort: 0.0
+stalled: false
+reached_goal: true
+
+Goal finished with status: SUCCEEDED
+exit code: 0
+finger reading after  (/joint_states):- 0.5000791202545167   at 19:04:08
+David: free width between the fingertips at 0.5 = 45 mm.
+
+---- 19:04:45  command 5: close to 0.6. David: '45 go'.
+finger reading before (/joint_states):- 0.5004802516937256
+$ ros2 action send_goal /gen3_lite_2f_gripper_controller/gripper_cmd control_msgs/action/GripperCommand "{command: {position: 0.6, max_effort: 0.0}}"
+Waiting for an action server to become available...
+Sending goal:
+     command:
+  position: 0.6
+  max_effort: 0.0
+
+Goal accepted with ID: bab825882b6e4aada8408ebef7e3e9e8
+
+Result:
+    position: 0.590459236907959
+effort: 0.0
+stalled: false
+reached_goal: true
+
+Goal finished with status: SUCCEEDED
+exit code: 0
+finger reading after  (/joint_states):- 0.5996623329162598   at 19:04:56
+David: free width between the fingertips at 0.6 = 24 mm.
+
+---- 19:05:51  command 6: close to 0.7. David: '24 go'.
+finger reading before (/joint_states):- 0.599660417175293
+$ ros2 action send_goal /gen3_lite_2f_gripper_controller/gripper_cmd control_msgs/action/GripperCommand "{command: {position: 0.7, max_effort: 0.0}}"
+Waiting for an action server to become available...
+Sending goal:
+     command:
+  position: 0.7
+  max_effort: 0.0
+
+Goal accepted with ID: b59847967755461b8bac27abd8d7ea1d
+
+Result:
+    position: 0.6905641181945802
+effort: 0.0
+stalled: false
+reached_goal: true
+
+Goal finished with status: SUCCEEDED
+exit code: 0
+finger reading after  (/joint_states):- 0.7001467163085938   at 19:05:59
+David: free width between the fingertips at 0.7 = 5 mm.
+
+---- 19:07:00  command 7: open to 0.56 (fine steps around 30 mm). David: '5 go'.
+finger reading before (/joint_states):- 0.700153328704834
+$ ros2 action send_goal /gen3_lite_2f_gripper_controller/gripper_cmd control_msgs/action/GripperCommand "{command: {position: 0.56, max_effort: 0.0}}"
+Waiting for an action server to become available...
+Sending goal:
+     command:
+  position: 0.56
+  max_effort: 0.0
+
+Goal accepted with ID: 10011c44f3ef43de901bf68bbde49798
+
+Result:
+    position: 0.5698966003417969
+effort: 0.0
+stalled: false
+reached_goal: true
+
+Goal finished with status: SUCCEEDED
+exit code: 0
+finger reading after  (/joint_states):- 0.5601341697692871   at 19:07:11
+David: free width between the fingertips at 0.56 = 33 mm. Widest piece above its base, where the fingers come down over it: 11 mm.
+
+---- 19:09:03  command 8: close to 0.58. David: '33 11 go'.
+finger reading before (/joint_states):- 0.5601228607177735
+$ ros2 action send_goal /gen3_lite_2f_gripper_controller/gripper_cmd control_msgs/action/GripperCommand "{command: {position: 0.58, max_effort: 0.0}}"
+Waiting for an action server to become available...
+Sending goal:
+     command:
+  position: 0.58
+  max_effort: 0.0
+
+Goal accepted with ID: 894532f1f6414f06b04e89bcfc8616ac
+
+Result:
+    position: 0.5700218032836915
+effort: 0.0
+stalled: false
+reached_goal: true
+
+Goal finished with status: SUCCEEDED
+exit code: 0
+finger reading after  (/joint_states):- 0.5802560623168946   at 19:09:18
+David: free width between the fingertips at 0.58 = 29 mm.
+
+---- 19:10:09  command 9: close to 0.8 on nothing (empty reading 1 of 3). David: '29 go'.
+finger reading before (/joint_states):- 0.5802598320007325
+$ ros2 action send_goal /gen3_lite_2f_gripper_controller/gripper_cmd control_msgs/action/GripperCommand "{command: {position: 0.8, max_effort: 0.0}}"
+Waiting for an action server to become available...
+Sending goal:
+     command:
+  position: 0.8
+  max_effort: 0.0
+
+Goal accepted with ID: 4f4f30e3f971441085f9eac773df8ef4
+
+Result:
+    position: 0.7900136306762696
+effort: 0.0
+stalled: false
+reached_goal: true
+
+Goal finished with status: SUCCEEDED
+exit code: 0
+finger reading after  (/joint_states):- 0.8000246749877931   at 19:10:20
+Chosen: open_position 0.58, grip_gap 0.029 (29 mm; widest piece 11 mm -> 9 mm to spare on each side). Shown to David, no objection.
+
+---- 19:11:14  command 10: open to 0.58 (open_position). David: go.
+finger reading before (/joint_states):- 0.8000265907287598
+$ ros2 action send_goal /gen3_lite_2f_gripper_controller/gripper_cmd control_msgs/action/GripperCommand "{command: {position: 0.58, max_effort: 0.0}}"
+Waiting for an action server to become available...
+Sending goal:
+     command:
+  position: 0.58
+  max_effort: 0.0
+
+Goal accepted with ID: ddea3710b5a64dbd8efccd0e2cad5911
+
+Result:
+    position: 0.5892811798095704
+effort: 0.0
+stalled: false
+reached_goal: true
+
+Goal finished with status: SUCCEEDED
+exit code: 0
+finger reading after  (/joint_states):- 0.5794725860595703   at 19:11:23
+
+---- 19:11:43  command 11: close to 0.8 on nothing (empty reading 2 of 3). David: go.
+finger reading before (/joint_states):- 0.579469743347168
+$ ros2 action send_goal /gen3_lite_2f_gripper_controller/gripper_cmd control_msgs/action/GripperCommand "{command: {position: 0.8, max_effort: 0.0}}"
+Waiting for an action server to become available...
+Sending goal:
+     command:
+  position: 0.8
+  max_effort: 0.0
+
+Goal accepted with ID: 5611b84b5c4d4722808057319349d40b
+
+Result:
+    position: 0.7908677421569825
+effort: 0.0
+stalled: false
+reached_goal: true
+
+Goal finished with status: SUCCEEDED
+exit code: 0
+finger reading after  (/joint_states):- 0.7999757308959962   at 19:11:52
+
+---- 19:12:13  command 12: open to 0.58. David: go.
+finger reading before (/joint_states):- 0.800004899597168
+$ ros2 action send_goal /gen3_lite_2f_gripper_controller/gripper_cmd control_msgs/action/GripperCommand "{command: {position: 0.58, max_effort: 0.0}}"
+Waiting for an action server to become available...
+Sending goal:
+     command:
+  position: 0.58
+  max_effort: 0.0
+
+Goal accepted with ID: d004d8dd8d0042748e6a5cf1bcdad06e
+
+Result:
+    position: 0.5884807708740235
+effort: 0.0
+stalled: false
+reached_goal: true
+
+Goal finished with status: SUCCEEDED
+exit code: 0
+finger reading after  (/joint_states):- 0.5794848220825196   at 19:12:21
+
+---- 19:14:12  command 13: close to 0.8 on nothing (empty reading 3 of 3). David: go.
+finger reading before (/joint_states):- 0.5794028778076172
+$ ros2 action send_goal /gen3_lite_2f_gripper_controller/gripper_cmd control_msgs/action/GripperCommand "{command: {position: 0.8, max_effort: 0.0}}"
+Waiting for an action server to become available...
+Sending goal:
+     command:
+  position: 0.8
+  max_effort: 0.0
+
+Goal accepted with ID: 1a467de4ea4e4f69901c7534f902c2a9
+
+Result:
+    position: 0.7907631797790527
+effort: 0.0
+stalled: false
+reached_goal: true
+
+Goal finished with status: SUCCEEDED
+exit code: 0
+finger reading after  (/joint_states):- 0.7999088653564453   at 19:14:20
+Empty readings (closed on nothing, settled /joint_states): 0.8000, 0.8000, 0.7999 -> empty = 0.800. The action reported reached_goal true, stalled false each time.
+
+==== Held readings: open to 0.58, David holds the piece by its base with the fingertip ends about 20 mm above the piece's bottom, close to 0.8.
+David: the pawn is 37 mm tall.
+
+---- 19:17:25  command 14: open to 0.58, for the pawn. David: '37 go'.
+finger reading before (/joint_states):- 0.7999154159545899
+$ ros2 action send_goal /gen3_lite_2f_gripper_controller/gripper_cmd control_msgs/action/GripperCommand "{command: {position: 0.58, max_effort: 0.0}}"
+Waiting for an action server to become available...
+Sending goal:
+     command:
+  position: 0.58
+  max_effort: 0.0
+
+Goal accepted with ID: a02acb755b97418b8a28ae69923c2695
+
+Result:
+    position: 0.5899686218261719
+effort: 0.0
+stalled: false
+reached_goal: true
+
+Goal finished with status: SUCCEEDED
+exit code: 0
+finger reading after  (/joint_states):- 0.5794791984558106   at 19:17:36
+
+---- 19:19:03  command 15: close to 0.8 on the PAWN (held reading 1 of 3). David holds it; go.
+finger reading before (/joint_states):- 0.5794735130310059
+$ ros2 action send_goal /gen3_lite_2f_gripper_controller/gripper_cmd control_msgs/action/GripperCommand "{command: {position: 0.8, max_effort: 0.0}}"
+Waiting for an action server to become available...
+Sending goal:
+     command:
+  position: 0.8
+  max_effort: 0.0
+
+Goal accepted with ID: f8ec003aaa0a41968053ac8b00c72fff
+
+Result:
+    position: 0.7900833389282227
+effort: 0.0
+stalled: false
+reached_goal: true
+
+Goal finished with status: SUCCEEDED
+exit code: 0
+finger reading after  (/joint_states):- 0.8007139709472657   at 19:19:12
+Pawn, held with the fingertip ends about 20 mm above its bottom: reading 0.8007 = the empty reading (0.800).
+   (Whether the pawn was really gripped and how firmly: asked, not answered.)
+19:21 David: grip lower, "1.5 or 1.2 cm, not 2 cm" -> grip_height 0.015 (or 0.012) instead of the default 0.020.
+   No go in that message: nothing sent; the fingers are still closed (0.80) on the pawn.
+David about the 20 mm reading: at 20 mm the fingers could not grip the piece where he wanted them to (message cut off).
+
+---- 19:21:20  command 16: open to 0.58, letting go of the pawn. David: go.
+finger reading before (/joint_states):- 0.8007130439758302
+$ ros2 action send_goal /gen3_lite_2f_gripper_controller/gripper_cmd control_msgs/action/GripperCommand "{command: {position: 0.58, max_effort: 0.0}}"
+Waiting for an action server to become available...
+Sending goal:
+     command:
+  position: 0.58
+  max_effort: 0.0
+
+Goal accepted with ID: e2c2aa5a70c34a028c5d23321c227dc5
+
+Result:
+    position: 0.5888065704345704
+effort: 0.0
+stalled: false
+reached_goal: true
+
+Goal finished with status: SUCCEEDED
+exit code: 0
+finger reading after  (/joint_states):- 0.5794622039794922   at 19:21:28
+David holds the pawn where he wants it gripped: fingertip ends 14 mm above the pawn's bottom (his number; it is also the example that had been given).
+
+---- 19:21:57  command 17: close to 0.8 on the PAWN held at 14 mm (held reading). David: '14 go'.
+finger reading before (/joint_states):- 0.5794594230651856
+$ ros2 action send_goal /gen3_lite_2f_gripper_controller/gripper_cmd control_msgs/action/GripperCommand "{command: {position: 0.8, max_effort: 0.0}}"
+Waiting for an action server to become available...
+Sending goal:
+     command:
+  position: 0.8
+  max_effort: 0.0
+
+Goal accepted with ID: 688f26256fce465fa0558a48f250412b
+
+Result:
+    position: 0.7900804962158203
+effort: 0.0
+stalled: false
+reached_goal: true
+
+Goal finished with status: SUCCEEDED
+exit code: 0
+finger reading after  (/joint_states):- 0.8007478981018067   at 19:22:05
+Pawn held at 14 mm: reading 0.8007 again. David pulled on it: held firmly ("紧").
+David decided: not the full 6 x 3 readings; one test each of knight, rook, king and queen.
+
+---- 19:23:33  command 18: open to 0.58, letting go of the pawn. David: go.
+finger reading before (/joint_states):- 0.8007620498657227
+$ ros2 action send_goal /gen3_lite_2f_gripper_controller/gripper_cmd control_msgs/action/GripperCommand "{command: {position: 0.58, max_effort: 0.0}}"
+Waiting for an action server to become available...
+Sending goal:
+     command:
+  position: 0.58
+  max_effort: 0.0
+
+Goal accepted with ID: 04b317db43dc417aa366a975e4c0e3bc
+
+Result:
+    position: 0.5885937377929688
+effort: 0.0
+stalled: false
+reached_goal: true
+
+Goal finished with status: SUCCEEDED
+exit code: 0
+finger reading after  (/joint_states):- 0.579449967956543   at 19:23:41
+
+---- 19:24:05  command 19: close to 0.8 on the KNIGHT held at about 14 mm. David: go.
+finger reading before (/joint_states):- 0.5794434173583985
+$ ros2 action send_goal /gen3_lite_2f_gripper_controller/gripper_cmd control_msgs/action/GripperCommand "{command: {position: 0.8, max_effort: 0.0}}"
+Waiting for an action server to become available...
+Sending goal:
+     command:
+  position: 0.8
+  max_effort: 0.0
+
+Goal accepted with ID: 8465836ecee042c096591afbf30ea6ba
+
+Result:
+    position: 0.79018592376709
+effort: 0.0
+stalled: false
+reached_goal: true
+
+Goal finished with status: SUCCEEDED
+exit code: 0
+finger reading after  (/joint_states):- 0.8007695274353028   at 19:24:17
+Knight held at about 14 mm: reading 0.8008. David pulled on it: held firmly.
+
+---- 19:24:54  command 20: open to 0.58, letting go of the knight. David: go.
+finger reading before (/joint_states):- 0.8008269996643067
+$ ros2 action send_goal /gen3_lite_2f_gripper_controller/gripper_cmd control_msgs/action/GripperCommand "{command: {position: 0.58, max_effort: 0.0}}"
+Waiting for an action server to become available...
+Sending goal:
+     command:
+  position: 0.58
+  max_effort: 0.0
+
+Goal accepted with ID: f69a810a981b4aae88f8fb8cacf75419
+
+Result:
+    position: 0.5891465217590333
+effort: 0.0
+stalled: false
+reached_goal: true
+
+Goal finished with status: SUCCEEDED
+exit code: 0
+finger reading after  (/joint_states):- 0.5794471870422364   at 19:25:04
+Reach check at grip_height 0.012 and 0.015 (surface_z -0.0607): both 64 of 64, room for all 30, models agree (step_03_reach_check_grip_height.txt).
+
+---- 19:25:22  command 21: close to 0.8 on the ROOK held at about 14 mm. David: go.
+finger reading before (/joint_states):- 0.579444344329834
+$ ros2 action send_goal /gen3_lite_2f_gripper_controller/gripper_cmd control_msgs/action/GripperCommand "{command: {position: 0.8, max_effort: 0.0}}"
+Waiting for an action server to become available...
+Sending goal:
+     command:
+  position: 0.8
+  max_effort: 0.0
+
+Goal accepted with ID: 0c41ec8ca19446028b57275b968ff2ea
+
+Result:
+    position: 0.790091805267334
+effort: 0.0
+stalled: false
+reached_goal: true
+
+Goal finished with status: SUCCEEDED
+exit code: 0
+finger reading after  (/joint_states):- 0.801699959564209   at 19:25:32
+Rook held at about 14 mm: reading 0.8017. David pulled on it: held firmly.
+David: king and queen need no test, their upper shape is about the same as the rook's. (No go in that message:
+nothing sent; the fingers are still closed on the rook.)
+
+---- 19:26:18  command 22: open to 0.58, letting go of the rook. David: go.
+finger reading before (/joint_states):- 0.8017018135070801
+$ ros2 action send_goal /gen3_lite_2f_gripper_controller/gripper_cmd control_msgs/action/GripperCommand "{command: {position: 0.58, max_effort: 0.0}}"
+Waiting for an action server to become available...
+Sending goal:
+     command:
+  position: 0.58
+  max_effort: 0.0
+
+Goal accepted with ID: 460d1a00d43347be86638cfbc8c32e29
+
+Result:
+    position: 0.5893047248840333
+effort: 0.0
+stalled: false
+reached_goal: true
+
+Goal finished with status: SUCCEEDED
+exit code: 0
+finger reading after  (/joint_states):- 0.5794509567260742   at 19:26:29
+
+==== Step 4 summary (22 finger commands, each after a go; every goal SUCCEEDED, stalled false, reached_goal true)
+Free width between the fingertips (David, caliper):
+   command  0.0   0.3     0.4   0.5   0.56  0.58  0.6   0.7
+   mm       150   90-93   65    45    33    29    24    5
+open_position 0.58, grip_gap 0.029.
+empty (closed on nothing): 0.8000 0.8000 0.7999.
+held: pawn 0.8007 (fingertip ends 20 mm above its bottom), pawn 0.8007 (14 mm), knight 0.8008, rook 0.8017.
+   Bishop, queen, king: not taken (David's decision; same middle block, upper shape like the rook's).
+   Pulled by hand at 14 mm: pawn, knight, rook all held firmly.
+The four conditions:
+   1 readings repeat within 0.01                      yes (as far as taken: one reading per piece, the pawn twice)
+   2 held_min >= open_position + 0.03                 yes (0.80 against 0.61)
+   3 empty - held_max >= 0.06                         NO  (0.800 - 0.802): the reading on a piece is the reading on nothing.
+       The flexible fingertip segments bend round an 11 mm piece; the finger joint closes all the way.
+   4 open_position + 0.06 < missed_reading <= 0.80    yes with missed_reading 0.80
+-> as the checklist says for a failed condition: grasp_check:=false and missed_reading 0.80 for the whole session;
+   step 9 (grasp check on) cannot be done. held_max - open_position = 0.22 (> 0.06).
+grip_height: 0.014 instead of the default 0.020 (David: at 20 mm the fingers do not grip the piece where he wants).
+Differences from what the code and checklist say:
+   - kinova_executor.py comment: "0.0 = fully open (about 111 mm between the fingertips)"; measured 150 mm.
+   - the action result's position is about 0.01 short of where the finger settles (result 0.79, /joint_states 0.80;
+     opening: result 0.589, settled 0.579). The executor reads /joint_states.
+   - close_gripper's docstring: "the gripper action never reports success" when stopped on a piece; here it did
+     report SUCCEEDED every time, because the joint reached 0.8 even with a piece.
+GRIP="-p open_position:=0.58 -p grip_gap:=0.029 -p grip_piece_radius:=0.010 -p missed_reading:=0.80 -p grip_height:=0.014"

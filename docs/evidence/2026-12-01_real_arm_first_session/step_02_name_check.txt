@@ -1,0 +1,114 @@
+Step 2 - name check on the running bring-up (read-only queries; nothing commanded)
+Date: 2026-12-01 17:59 EST
+Bring-up found already running in container 'kinova' (started earlier by the people at the station):
+
+ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST RMW=default
+
+$ ros2 node list --no-daemon --spin-time 4
+/controller_manager
+/fault_controller
+/gen3_lite_2f_gripper_controller
+/interactive_marker_display_98167142535680
+/joint_state_broadcaster
+/joint_trajectory_controller
+/kortexmultiinterfacehardware
+/move_group
+/move_group/moveit
+/move_group_private_110861838181616
+/moveit_1509807729
+/moveit_simple_controller_manager
+/robot_state_publisher
+/rviz2_moveit
+/rviz2_moveit
+/rviz2_moveit_private_133271976871440
+/static_transform_publisher
+/transform_listener_impl_5948514ca5f0
+/transform_listener_impl_64d40925e7e0
+/transform_listener_impl_7935cc29a210
+/twist_controller
+WARNING: Be aware that there are nodes in the graph that share an exact name, which can have unintended side effects.
+
+$ ros2 node list | grep -c controller_manager
+2
+
+$ ros2 control list_controllers
+[INFO] [1796165999.240748249] [_ros2cli_1243]: waiting for service /controller_manager/list_controllers to become available...
+joint_trajectory_controller     joint_trajectory_controller/JointTrajectoryController       active  
+twist_controller                picknik_twist_controller/PicknikTwistController             inactive
+joint_state_broadcaster         joint_state_broadcaster/JointStateBroadcaster               active  
+gen3_lite_2f_gripper_controller position_controllers/GripperActionController                active  
+fault_controller                picknik_reset_fault_controller/PicknikResetFaultController  active  
+
+$ ros2 topic echo /joint_states --once
+A message was lost!!!
+	total count change:1
+	total count: 1---
+header:
+  stamp:
+    sec: 1796166004
+    nanosec: 798928229
+  frame_id: base_link
+name:
+- joint_1
+- joint_2
+- joint_3
+- joint_4
+- joint_5
+- joint_6
+- right_finger_bottom_joint
+position:
+- -0.05204083086123834
+- 0.40967513575132525
+- 2.394612186813392
+- -1.5359185038947825
+- -0.6987431625840141
+- -1.5172806373219725
+- 0.5444833076477051
+velocity:
+- 4.7633474157140955e-05
+- -7.947916078479872e-06
+- -2.1194862787617224e-05
+- -0.00014802681251408148
+- -3.6985413606805705e-05
+- 0.00014794311734530208
+- 0.0
+effort:
+- -0.17182765901088715
+- -3.0233118534088135
+- 4.364422798156738
+- 0.2961912453174591
+- -0.13311965763568878
+- -0.3095031976699829
+- .nan
+---
+
+$ ros2 action list | grep -i gripper
+
+$ ros2 service list | grep -E compute_fk|compute_ik|plan_kinematic_path
+/compute_cartesian_path
+/compute_fk
+/compute_ik
+/plan_kinematic_path
+
+---- added 18:00: the action list again (the first try hid an error behind grep), and exact counts
+$ ros2 action list
+/execute_trajectory
+/gen3_lite_2f_gripper_controller/gripper_cmd
+/joint_trajectory_controller/follow_joint_trajectory
+/move_action
+
+$ ros2 action info /gen3_lite_2f_gripper_controller/gripper_cmd -t
+Action: /gen3_lite_2f_gripper_controller/gripper_cmd
+Action clients: 1
+    /moveit_simple_controller_manager [control_msgs/action/GripperCommand]
+Action servers: 1
+    /gen3_lite_2f_gripper_controller [control_msgs/action/GripperCommand]
+
+$ ros2 node list | grep -c "^/controller_manager$"   (exact name)
+1
+$ ros2 node list | grep controller_manager
+/controller_manager
+/moveit_simple_controller_manager
+
+$ docker top kinova (ros2_control_node processes)
+1

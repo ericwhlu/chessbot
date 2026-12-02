@@ -1,0 +1,31 @@
+Step 10 - a capture. Node of step 6 (step_06c_arm_node.log).
+20:42 David: go. NOT SENT: webcam frame23_before_capture shows pieces on a6, c5, c4, d6, d4, d3 and one beside the h-file, but none on d5 and none on e4 (the capture described was e4 x d5). Reported to David.
+
+20:44 David: 'A go' = capture with the pieces as they stand: d4 x c5. Webcam frame24_before_capture: pieces on a6 (+3.6,+2.2), c5 (+3.8,+3.5), c4 (-1.4,+1.8), d6 (+7.8,+4.5), d4 (+0.5,-0.6), d3 (+4.0,+3.5), one beside the h-file; the place for the captured piece beside a4 is free. All six declared as occupied.
+
+---- 20:36:49  id 20  capture d4 x c5: the piece on c5 to the first place for captured pieces, then d4 -> c5. David: 'A go'.
+$ send '"actions": [{"pick": "c5", "place": "DISCARD"}, {"pick": "d4", "place": "c5"}], "occupied": ["a6","c5","c4","d6","d4","d3"]'    (id 20)
+sent id 20 (ros2 topic pub exit 0)
+waited 81 s; arm_done seen
+arm node log since the command:
+[INFO] [1796175412.149637627] [arm_adapter]: arm_actions: id 20 move test (2 action(s))
+[INFO] [1796175412.202747471] [chess_kinova_arm]: action 1/2: c5 (0.308, -0.060) -> DISCARD (0.348, -0.210); fingers open along 90 deg at the pick, 90 deg at the place
+[INFO] [1796175425.700205686] [chess_kinova_arm]: c5: fingers closed at 0.80
+[INFO] [1796175449.779789008] [chess_kinova_arm]: action 2/2: d4 (0.348, -0.020) -> c5 (0.308, -0.060); fingers open along 135 deg at the pick, 135 deg at the place
+[INFO] [1796175462.554151557] [chess_kinova_arm]: d4: fingers closed at 0.81
+[INFO] [1796175490.861836068] [arm_adapter]: arm_done: id 20 ok
+tags decoded: 2
+tags decoded: 4
+piece beside the board: X -48 mm, Y 186 mm (area 1601 px)
+piece on a6: +4.1 mm towards the h-file, +2.2 mm towards rank 1 from the square's centre (area 1435 px)
+piece on c5: -1.6 mm towards the h-file, -1.9 mm towards rank 1 from the square's centre (area 2050 px)
+piece on c4: -1.3 mm towards the h-file, +1.9 mm towards rank 1 from the square's centre (area 1446 px)
+piece on d6: +8.2 mm towards the h-file, +4.3 mm towards rank 1 from the square's centre (area 1420 px)
+piece on d3: +4.4 mm towards the h-file, +3.5 mm towards rank 1 from the square's centre (area 1318 px)
+piece beside the board: X 383 mm, Y 63 mm (area 1345 px)
+pieces on the sheet: 7
+   -> id 20: arm_done ok 79 s after the command. Log: action 1/2 c5 -> DISCARD (0.348, -0.210), fingers along 90 deg
+      (world) at pick and place, reading 0.80; action 2/2 d4 -> c5, fingers along 135 deg at pick and place, reading 0.81.
+      Webcam frame26_after_capture: the captured piece stands beside a4 at X -48, Y 186 mm (the place is X -50, Y 180);
+      the capturing piece stands on c5 at -1.6, -1.9 mm; d4 is empty; a6, c4, d6, d3 did not move (within 0.5 mm).
+==== Step 10 PASSED (capture d4 x c5 instead of e4 x d5; whether the captured piece stands upright: David to confirm).

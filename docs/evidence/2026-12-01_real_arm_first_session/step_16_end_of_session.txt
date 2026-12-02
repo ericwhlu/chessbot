@@ -1,0 +1,41 @@
+End of the session (2026-12-01, about 20:50). David: "that is all for today; put the arm back in the retract
+position; if we changed code locally, push it to GitHub."
+
+1. Code / git (read-only check, nothing changed by it):
+   $ git status -sb                                   -> ## feature/integration...origin/feature/integration   (clean)
+   $ git log --oneline origin/feature/integration..HEAD   -> (nothing)
+   No source file was edited today and nothing was committed, so there is nothing to push. All corrections were
+   command-line parameters; they are in values.md and in the per-step files, outside the repository.
+
+2. The retract position. Not a step of Part 1 (the checklist's "Before leaving" says nothing about the arm's pose).
+   What exists:
+   - chess_brain's own parking pose RETRACT = (-0.0527, 0.3669, 2.59, -1.5359, -0.6988, -1.5189) rad
+     = (-3.0, 21.0, 148.4, -88.0, -40.0, -87.0) deg: the arm's built-in Retract with joint 3 just inside MoveIt's
+     limit (the course site: the built-in pose has joint 3 at 2.62-2.63 rad against a limit of 2.61).
+     Reached by starting arm_adapter_node with park:=retract (checklist Part 2: "Pass at start-up: the log says
+     `arm ready at the RETRACT pose` and the arm waits folded, clear of the board"). prepare() moves the joints
+     straight to the parking pose at min(speed, 0.2); it does not move the fingers.
+   - The arm's built-in Retract in the Kinova web app: only with the ROS launch stopped (course site: "Once ROS 2
+     connects ... the web interface cannot be used for movement").
+   By the package's kinematics (computed, nothing moved), joints interpolated from WORK to RETRACT:
+     WORK:    end_effector_link (0.201,  0.012, 0.264), fingertips (0.209,  0.016, 0.097), 157 mm above the board
+     halfway: end_effector_link (0.161, -0.038, 0.262), fingertips (0.184, -0.032, 0.095), 156 mm
+     RETRACT: end_effector_link (0.112, -0.071, 0.252), fingertips (0.149, -0.069, 0.088), 149 mm
+   Joint changes: base -26 deg, shoulder +20, elbow +18, joints 4 and 5 under 10, joint 6 (gripper about its own
+   axis) -200 deg. The gripper stays pointing down and moves about 9 cm back towards the base and 8 cm to the
+   arm's right, ending over the front of the mount plate, about 2 cm short of the sheet.
+   The path itself is MoveIt's choice; the pieces are not in its planning scene.
+   Proposed to David, waiting for his go.
+
+20:49 David: go (he was asked to clear the pieces near the arm, TA present, hand on the emergency stop).
+   Webcam frame33_before_retract: no piece left on the sheet or beside it (the sheet itself has been pushed askew
+   while clearing: it no longer matches board_x / board_y, which does not matter, no square is commanded any more).
+   The small orange spot (205 px) is still at the edge of the parked gripper although the sheet moved under it:
+   it is on the gripper or on the plate below it, not on the sheet. Not identified.
+20:49:46 arm node of step 6 stopped with SIGINT (arm idle at WORK, last line arm_done: id 22 ok)
+   Arm node started with park:=retract (log step_16_arm_node_retract.log). 11 s from the node's first line to
+   "arm ready at the RETRACT pose" / "executor prepared: the arm is ready" (the motion itself about 6.5 s).
+   /joint_states afterwards: joint_1 -0.0530, joint_2 0.3679, joint_3 2.5917, joint_4 -1.5351, joint_5 -0.6989,
+   joint_6 -1.5183 rad = RETRACT within 0.002 rad, velocities 0; finger 0.5747 (open at open_position, not moved).
+   joint_3 at 2.5917 is inside MoveIt's limit (2.61), so the next bring-up can plan from this pose.
+   Then the arm node was stopped with SIGINT (no motion). The bring-up launch (driver, MoveIt, RViz) still runs.

@@ -1,0 +1,22 @@
+# Step 5 - arm node, surface given 50 mm too high (true -0.0607). Started 2026-12-01 19:33:23 EST after David's go.
+# Before the start: webcam frame frame3_before_step5 shows the board empty (scanner: 8/8/8/8/8/8/8/8), nobody in the picture.
+# Arm joints before: -0.0520 0.4096 2.3976 -1.5355 -0.6989 -1.5176, finger 0.5794
+# $ ros2 run chess_brain arm_adapter_node --ros-args -p executor:=chess_brain.kinova_executor:pick_and_place -p square_size:=0.04 -p board_x:=0.4924 -p board_y:=-0.16 -p board_yaw_deg:=90.0 -p offboard_drop:=0.0 -p discard_x:=-0.05 -p discard_y:=0.14 -p surface_z:=-0.0107 -p travel_clearance:=0.10 -p open_position:=0.58 -p grip_gap:=0.029 -p grip_piece_radius:=0.010 -p missed_reading:=0.80 -p grip_height:=0.014 -p grasp_check:=false
+# stop (only after arm_done, arm at WORK): docker exec chess pkill -INT -f arm_adapter_node
+[WARN] [1796171605.453005877] [arm_adapter]: preparing the executor now: THE ARM MAY MOVE
+[INFO] [1796171605.455345193] [arm_adapter]: arm_adapter ready: executor chess_brain.kinova_executor:pick_and_place; a1 at (0.472, -0.140, -0.0107), h8 at (0.192, 0.140, -0.0107); grip direction: auto; looking at the board before moving: off
+[INFO] [1796171605.632683520] [chess_kinova_arm]: kinova_executor: Settings(gripper_length=0.157, grip_height=0.014, travel_clearance=0.1, place_clearance=0.003, open_position=0.58, speed=0.2, slow_speed=0.1, max_speed=0.2, grasp_check=False, missed_reading=0.8, park='work', floor_z=-0.0627)
+[INFO] [1796171608.170236556] [chess_kinova_arm]: MoveIt is ready.
+[INFO] [1796171608.203615908] [chess_kinova_arm]: end_effector_link: this package's kinematics and MoveIt differ by 0.00 mm.
+[INFO] [1796171608.765478446] [chess_kinova_arm]: Added the table and mount to MoveIt's planning scene.
+[INFO] [1796171615.224627037] [chess_kinova_arm]: arm ready at the WORK pose
+[INFO] [1796171615.260194304] [arm_adapter]: executor prepared: the arm is ready
+[INFO] [1796171789.230690939] [arm_adapter]: arm_actions: id 1 move test (1 action(s))
+[INFO] [1796171789.264120778] [chess_kinova_arm]: action 1/1: a1 (0.472, -0.140) -> h1 (0.472, 0.140)
+[INFO] [1796171806.253700010] [chess_kinova_arm]: a1: fingers closed at 0.80
+[INFO] [1796171838.325213883] [arm_adapter]: arm_done: id 1 ok
+[INFO] [1796171874.194321759] [arm_adapter]: arm_actions: id 2 move test (1 action(s))
+[INFO] [1796171874.235334761] [chess_kinova_arm]: action 1/1: a1 (0.472, -0.140) -> h1 (0.472, 0.140)
+[INFO] [1796171890.992150162] [chess_kinova_arm]: a1: fingers closed at 0.80
+[INFO] [1796171923.180215610] [arm_adapter]: arm_done: id 2 ok
+# stopped 19:48:33 with SIGINT after arm_done id 2, arm at WORK (David: go)
