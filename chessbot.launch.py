@@ -2,6 +2,8 @@
 import os
 from pathlib import Path
 import subprocess
+import sys
+import time
 import tempfile
 import xml.etree.ElementTree as ET
 
@@ -51,15 +53,22 @@ def prepare_world(target):
                 for key in ("ambient", "diffuse"):
                     ET.SubElement(mat, key).text = color
 
-    gui = ET.SubElement(world, "gui")
-    plugin = ET.SubElement(gui, "plugin", filename="MinimalScene", name="3D View")
-    ET.SubElement(plugin, "engine").text = "ogre"
-    ET.SubElement(plugin, "camera_pose").text = "1.09 0 .70 0 .74 3.14159265"
-    for filename, title in [("GzSceneManager","Scene Manager"), ("InteractiveViewControl","View control"),
-                            ("CameraTracking","Camera tracking"), ("WorldControl","World control"),
-                            ("EntityTree","Entity tree")]:
-        ET.SubElement(gui, "plugin", filename=filename, name=title)
     tree.write(target, encoding="utf-8", xml_declaration=True)
+
+
+def set_user_view():
+    # CameraTracking advertises this service when the GUI camera is available.
+    for _ in range(30):
+        response = subprocess.run([
+            "gz", "service", "-s", "/gui/move_to/pose", "--reqtype", "gz.msgs.GUICamera",
+            "--reptype", "gz.msgs.Boolean", "--timeout", "1000", "--req",
+            "pose: {position: {x: 1.09 y: 0 z: 0.70} orientation: {x: -0.361615 y: 0 z: 0.932327 w: 0}}"
+        ], capture_output=True, text=True)
+        if "data: true" in response.stdout:
+            return
+        time.sleep(1)
+    print("Automatic camera positioning unavailable. Use Entity Tree > chessboard_v4 > Move to.",
+          flush=True)
 
 
 def generate_launch_description():
@@ -103,7 +112,7 @@ def generate_launch_description():
     os.environ["GZ_SIM_RESOURCE_PATH"] = os.pathsep.join(filter(None, shares))
     server = ExecuteProcess(cmd=["gz", "sim", "-r", "-s", str(world_file), "--physics-engine",
                                  "gz-physics-bullet-featherstone-plugin"], output="screen")
-    gui = ExecuteProcess(cmd=["gz", "sim", "-g", "--render-engine", "ogre"], output="screen")
+    gui = ExecuteProcess(cmd=["gz", "sim", "-g", "-v", "4", "--render-engine", "ogre"], output="screen")
     def close_with(proc):
         return RegisterEventHandler(OnProcessExit(target_action=proc,
             on_exit=[EmitEvent(event=Shutdown(reason="Gazebo closed"))]))
@@ -111,6 +120,13 @@ def generate_launch_description():
                      parameters=[{**planning.robot_description, "use_sim_time": True}])
     arm = Node(package="ros_gz_sim", executable="create", output="screen",
                arguments=["-world", WORLD, "-name", "gen3", "-topic", "/robot_description"])
+    camera = ExecuteProcess(cmd=[sys.executable, str(ROOT / "chessbot.launch.py"), "--set-view"],
+                            output="screen")
+    def start_viewer(event, context):
+        if event.returncode != 0:
+            return [EmitEvent(event=Shutdown(reason="Failed to spawn the Gen3 Lite"))]
+        return [gui, camera]
+    on_arm_created = RegisterEventHandler(OnProcessExit(target_action=arm, on_exit=start_viewer))
     world_clock = f"/world/{WORLD}/clock"
     bridge = Node(package="ros_gz_bridge", executable="parameter_bridge",
                   arguments=[world_clock + "@rosgraph_msgs/msg/Clock[gz.msgs.Clock"],
@@ -118,8 +134,8 @@ def generate_launch_description():
     controllers = Node(package="controller_manager", executable="spawner", output="screen",
                        arguments=["joint_state_broadcaster", "joint_trajectory_controller",
                                   "gen3_lite_2f_gripper_controller", "--controller-manager-timeout", "120"])
-    return LaunchDescription([close_with(server), close_with(gui), server, publisher,
-                              arm, bridge, controllers, move_group, gui, rviz])
+    return LaunchDescription([close_with(server), close_with(gui), on_arm_created, server, publisher,
+                              arm, bridge, controllers, move_group, rviz])
 
 
 def run_from_vm():
@@ -158,6 +174,9 @@ def run_from_vm():
 
 if __name__ == "__main__":
     try:
-        run_from_vm()
+        if sys.argv[1:] == ["--set-view"]:
+            set_user_view()
+        else:
+            run_from_vm()
     except KeyboardInterrupt:
         raise SystemExit(130) from None
