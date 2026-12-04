@@ -3018,8 +3018,8 @@
         </collision>
       </link>
     </model>
-    <model name="king_d8">
-      <pose>0.18 -0.02 -0.0458 0 0 -1.570796327</pose>
+    <model name="king_e8">
+      <pose>0.18 0.02 -0.0458 0 0 -1.570796327</pose>
       <link name="piece">
         <inertial>
           <pose>0 0 0.02199999988 0 0 0</pose>
@@ -3143,8 +3143,8 @@
         </collision>
       </link>
     </model>
-    <model name="queen_e8">
-      <pose>0.18 0.02 -0.0458 0 0 -1.570796327</pose>
+    <model name="queen_d8">
+      <pose>0.18 -0.02 -0.0458 0 0 -1.570796327</pose>
       <link name="piece">
         <inertial>
           <pose>0 0.001909830142 0.01999999955 0 0 0</pose>
