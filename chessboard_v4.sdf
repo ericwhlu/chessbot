@@ -2971,16 +2971,49 @@
             </mesh>
           </geometry>
           <material>
-            <ambient>.17 .19 .21 1</ambient>
-            <diffuse>.17 .19 .21 1</diffuse>
+            <ambient>.86 .8 .69 1</ambient>
+            <diffuse>.86 .8 .69 1</diffuse>
           </material>
         </visual>
-        <collision name="piece">
+        <collision name="foot_center">
+          <pose>0 0 0.002 0 0 0</pose>
           <geometry>
-            <mesh>
-              <uri>model://chessbot/meshes/v4/king.stl</uri>
-              <scale>.001 .001 .001</scale>
-            </mesh>
+            <box>
+              <size>0.032 0.016 0.004</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="foot_front">
+          <pose>0 0.012 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.016 0.008 0.004</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="foot_back">
+          <pose>0 -0.012 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.016 0.008 0.004</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.032 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.024</length>
+            </cylinder>
           </geometry>
         </collision>
       </link>
@@ -3008,16 +3041,49 @@
             </mesh>
           </geometry>
           <material>
-            <ambient>.86 .8 .69 1</ambient>
-            <diffuse>.86 .8 .69 1</diffuse>
+            <ambient>.17 .19 .21 1</ambient>
+            <diffuse>.17 .19 .21 1</diffuse>
           </material>
         </visual>
-        <collision name="piece">
+        <collision name="foot_center">
+          <pose>0 0 0.002 0 0 0</pose>
           <geometry>
-            <mesh>
-              <uri>model://chessbot/meshes/v4/king.stl</uri>
-              <scale>.001 .001 .001</scale>
-            </mesh>
+            <box>
+              <size>0.032 0.016 0.004</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="foot_front">
+          <pose>0 0.012 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.016 0.008 0.004</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="foot_back">
+          <pose>0 -0.012 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.016 0.008 0.004</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.032 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.024</length>
+            </cylinder>
           </geometry>
         </collision>
       </link>
@@ -3045,16 +3111,34 @@
             </mesh>
           </geometry>
           <material>
-            <ambient>.17 .19 .21 1</ambient>
-            <diffuse>.17 .19 .21 1</diffuse>
+            <ambient>.86 .8 .69 1</ambient>
+            <diffuse>.86 .8 .69 1</diffuse>
           </material>
         </visual>
-        <collision name="piece">
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
           <geometry>
-            <mesh>
-              <uri>model://chessbot/meshes/v4/queen.stl</uri>
-              <scale>.001 .001 .001</scale>
-            </mesh>
+            <cylinder>
+              <radius>0.0098</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.03 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.02</length>
+            </cylinder>
           </geometry>
         </collision>
       </link>
@@ -3082,16 +3166,34 @@
             </mesh>
           </geometry>
           <material>
-            <ambient>.86 .8 .69 1</ambient>
-            <diffuse>.86 .8 .69 1</diffuse>
+            <ambient>.17 .19 .21 1</ambient>
+            <diffuse>.17 .19 .21 1</diffuse>
           </material>
         </visual>
-        <collision name="piece">
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
           <geometry>
-            <mesh>
-              <uri>model://chessbot/meshes/v4/queen.stl</uri>
-              <scale>.001 .001 .001</scale>
-            </mesh>
+            <cylinder>
+              <radius>0.0098</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.03 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.02</length>
+            </cylinder>
           </geometry>
         </collision>
       </link>
@@ -3119,16 +3221,34 @@
             </mesh>
           </geometry>
           <material>
-            <ambient>.17 .19 .21 1</ambient>
-            <diffuse>.17 .19 .21 1</diffuse>
+            <ambient>.86 .8 .69 1</ambient>
+            <diffuse>.86 .8 .69 1</diffuse>
           </material>
         </visual>
-        <collision name="piece">
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
           <geometry>
-            <mesh>
-              <uri>model://chessbot/meshes/v4/bishop.stl</uri>
-              <scale>.001 .001 .001</scale>
-            </mesh>
+            <cylinder>
+              <radius>0.012</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
           </geometry>
         </collision>
       </link>
@@ -3156,16 +3276,34 @@
             </mesh>
           </geometry>
           <material>
-            <ambient>.17 .19 .21 1</ambient>
-            <diffuse>.17 .19 .21 1</diffuse>
+            <ambient>.86 .8 .69 1</ambient>
+            <diffuse>.86 .8 .69 1</diffuse>
           </material>
         </visual>
-        <collision name="piece">
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
           <geometry>
-            <mesh>
-              <uri>model://chessbot/meshes/v4/bishop.stl</uri>
-              <scale>.001 .001 .001</scale>
-            </mesh>
+            <cylinder>
+              <radius>0.012</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
           </geometry>
         </collision>
       </link>
@@ -3193,16 +3331,34 @@
             </mesh>
           </geometry>
           <material>
-            <ambient>.86 .8 .69 1</ambient>
-            <diffuse>.86 .8 .69 1</diffuse>
+            <ambient>.17 .19 .21 1</ambient>
+            <diffuse>.17 .19 .21 1</diffuse>
           </material>
         </visual>
-        <collision name="piece">
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
           <geometry>
-            <mesh>
-              <uri>model://chessbot/meshes/v4/bishop.stl</uri>
-              <scale>.001 .001 .001</scale>
-            </mesh>
+            <cylinder>
+              <radius>0.012</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
           </geometry>
         </collision>
       </link>
@@ -3230,16 +3386,34 @@
             </mesh>
           </geometry>
           <material>
-            <ambient>.86 .8 .69 1</ambient>
-            <diffuse>.86 .8 .69 1</diffuse>
+            <ambient>.17 .19 .21 1</ambient>
+            <diffuse>.17 .19 .21 1</diffuse>
           </material>
         </visual>
-        <collision name="piece">
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
           <geometry>
-            <mesh>
-              <uri>model://chessbot/meshes/v4/bishop.stl</uri>
-              <scale>.001 .001 .001</scale>
-            </mesh>
+            <cylinder>
+              <radius>0.012</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
           </geometry>
         </collision>
       </link>
@@ -3267,16 +3441,34 @@
             </mesh>
           </geometry>
           <material>
-            <ambient>.17 .19 .21 1</ambient>
-            <diffuse>.17 .19 .21 1</diffuse>
+            <ambient>.86 .8 .69 1</ambient>
+            <diffuse>.86 .8 .69 1</diffuse>
           </material>
         </visual>
-        <collision name="piece">
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
           <geometry>
-            <mesh>
-              <uri>model://chessbot/meshes/v4/knight.stl</uri>
-              <scale>.001 .001 .001</scale>
-            </mesh>
+            <cylinder>
+              <radius>0.01</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
           </geometry>
         </collision>
       </link>
@@ -3304,16 +3496,34 @@
             </mesh>
           </geometry>
           <material>
-            <ambient>.17 .19 .21 1</ambient>
-            <diffuse>.17 .19 .21 1</diffuse>
+            <ambient>.86 .8 .69 1</ambient>
+            <diffuse>.86 .8 .69 1</diffuse>
           </material>
         </visual>
-        <collision name="piece">
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
           <geometry>
-            <mesh>
-              <uri>model://chessbot/meshes/v4/knight.stl</uri>
-              <scale>.001 .001 .001</scale>
-            </mesh>
+            <cylinder>
+              <radius>0.01</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
           </geometry>
         </collision>
       </link>
@@ -3341,16 +3551,34 @@
             </mesh>
           </geometry>
           <material>
-            <ambient>.86 .8 .69 1</ambient>
-            <diffuse>.86 .8 .69 1</diffuse>
+            <ambient>.17 .19 .21 1</ambient>
+            <diffuse>.17 .19 .21 1</diffuse>
           </material>
         </visual>
-        <collision name="piece">
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
           <geometry>
-            <mesh>
-              <uri>model://chessbot/meshes/v4/knight.stl</uri>
-              <scale>.001 .001 .001</scale>
-            </mesh>
+            <cylinder>
+              <radius>0.01</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
           </geometry>
         </collision>
       </link>
@@ -3378,16 +3606,34 @@
             </mesh>
           </geometry>
           <material>
-            <ambient>.86 .8 .69 1</ambient>
-            <diffuse>.86 .8 .69 1</diffuse>
+            <ambient>.17 .19 .21 1</ambient>
+            <diffuse>.17 .19 .21 1</diffuse>
           </material>
         </visual>
-        <collision name="piece">
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
           <geometry>
-            <mesh>
-              <uri>model://chessbot/meshes/v4/knight.stl</uri>
-              <scale>.001 .001 .001</scale>
-            </mesh>
+            <cylinder>
+              <radius>0.01</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
           </geometry>
         </collision>
       </link>
@@ -3415,16 +3661,33 @@
             </mesh>
           </geometry>
           <material>
-            <ambient>.17 .19 .21 1</ambient>
-            <diffuse>.17 .19 .21 1</diffuse>
+            <ambient>.86 .8 .69 1</ambient>
+            <diffuse>.86 .8 .69 1</diffuse>
           </material>
         </visual>
-        <collision name="piece">
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
           <geometry>
-            <mesh>
-              <uri>model://chessbot/meshes/v4/rook.stl</uri>
-              <scale>.001 .001 .001</scale>
-            </mesh>
+            <box>
+              <size>0.024 0.024 0.004</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
           </geometry>
         </collision>
       </link>
@@ -3452,16 +3715,33 @@
             </mesh>
           </geometry>
           <material>
-            <ambient>.17 .19 .21 1</ambient>
-            <diffuse>.17 .19 .21 1</diffuse>
+            <ambient>.86 .8 .69 1</ambient>
+            <diffuse>.86 .8 .69 1</diffuse>
           </material>
         </visual>
-        <collision name="piece">
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
           <geometry>
-            <mesh>
-              <uri>model://chessbot/meshes/v4/rook.stl</uri>
-              <scale>.001 .001 .001</scale>
-            </mesh>
+            <box>
+              <size>0.024 0.024 0.004</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
           </geometry>
         </collision>
       </link>
@@ -3489,16 +3769,33 @@
             </mesh>
           </geometry>
           <material>
-            <ambient>.86 .8 .69 1</ambient>
-            <diffuse>.86 .8 .69 1</diffuse>
+            <ambient>.17 .19 .21 1</ambient>
+            <diffuse>.17 .19 .21 1</diffuse>
           </material>
         </visual>
-        <collision name="piece">
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
           <geometry>
-            <mesh>
-              <uri>model://chessbot/meshes/v4/rook.stl</uri>
-              <scale>.001 .001 .001</scale>
-            </mesh>
+            <box>
+              <size>0.024 0.024 0.004</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
           </geometry>
         </collision>
       </link>
@@ -3526,16 +3823,33 @@
             </mesh>
           </geometry>
           <material>
-            <ambient>.86 .8 .69 1</ambient>
-            <diffuse>.86 .8 .69 1</diffuse>
+            <ambient>.17 .19 .21 1</ambient>
+            <diffuse>.17 .19 .21 1</diffuse>
           </material>
         </visual>
-        <collision name="piece">
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
           <geometry>
-            <mesh>
-              <uri>model://chessbot/meshes/v4/rook.stl</uri>
-              <scale>.001 .001 .001</scale>
-            </mesh>
+            <box>
+              <size>0.024 0.024 0.004</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
           </geometry>
         </collision>
       </link>
@@ -3563,16 +3877,34 @@
             </mesh>
           </geometry>
           <material>
-            <ambient>.17 .19 .21 1</ambient>
-            <diffuse>.17 .19 .21 1</diffuse>
+            <ambient>.86 .8 .69 1</ambient>
+            <diffuse>.86 .8 .69 1</diffuse>
           </material>
         </visual>
-        <collision name="piece">
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
           <geometry>
-            <mesh>
-              <uri>model://chessbot/meshes/v4/pawn.stl</uri>
-              <scale>.001 .001 .001</scale>
-            </mesh>
+            <cylinder>
+              <radius>0.012</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
           </geometry>
         </collision>
       </link>
@@ -3600,16 +3932,34 @@
             </mesh>
           </geometry>
           <material>
-            <ambient>.17 .19 .21 1</ambient>
-            <diffuse>.17 .19 .21 1</diffuse>
+            <ambient>.86 .8 .69 1</ambient>
+            <diffuse>.86 .8 .69 1</diffuse>
           </material>
         </visual>
-        <collision name="piece">
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
           <geometry>
-            <mesh>
-              <uri>model://chessbot/meshes/v4/pawn.stl</uri>
-              <scale>.001 .001 .001</scale>
-            </mesh>
+            <cylinder>
+              <radius>0.012</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
           </geometry>
         </collision>
       </link>
@@ -3637,16 +3987,34 @@
             </mesh>
           </geometry>
           <material>
-            <ambient>.17 .19 .21 1</ambient>
-            <diffuse>.17 .19 .21 1</diffuse>
+            <ambient>.86 .8 .69 1</ambient>
+            <diffuse>.86 .8 .69 1</diffuse>
           </material>
         </visual>
-        <collision name="piece">
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
           <geometry>
-            <mesh>
-              <uri>model://chessbot/meshes/v4/pawn.stl</uri>
-              <scale>.001 .001 .001</scale>
-            </mesh>
+            <cylinder>
+              <radius>0.012</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
           </geometry>
         </collision>
       </link>
@@ -3674,16 +4042,34 @@
             </mesh>
           </geometry>
           <material>
-            <ambient>.17 .19 .21 1</ambient>
-            <diffuse>.17 .19 .21 1</diffuse>
+            <ambient>.86 .8 .69 1</ambient>
+            <diffuse>.86 .8 .69 1</diffuse>
           </material>
         </visual>
-        <collision name="piece">
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
           <geometry>
-            <mesh>
-              <uri>model://chessbot/meshes/v4/pawn.stl</uri>
-              <scale>.001 .001 .001</scale>
-            </mesh>
+            <cylinder>
+              <radius>0.012</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
           </geometry>
         </collision>
       </link>
@@ -3711,16 +4097,34 @@
             </mesh>
           </geometry>
           <material>
-            <ambient>.17 .19 .21 1</ambient>
-            <diffuse>.17 .19 .21 1</diffuse>
+            <ambient>.86 .8 .69 1</ambient>
+            <diffuse>.86 .8 .69 1</diffuse>
           </material>
         </visual>
-        <collision name="piece">
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
           <geometry>
-            <mesh>
-              <uri>model://chessbot/meshes/v4/pawn.stl</uri>
-              <scale>.001 .001 .001</scale>
-            </mesh>
+            <cylinder>
+              <radius>0.012</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
           </geometry>
         </collision>
       </link>
@@ -3748,16 +4152,34 @@
             </mesh>
           </geometry>
           <material>
-            <ambient>.17 .19 .21 1</ambient>
-            <diffuse>.17 .19 .21 1</diffuse>
+            <ambient>.86 .8 .69 1</ambient>
+            <diffuse>.86 .8 .69 1</diffuse>
           </material>
         </visual>
-        <collision name="piece">
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
           <geometry>
-            <mesh>
-              <uri>model://chessbot/meshes/v4/pawn.stl</uri>
-              <scale>.001 .001 .001</scale>
-            </mesh>
+            <cylinder>
+              <radius>0.012</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
           </geometry>
         </collision>
       </link>
@@ -3785,16 +4207,34 @@
             </mesh>
           </geometry>
           <material>
-            <ambient>.17 .19 .21 1</ambient>
-            <diffuse>.17 .19 .21 1</diffuse>
+            <ambient>.86 .8 .69 1</ambient>
+            <diffuse>.86 .8 .69 1</diffuse>
           </material>
         </visual>
-        <collision name="piece">
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
           <geometry>
-            <mesh>
-              <uri>model://chessbot/meshes/v4/pawn.stl</uri>
-              <scale>.001 .001 .001</scale>
-            </mesh>
+            <cylinder>
+              <radius>0.012</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
           </geometry>
         </collision>
       </link>
@@ -3822,16 +4262,34 @@
             </mesh>
           </geometry>
           <material>
-            <ambient>.17 .19 .21 1</ambient>
-            <diffuse>.17 .19 .21 1</diffuse>
+            <ambient>.86 .8 .69 1</ambient>
+            <diffuse>.86 .8 .69 1</diffuse>
           </material>
         </visual>
-        <collision name="piece">
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
           <geometry>
-            <mesh>
-              <uri>model://chessbot/meshes/v4/pawn.stl</uri>
-              <scale>.001 .001 .001</scale>
-            </mesh>
+            <cylinder>
+              <radius>0.012</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
           </geometry>
         </collision>
       </link>
@@ -3859,16 +4317,34 @@
             </mesh>
           </geometry>
           <material>
-            <ambient>.86 .8 .69 1</ambient>
-            <diffuse>.86 .8 .69 1</diffuse>
+            <ambient>.17 .19 .21 1</ambient>
+            <diffuse>.17 .19 .21 1</diffuse>
           </material>
         </visual>
-        <collision name="piece">
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
           <geometry>
-            <mesh>
-              <uri>model://chessbot/meshes/v4/pawn.stl</uri>
-              <scale>.001 .001 .001</scale>
-            </mesh>
+            <cylinder>
+              <radius>0.012</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
           </geometry>
         </collision>
       </link>
@@ -3896,16 +4372,34 @@
             </mesh>
           </geometry>
           <material>
-            <ambient>.86 .8 .69 1</ambient>
-            <diffuse>.86 .8 .69 1</diffuse>
+            <ambient>.17 .19 .21 1</ambient>
+            <diffuse>.17 .19 .21 1</diffuse>
           </material>
         </visual>
-        <collision name="piece">
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
           <geometry>
-            <mesh>
-              <uri>model://chessbot/meshes/v4/pawn.stl</uri>
-              <scale>.001 .001 .001</scale>
-            </mesh>
+            <cylinder>
+              <radius>0.012</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
           </geometry>
         </collision>
       </link>
@@ -3933,16 +4427,34 @@
             </mesh>
           </geometry>
           <material>
-            <ambient>.86 .8 .69 1</ambient>
-            <diffuse>.86 .8 .69 1</diffuse>
+            <ambient>.17 .19 .21 1</ambient>
+            <diffuse>.17 .19 .21 1</diffuse>
           </material>
         </visual>
-        <collision name="piece">
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
           <geometry>
-            <mesh>
-              <uri>model://chessbot/meshes/v4/pawn.stl</uri>
-              <scale>.001 .001 .001</scale>
-            </mesh>
+            <cylinder>
+              <radius>0.012</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
           </geometry>
         </collision>
       </link>
@@ -3970,16 +4482,34 @@
             </mesh>
           </geometry>
           <material>
-            <ambient>.86 .8 .69 1</ambient>
-            <diffuse>.86 .8 .69 1</diffuse>
+            <ambient>.17 .19 .21 1</ambient>
+            <diffuse>.17 .19 .21 1</diffuse>
           </material>
         </visual>
-        <collision name="piece">
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
           <geometry>
-            <mesh>
-              <uri>model://chessbot/meshes/v4/pawn.stl</uri>
-              <scale>.001 .001 .001</scale>
-            </mesh>
+            <cylinder>
+              <radius>0.012</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
           </geometry>
         </collision>
       </link>
@@ -4007,16 +4537,34 @@
             </mesh>
           </geometry>
           <material>
-            <ambient>.86 .8 .69 1</ambient>
-            <diffuse>.86 .8 .69 1</diffuse>
+            <ambient>.17 .19 .21 1</ambient>
+            <diffuse>.17 .19 .21 1</diffuse>
           </material>
         </visual>
-        <collision name="piece">
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
           <geometry>
-            <mesh>
-              <uri>model://chessbot/meshes/v4/pawn.stl</uri>
-              <scale>.001 .001 .001</scale>
-            </mesh>
+            <cylinder>
+              <radius>0.012</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
           </geometry>
         </collision>
       </link>
@@ -4044,16 +4592,34 @@
             </mesh>
           </geometry>
           <material>
-            <ambient>.86 .8 .69 1</ambient>
-            <diffuse>.86 .8 .69 1</diffuse>
+            <ambient>.17 .19 .21 1</ambient>
+            <diffuse>.17 .19 .21 1</diffuse>
           </material>
         </visual>
-        <collision name="piece">
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
           <geometry>
-            <mesh>
-              <uri>model://chessbot/meshes/v4/pawn.stl</uri>
-              <scale>.001 .001 .001</scale>
-            </mesh>
+            <cylinder>
+              <radius>0.012</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
           </geometry>
         </collision>
       </link>
@@ -4081,16 +4647,34 @@
             </mesh>
           </geometry>
           <material>
-            <ambient>.86 .8 .69 1</ambient>
-            <diffuse>.86 .8 .69 1</diffuse>
+            <ambient>.17 .19 .21 1</ambient>
+            <diffuse>.17 .19 .21 1</diffuse>
           </material>
         </visual>
-        <collision name="piece">
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
           <geometry>
-            <mesh>
-              <uri>model://chessbot/meshes/v4/pawn.stl</uri>
-              <scale>.001 .001 .001</scale>
-            </mesh>
+            <cylinder>
+              <radius>0.012</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
           </geometry>
         </collision>
       </link>
@@ -4118,16 +4702,34 @@
             </mesh>
           </geometry>
           <material>
-            <ambient>.86 .8 .69 1</ambient>
-            <diffuse>.86 .8 .69 1</diffuse>
+            <ambient>.17 .19 .21 1</ambient>
+            <diffuse>.17 .19 .21 1</diffuse>
           </material>
         </visual>
-        <collision name="piece">
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
           <geometry>
-            <mesh>
-              <uri>model://chessbot/meshes/v4/pawn.stl</uri>
-              <scale>.001 .001 .001</scale>
-            </mesh>
+            <cylinder>
+              <radius>0.012</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
           </geometry>
         </collision>
       </link>
