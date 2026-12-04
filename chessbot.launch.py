@@ -111,8 +111,10 @@ def generate_launch_description():
                      parameters=[{**planning.robot_description, "use_sim_time": True}])
     arm = Node(package="ros_gz_sim", executable="create", output="screen",
                arguments=["-world", WORLD, "-name", "gen3", "-topic", "/robot_description"])
+    world_clock = f"/world/{WORLD}/clock"
     bridge = Node(package="ros_gz_bridge", executable="parameter_bridge",
-                  arguments=["/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock"])
+                  arguments=[world_clock + "@rosgraph_msgs/msg/Clock[gz.msgs.Clock"],
+                  remappings=[(world_clock, "/clock")])
     controllers = Node(package="controller_manager", executable="spawner", output="screen",
                        arguments=["joint_state_broadcaster", "joint_trajectory_controller",
                                   "gen3_lite_2f_gripper_controller", "--controller-manager-timeout", "120"])
@@ -146,7 +148,8 @@ def run_from_vm():
                 import atexit
                 atexit.register(subprocess.run, ["xhost", "-SI:localuser:root"])
         cmd = ["docker", "run", "--rm", "--init", "--name", "chessbot-sim", "-i", "-e", f"DISPLAY={display}",
-               "-e", "LIBGL_ALWAYS_SOFTWARE=1", "-e", "QT_X11_NO_MITSHM=1",
+               "-e", "ROS_DOMAIN_ID=42", "-e", "ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST",
+               "-e", "GZ_PARTITION=chessbot_course_sim", "-e", "LIBGL_ALWAYS_SOFTWARE=1", "-e", "QT_X11_NO_MITSHM=1",
                "-v", "/tmp/.X11-unix:/tmp/.X11-unix", *opts, "-v", f"{ROOT}:/chessbot:ro",
                "-w", "/chessbot", image, "bash", "-lc",
                "source /opt/ros/jazzy/setup.bash && exec ros2 launch /chessbot/chessbot.launch.py"]
@@ -154,4 +157,7 @@ def run_from_vm():
 
 
 if __name__ == "__main__":
-    run_from_vm()
+    try:
+        run_from_vm()
+    except KeyboardInterrupt:
+        raise SystemExit(130) from None
