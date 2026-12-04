@@ -2966,7 +2966,7 @@
         <visual name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/king.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/king.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -2978,7 +2978,7 @@
         <collision name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/king.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/king.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3003,7 +3003,7 @@
         <visual name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/king.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/king.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3015,7 +3015,7 @@
         <collision name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/king.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/king.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3040,7 +3040,7 @@
         <visual name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/queen.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/queen.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3052,7 +3052,7 @@
         <collision name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/queen.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/queen.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3077,7 +3077,7 @@
         <visual name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/queen.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/queen.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3089,7 +3089,7 @@
         <collision name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/queen.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/queen.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3114,7 +3114,7 @@
         <visual name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/bishop.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/bishop.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3126,7 +3126,7 @@
         <collision name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/bishop.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/bishop.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3151,7 +3151,7 @@
         <visual name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/bishop.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/bishop.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3163,7 +3163,7 @@
         <collision name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/bishop.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/bishop.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3188,7 +3188,7 @@
         <visual name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/bishop.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/bishop.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3200,7 +3200,7 @@
         <collision name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/bishop.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/bishop.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3225,7 +3225,7 @@
         <visual name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/bishop.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/bishop.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3237,7 +3237,7 @@
         <collision name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/bishop.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/bishop.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3262,7 +3262,7 @@
         <visual name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/knight.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/knight.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3274,7 +3274,7 @@
         <collision name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/knight.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/knight.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3299,7 +3299,7 @@
         <visual name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/knight.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/knight.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3311,7 +3311,7 @@
         <collision name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/knight.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/knight.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3336,7 +3336,7 @@
         <visual name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/knight.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/knight.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3348,7 +3348,7 @@
         <collision name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/knight.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/knight.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3373,7 +3373,7 @@
         <visual name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/knight.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/knight.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3385,7 +3385,7 @@
         <collision name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/knight.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/knight.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3410,7 +3410,7 @@
         <visual name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/rook.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/rook.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3422,7 +3422,7 @@
         <collision name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/rook.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/rook.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3447,7 +3447,7 @@
         <visual name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/rook.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/rook.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3459,7 +3459,7 @@
         <collision name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/rook.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/rook.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3484,7 +3484,7 @@
         <visual name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/rook.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/rook.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3496,7 +3496,7 @@
         <collision name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/rook.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/rook.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3521,7 +3521,7 @@
         <visual name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/rook.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/rook.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3533,7 +3533,7 @@
         <collision name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/rook.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/rook.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3558,7 +3558,7 @@
         <visual name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/pawn.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/pawn.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3570,7 +3570,7 @@
         <collision name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/pawn.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/pawn.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3595,7 +3595,7 @@
         <visual name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/pawn.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/pawn.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3607,7 +3607,7 @@
         <collision name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/pawn.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/pawn.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3632,7 +3632,7 @@
         <visual name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/pawn.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/pawn.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3644,7 +3644,7 @@
         <collision name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/pawn.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/pawn.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3669,7 +3669,7 @@
         <visual name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/pawn.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/pawn.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3681,7 +3681,7 @@
         <collision name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/pawn.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/pawn.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3706,7 +3706,7 @@
         <visual name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/pawn.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/pawn.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3718,7 +3718,7 @@
         <collision name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/pawn.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/pawn.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3743,7 +3743,7 @@
         <visual name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/pawn.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/pawn.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3755,7 +3755,7 @@
         <collision name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/pawn.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/pawn.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3780,7 +3780,7 @@
         <visual name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/pawn.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/pawn.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3792,7 +3792,7 @@
         <collision name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/pawn.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/pawn.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3817,7 +3817,7 @@
         <visual name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/pawn.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/pawn.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3829,7 +3829,7 @@
         <collision name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/pawn.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/pawn.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3854,7 +3854,7 @@
         <visual name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/pawn.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/pawn.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3866,7 +3866,7 @@
         <collision name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/pawn.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/pawn.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3891,7 +3891,7 @@
         <visual name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/pawn.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/pawn.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3903,7 +3903,7 @@
         <collision name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/pawn.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/pawn.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3928,7 +3928,7 @@
         <visual name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/pawn.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/pawn.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3940,7 +3940,7 @@
         <collision name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/pawn.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/pawn.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3965,7 +3965,7 @@
         <visual name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/pawn.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/pawn.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -3977,7 +3977,7 @@
         <collision name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/pawn.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/pawn.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -4002,7 +4002,7 @@
         <visual name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/pawn.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/pawn.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -4014,7 +4014,7 @@
         <collision name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/pawn.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/pawn.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -4039,7 +4039,7 @@
         <visual name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/pawn.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/pawn.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -4051,7 +4051,7 @@
         <collision name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/pawn.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/pawn.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -4076,7 +4076,7 @@
         <visual name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/pawn.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/pawn.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -4088,7 +4088,7 @@
         <collision name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/pawn.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/pawn.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -4113,7 +4113,7 @@
         <visual name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/pawn.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/pawn.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
@@ -4125,7 +4125,7 @@
         <collision name="piece">
           <geometry>
             <mesh>
-              <uri>model://chessbot_v4/meshes/pawn.stl</uri>
+              <uri>model://chessbot_v4/meshes/v4/pawn.stl</uri>
               <scale>.001 .001 .001</scale>
             </mesh>
           </geometry>
