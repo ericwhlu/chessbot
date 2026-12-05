@@ -199,6 +199,14 @@ corner), hands out discard slots for captured pieces (a column beside the a-file
 were measured in, normally the arm's planning frame. The z it passes is the board surface; the grasp
 height above it is yours to add.
 
+On the printed 12 x 8 sheet the columns of `discard_x` / `discard_y` do not fit (50 mm steps: the
+fourth captured piece lands on an AprilTag). `-p discard_layout:=cells` (also a launch argument of
+`robot.launch.py`) puts captured pieces into the sheet's 28 capture cells instead: the a-file side
+first, the outer column's ranks 3-6, then the inner column's ranks 2-7, then the four cells beside
+a tag; then the h-file side in the same order (`board_frame.capture_cells`). The node's ready line
+says which layout is in use and where the first piece goes. Keep the human's captured pieces out of
+the cells the arm fills: it does not look there.
+
 `pick_and_place` runs inside `arm_adapter_node`'s process, in a worker thread (not a ROS callback), so
 it may block for as long as the motion takes. If it uses ROS itself:
 

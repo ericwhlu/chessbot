@@ -118,10 +118,15 @@ class ArmAdapterNode(Node):
             self._running = self._pool.submit(self._prepare, prepare)   # commands wait behind it
 
         a1, h8 = frame.world_xyz("a1"), frame.world_xyz("h8")
+        first = self._locations.discard_slot_xyz(0)
+        cells = self._locations.discard_capacity
+        captured = (
+            f"the sheet's {cells} capture cells" if cells is not None else "columns of slots"
+        ) + f", the first at ({first[0]:.3f}, {first[1]:.3f}, {first[2]:.4f})"
         self.get_logger().info(
             f"arm_adapter ready: {mode}; a1 at ({a1[0]:.3f}, {a1[1]:.3f}, {a1[2]:.4f}), "
             f"h8 at ({h8[0]:.3f}, {h8[1]:.3f}, {h8[2]:.4f}); grip direction: {how}; "
-            f"looking at the board before moving: {check}"
+            f"looking at the board before moving: {check}; captured pieces: {captured}"
         )
 
     # ----------------------------------------------------------------- callbacks

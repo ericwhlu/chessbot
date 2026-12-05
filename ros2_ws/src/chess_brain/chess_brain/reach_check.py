@@ -70,7 +70,7 @@ def _mark(reach: Reach) -> str:
     return "#" if high and low else "^" if high else "."
 
 
-def format_reach(table: Dict[str, Reach], discard_per_column: int = 8) -> List[str]:
+def format_reach(table: Dict[str, Reach], discard_per_column: int = 8, group: str = "column") -> List[str]:
     """The board as text (rank 8 at the top, a-file on the left), then the places for captured
     pieces in the order they are filled (one group per column of ``discard_per_column``), then
     the other locations."""
@@ -89,7 +89,7 @@ def format_reach(table: Dict[str, Reach], discard_per_column: int = 8) -> List[s
         marks = [_mark(table[name]) for name in slots]
         step = max(1, int(discard_per_column))
         lines.append(
-            f"  places for captured pieces, in the order they are filled ({step} per column): "
+            f"  places for captured pieces, in the order they are filled ({step} per {group}): "
             + " ".join("".join(marks[i:i + step]) for i in range(0, len(marks), step))
         )
         out = [name for name in slots if table[name] != FULL]
@@ -153,6 +153,8 @@ def main(args=None) -> None:
 
         settings = settings_from_parameters(node)
         locations = locations_from_parameters(node)
+        if locations.discard_capacity is not None:
+            slots = min(slots, locations.discard_capacity)   # the sheet's capture cells: no more exist
         if node.wait_until_ready():
             node.add_table()
             a1, h8 = locations.frame.world_xyz("a1"), locations.frame.world_xyz("h8")
@@ -175,7 +177,10 @@ def main(args=None) -> None:
 
             table = reach_table(locations, settings.travel_z, settings.grip_z, can_reach, slots)
             kinematic = reach_table(locations, settings.travel_z, settings.grip_z, kinematic_reach, slots)
-            report = format_reach(table, locations.discard_per_column)
+            if locations.discard_capacity is not None:   # the sheet's capture cells: 14 on either side
+                report = format_reach(table, locations.discard_capacity // 2, "side of the sheet")
+            else:
+                report = format_reach(table, locations.discard_per_column)
             print("\n".join(report + compare_with_kinematics(table, kinematic)), flush=True)
             if not any(high or low for high, low in table.values()):
                 print("  NOTHING is reachable: is MoveIt answering? Check its terminal.", flush=True)

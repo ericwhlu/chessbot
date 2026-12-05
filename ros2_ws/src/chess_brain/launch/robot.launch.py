@@ -57,6 +57,7 @@ ARM = {
     "discard_x": ("-0.075", float, "first discard slot, board frame x (m)"),
     "discard_y": ("0.025", float, "first discard slot, board frame y (m)"),
     "offboard_drop": ("0.0", float, "discard slots and spares are this far below the surface (m)"),
+    "discard_layout": ("column", str, "column = slots from discard_x/y; cells = the capture cells of the 12 x 8 sheet"),
     "grip_direction": ("auto", str, "auto = the gripper turns to stay clear of the other pieces; fixed = never"),
     "grip_gap": ("0.040", float, "width between the open fingers assumed when choosing the direction (m)"),
     "grip_piece_radius": ("0.0125", float, "radius of a piece at finger height assumed for that (m)"),
