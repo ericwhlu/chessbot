@@ -1,0 +1,9 @@
+# Camera chain without the arm: webcam_node -> vision_adapter_node (occupancy). Started 2026-12-04 20:21:15. No bring-up running.
+# $ ros2 run chess_brain webcam_node
+[INFO] [1796433677.480847443] [webcam]: webcam 0 at 1920 x 1080, publishing on 'chessbot/camera/image' at 2 Hz
+# restarted 20:23:55: webcam_node rate 4 Hz, V4L2 backend
+[INFO] [1796433837.780753816] [webcam]: webcam 0 at 1920 x 1080, publishing on 'chessbot/camera/image' at 4 Hz
+# restarted 20:26:17: drops incomplete MJPG frames; rate 4 Hz
+[INFO] [1796433980.105514601] [webcam]: webcam 0 at 1920 x 1080, publishing on 'chessbot/camera/image' at 4 Hz
+[INFO] [1796437391.572207150] [webcam]: 3472 incomplete camera frames were dropped
+Failed to publish log message to rosout: publisher's context is invalid, at ./src/rcl/publisher.c:423

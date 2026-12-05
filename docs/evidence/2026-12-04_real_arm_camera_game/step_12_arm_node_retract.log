@@ -1,0 +1,11 @@
+# Camera test, step 1: park at RETRACT so the camera sees the board. Started 2026-12-04 20:12:54 after David's go. Start position on the board.
+# $ ros2 run chess_brain arm_adapter_node --ros-args -p executor:=chess_brain.kinova_executor:pick_and_place -p square_size:=0.04 -p board_x:=0.4774 -p board_y:=-0.16 -p board_yaw_deg:=90.0 -p offboard_drop:=0.0 -p discard_x:=-0.05 -p discard_y:=0.14 -p surface_z:=-0.045 -p open_position:=0.58 -p grip_gap:=0.029 -p grip_piece_radius:=0.010 -p missed_reading:=0.80 -p grip_height:=0.010 -p gripper_length:=0.168 -p grasp_check:=false -p park:=retract
+[WARN] [1796433186.177451942] [arm_adapter]: preparing the executor now: THE ARM MAY MOVE
+[INFO] [1796433186.179793661] [arm_adapter]: arm_adapter ready: executor chess_brain.kinova_executor:pick_and_place; a1 at (0.457, -0.140, -0.0450), h8 at (0.177, 0.140, -0.0450); grip direction: auto; looking at the board before moving: off
+[INFO] [1796433186.364082231] [chess_kinova_arm]: kinova_executor: Settings(gripper_length=0.168, grip_height=0.01, travel_clearance=0.15, place_clearance=0.003, open_position=0.58, speed=0.2, slow_speed=0.1, max_speed=0.2, grasp_check=False, missed_reading=0.8, park='retract', floor_z=-0.0627)
+[INFO] [1796433189.735046213] [chess_kinova_arm]: MoveIt is ready.
+[INFO] [1796433189.771393456] [chess_kinova_arm]: end_effector_link: this package's kinematics and MoveIt differ by 0.00 mm.
+[INFO] [1796433190.292891236] [chess_kinova_arm]: Added the table and mount to MoveIt's planning scene.
+[INFO] [1796433196.800784371] [chess_kinova_arm]: arm ready at the RETRACT pose
+[INFO] [1796433196.816140914] [arm_adapter]: executor prepared: the arm is ready
+# 20:14:51 arm node stopped at RETRACT, then the bring-up launch stopped (SIGINT) for a container restart with the camera device
