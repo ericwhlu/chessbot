@@ -148,6 +148,26 @@ distortion `d`, `width`, `height` and `frame_id` from the `sensor_msgs/CameraInf
 `-p camera_info_topic:=...`, plus `config`, the JSON object in `detector_config`. As a launch
 argument that is `detector_config:='{...}'`; with `ros2 run` the JSON has to be wrapped as a YAML
 string, `-p detector_config:="'{\"square_size\": 0.04}'"`, or rcl refuses the parameter.
+
+**The lab bench's webcam (2026-12-04).** Two pieces of this package make the real board playable
+without typing: `webcam_node` publishes a USB webcam as `chessbot/camera/image` (the course image
+has no camera driver; start the container with `--device /dev/video0`), and
+`chess_brain.tag_color_detector:detect` is an occupancy detector for the printed 12 x 8 sheet: the
+four AprilTags give the board, the pieces' colours (orange, purple) give the occupied squares. It
+answers None when a tag is hidden, when something large and piece-coloured lies on the board (a
+hand) or when the arm covers a dark square. The parked arm must not hide the board: `park:=retract`.
+
+```bash
+ros2 run chess_brain webcam_node --ros-args -p rate:=4.0
+ros2 launch chess_brain robot.launch.py observation:=occupancy \
+    detector:=chess_brain.tag_color_detector:detect period:=0.5 stable_time:=1.5 park:=retract \
+    executor:=chess_brain.kinova_executor:pick_and_place  board_x:=... (the bench's numbers)
+```
+
+Run this way on the real arm on 2026-12-04: one game of 11 moves each, three captures by the arm,
+no typing, every `arm_done` ok. Its numbers (tag places, colours, thresholds) are the `DEFAULTS` of
+`tag_color_detector.py`; `detector_config` overrides any of them. Colours were measured under that
+day's room light only.
 `chessbot_sim_ros.camera_detector:detect` is such a detector: the AprilTag + YOLO perception of
 `chessbot_sim/`, unchanged (see that package's README for what it needs and what was checked).
 
