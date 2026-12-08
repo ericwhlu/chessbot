@@ -1,108 +1,24 @@
-Chessbot — Gazebo Simulation
+# Chessbot CAD v4
+Board and 32 loose pieces in the Fusion assembly frame. Origin is at the arm mounting face, +X toward the board. CAD slab spans X 160–480, Y −240 to +240, Z −50.8 to −45.8 mm. The board is static. Its visual geometry reproduces the true-size board with 36h11 IDs 0–3. Physics uses one box for the board and the supplied upright mesh for each piece. Piece mass (32 g each) and box-approximated inertia are simulation estimates. White is assigned to the far side. In CAD the near king occupies d8 and queen e8.
 
-Chessbot is a chessboard simulation using Gazebo Harmonic and ROS 2 Jazzy.
+## Preview on the course VM
+Unzip and enter this directory:
+```bash
+export GZ_SIM_RESOURCE_PATH="$PWD/models${GZ_SIM_RESOURCE_PATH:+:$GZ_SIM_RESOURCE_PATH}"
+gz sdf -k chessboard_v4.sdf
+gz sim -r chessboard_v4.sdf
+```
 
-1. Requirements
-
-Ubuntu 24.04 (Linux VM)
-
-Docker
-
-Graphical desktop with X11 support (e.g., FastX)
-
-Kinova Jazzy Docker image:
-
-ghcr.io/mems-intro-to-robotics/mems-robotics-toolkit:kinova-jazzy-latest
-
-Gazebo is already included in the Docker image. No separate Gazebo or ROS 2 installation is required.
-
-2. Clone the Repository
-
-Open a Linux terminal outside Docker:
-
-cd ~
-git clone https://github.com/ericwhlu/chessbot.git
-cd chessbot
-
-Repository structure:
-
-chessbot/
-├── README.md
-├── chessboard.sdf
-└── models/
-    └── chessbot/
-        └── meshes/
-            └── chessboard_v1.stl
-
-3. Launch Docker
-
-Make sure you are connected to your Linux graphical desktop.
-
-Run the following command in your Linux terminal:
-
-docker run --rm -it \
-  --hostname "$(hostname)" \
-  -e DISPLAY="$DISPLAY" \
-  -e XAUTHORITY=/tmp/.Xauthority \
-  -e QT_X11_NO_MITSHM=1 \
-  -v /tmp/.X11-unix:/tmp/.X11-unix \
-  -v "$XAUTHORITY:/tmp/.Xauthority:ro" \
-  -v "$HOME/chessbot:/chessbot" \
-  --entrypoint /bin/bash \
-  ghcr.io/mems-intro-to-robotics/mems-robotics-toolkit:kinova-jazzy-latest
-
-This command:
-
-Opens the Kinova Jazzy environment.
-
-Enables graphical display forwarding from Docker to the Linux desktop.
-
-Mounts the local chessbot repository at /chessbot inside Docker.
-
-4. Launch Gazebo
-
-Inside the Docker terminal, run:
-
-gz sim /chessbot/chessboard.sdf
-
-Gazebo should open and display the chessboard.
-
-The current model is static and intended for visualization. Robot joints, actuators, and control are not yet implemented.
-
-5. Updating the Repository
-
-When changes are pushed to GitHub, update the local repository from the Linux host terminal:
-
-cd ~/chessbot
-git pull
-
-Restart Gazebo to load the updated simulation.
-
-6. Troubleshooting
-
-Error: gz: command not found
-
-Gazebo is installed inside Docker, not on the host. Make sure you have entered the Kinova container.
-
-Error: qt.qpa.xcb: could not connect to display
-
-Docker cannot access the graphical display. Exit Docker and verify that $DISPLAY and $XAUTHORITY are configured on the Linux host:
-
-echo $DISPLAY
-echo $XAUTHORITY
-
-Then relaunch Docker using the command in Section 3.
-
-Chessboard does not appear
-
-Verify the model files exist inside Docker:
-
-ls -R /chessbot
-
-Check that both chessboard.sdf and chessboard_v1.stl are present.
+## Add to the running Lab 6 Gen3 Lite station
+Start the normal arm station with a clear board area. In a ROS-sourced terminal, run from this directory:
+```bash
+gz service -l | grep '/create$'
+python3 spawn.py --world YOUR_WORLD --base 0 0 0 0
+```
+Use the world name printed between /world/ and /create. Replace the four base values with the Gazebo-world X, Y, Z and yaw of the simulated arm mounting frame (meters, radians). Z points upward. Zero values apply only if the world origin coincides with the CAD arm base. Each piece is a separate dynamic entity. For consistent MoveIt and game coordinates, set square_size=0.040, board_x=0.480, board_y=-0.160, board_yaw_deg=90, surface_z=-0.0458 in base_link when it coincides with the CAD arm frame. Gazebo spawning alone does not register objects in MoveIt's planning scene.
 
 ## Physical board printing
 
-See [board setup and printer calibration](docs/board_setup.md#printing).
-The original PDF is for true 100% printing. A printer-specific V2 compensation
-PDF is also available; print its test page before assembling the board.
+The current v4 layout uses 40 mm squares. Use the [v4 true-size sheet](docs/Chessbot_480x320mm_True_Size.pdf) for this layout.
+
+For the historical 400 mm board with 50 mm squares, see [board setup and printer calibration](docs/board_setup.md#printing). Its original PDF is for true 100% printing. A printer-specific V2 compensation PDF is also available; print and measure its test page before assembling that board.

@@ -1,0 +1,4738 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <world name="chessboard_v4">
+    <light name="sun" type="directional">
+      <pose>0 0 3 0 0 0</pose>
+      <direction>-0.3 0.3 -1</direction>
+      <diffuse>1 1 1 1</diffuse>
+    </light>
+    <model name="chessboard_v4">
+      <static>true</static>
+      <pose>0.32 0 -0.0483 0 0 0</pose>
+      <link name="board">
+        <visual name="slab">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.32 0.48 0.005</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+          </material>
+        </visual>
+        <collision name="slab">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.32 0.48 0.005</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="ink_16">
+          <pose>0.1400000023 -0.1399999885 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.03999999169 0.03999999169 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_18">
+          <pose>0.05999998661 -0.1399999885 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.04000001322 0.03999999169 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_20">
+          <pose>-0.0199999914 -0.1399999885 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.03999998093 0.03999999169 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_22">
+          <pose>-0.1000000125 -0.1399999885 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.03999999169 0.03999999169 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_25">
+          <pose>0.1000000106 -0.09999999678 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.03999999169 0.03999999169 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_27">
+          <pose>0.01999998953 -0.09999999678 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.03999998093 0.03999999169 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_29">
+          <pose>-0.05999997771 -0.09999999678 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.03999999169 0.03999999169 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_31">
+          <pose>-0.1400000042 -0.09999999678 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.03999999169 0.03999999169 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_32">
+          <pose>0.1400000023 -0.06000001047 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.03999999169 0.03999998093 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_34">
+          <pose>0.05999998661 -0.06000001047 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.04000001322 0.03999998093 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_36">
+          <pose>-0.0199999914 -0.06000001047 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.03999998093 0.03999998093 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_38">
+          <pose>-0.1000000125 -0.06000001047 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.03999999169 0.03999998093 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_41">
+          <pose>0.1000000106 -0.02000002416 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.03999999169 0.03999999169 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_43">
+          <pose>0.01999998953 -0.02000002416 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.03999998093 0.03999999169 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_45">
+          <pose>-0.05999997771 -0.02000002416 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.03999999169 0.03999999169 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_47">
+          <pose>-0.1400000042 -0.02000002416 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.03999999169 0.03999999169 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_48">
+          <pose>0.1400000023 0.0200000106 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.03999999169 0.03999999169 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_50">
+          <pose>0.05999998661 0.0200000106 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.04000001322 0.03999999169 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_52">
+          <pose>-0.0199999914 0.0200000106 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.03999998093 0.03999999169 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_54">
+          <pose>-0.1000000125 0.0200000106 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.03999999169 0.03999999169 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_57">
+          <pose>0.1000000106 0.06000000229 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.03999999169 0.03999999169 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_59">
+          <pose>0.01999998953 0.06000000229 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.03999998093 0.03999999169 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_61">
+          <pose>-0.05999997771 0.06000000229 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.03999999169 0.03999999169 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_63">
+          <pose>-0.1400000042 0.06000000229 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.03999999169 0.03999999169 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_64">
+          <pose>0.1400000023 0.09999999398 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.03999999169 0.03999999169 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_66">
+          <pose>0.05999998661 0.09999999398 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.04000001322 0.03999999169 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_68">
+          <pose>-0.0199999914 0.09999999398 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.03999998093 0.03999999169 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_70">
+          <pose>-0.1000000125 0.09999999398 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.03999999169 0.03999999169 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_73">
+          <pose>0.1000000106 0.139999835 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.03999999169 0.03999999169 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_75">
+          <pose>0.01999998953 0.139999835 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.03999998093 0.03999999169 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_77">
+          <pose>-0.05999997771 0.139999835 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.03999999169 0.03999999169 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_79">
+          <pose>-0.1400000042 0.139999835 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.03999999169 0.03999999169 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_96">
+          <pose>-0.1531250213 -0.2331249996 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999558 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_97">
+          <pose>-0.1531250213 -0.2293749999 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_98">
+          <pose>-0.1531250213 -0.225625 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_99">
+          <pose>-0.1531250213 -0.2218750014 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_100">
+          <pose>-0.1531250213 -0.2181250015 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_101">
+          <pose>-0.1531250213 -0.2143750016 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_102">
+          <pose>-0.1531250213 -0.210624999 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_103">
+          <pose>-0.1531250213 -0.2068749991 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_104">
+          <pose>-0.1493749918 -0.2331249996 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999558 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_105">
+          <pose>-0.1493749918 -0.2293749999 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_106">
+          <pose>-0.1493749918 -0.225625 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_107">
+          <pose>-0.1493749918 -0.2181250015 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_108">
+          <pose>-0.1493749918 -0.2143750016 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_109">
+          <pose>-0.1493749918 -0.210624999 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_110">
+          <pose>-0.1493749918 -0.2068749991 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_111">
+          <pose>-0.1456250053 -0.2331249996 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999558 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_112">
+          <pose>-0.1456250053 -0.2293749999 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_113">
+          <pose>-0.1456250053 -0.2181250015 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_114">
+          <pose>-0.1456250053 -0.210624999 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_115">
+          <pose>-0.1456250053 -0.2068749991 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_116">
+          <pose>-0.1418749974 -0.2331249996 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999558 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_117">
+          <pose>-0.1418749974 -0.2293749999 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_118">
+          <pose>-0.1418749974 -0.225625 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_119">
+          <pose>-0.1418749974 -0.2218750014 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_120">
+          <pose>-0.1418749974 -0.2143750016 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_121">
+          <pose>-0.1418749974 -0.2068749991 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_122">
+          <pose>-0.1381250109 -0.2331249996 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999558 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_123">
+          <pose>-0.1381250109 -0.2293749999 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_124">
+          <pose>-0.1381250109 -0.225625 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_125">
+          <pose>-0.1381250109 -0.2218750014 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_126">
+          <pose>-0.1381250109 -0.210624999 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_127">
+          <pose>-0.1381250109 -0.2068749991 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_128">
+          <pose>-0.1343750245 -0.2331249996 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999558 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_129">
+          <pose>-0.1343750245 -0.225625 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_130">
+          <pose>-0.1343750245 -0.210624999 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_131">
+          <pose>-0.1343750245 -0.2068749991 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_132">
+          <pose>-0.130624995 -0.2331249996 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999558 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_133">
+          <pose>-0.130624995 -0.225625 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_134">
+          <pose>-0.130624995 -0.2181250015 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_135">
+          <pose>-0.130624995 -0.2068749991 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_136">
+          <pose>-0.1268750086 -0.2331249996 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999558 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_137">
+          <pose>-0.1268750086 -0.2293749999 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_138">
+          <pose>-0.1268750086 -0.225625 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_139">
+          <pose>-0.1268750086 -0.2218750014 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_140">
+          <pose>-0.1268750086 -0.2181250015 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_141">
+          <pose>-0.1268750086 -0.2143750016 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_142">
+          <pose>-0.1268750086 -0.210624999 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_143">
+          <pose>-0.1268750086 -0.2068749991 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_144">
+          <pose>-0.1531250213 0.2068748766 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_145">
+          <pose>-0.1531250213 0.2106249061 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_146">
+          <pose>-0.1531250213 0.2143749356 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_147">
+          <pose>-0.1531250213 0.2181249651 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_148">
+          <pose>-0.1531250213 0.2218749946 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_149">
+          <pose>-0.1531250213 0.2256250241 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_150">
+          <pose>-0.1531250213 0.2293750536 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_151">
+          <pose>-0.1531250213 0.2331250831 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_152">
+          <pose>-0.1493749918 0.2068748766 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_153">
+          <pose>-0.1493749918 0.2143749356 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_154">
+          <pose>-0.1493749918 0.2181249651 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_155">
+          <pose>-0.1493749918 0.2256250241 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_156">
+          <pose>-0.1493749918 0.2293750536 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_157">
+          <pose>-0.1493749918 0.2331250831 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_158">
+          <pose>-0.1456250053 0.2068748766 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_159">
+          <pose>-0.1456250053 0.2143749356 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_160">
+          <pose>-0.1456250053 0.2256250241 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_161">
+          <pose>-0.1456250053 0.2331250831 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_162">
+          <pose>-0.1418749974 0.2068748766 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_163">
+          <pose>-0.1418749974 0.2106249061 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_164">
+          <pose>-0.1418749974 0.2143749356 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_165">
+          <pose>-0.1418749974 0.2181249651 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_166">
+          <pose>-0.1418749974 0.2293750536 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_167">
+          <pose>-0.1418749974 0.2331250831 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_168">
+          <pose>-0.1381250109 0.2068748766 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_169">
+          <pose>-0.1381250109 0.2106249061 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_170">
+          <pose>-0.1381250109 0.2143749356 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_171">
+          <pose>-0.1381250109 0.2331250831 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_172">
+          <pose>-0.1343750245 0.2068748766 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_173">
+          <pose>-0.1343750245 0.2218749946 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_174">
+          <pose>-0.1343750245 0.2293750536 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_175">
+          <pose>-0.1343750245 0.2331250831 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_176">
+          <pose>-0.130624995 0.2068748766 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_177">
+          <pose>-0.130624995 0.2106249061 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_178">
+          <pose>-0.130624995 0.2218749946 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_179">
+          <pose>-0.130624995 0.2331250831 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_180">
+          <pose>-0.1268750086 0.2068748766 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_181">
+          <pose>-0.1268750086 0.2106249061 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_182">
+          <pose>-0.1268750086 0.2143749356 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_183">
+          <pose>-0.1268750086 0.2181249651 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_184">
+          <pose>-0.1268750086 0.2218749946 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_185">
+          <pose>-0.1268750086 0.2256250241 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_186">
+          <pose>-0.1268750086 0.2293750536 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_187">
+          <pose>-0.1268750086 0.2331250831 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_188">
+          <pose>0.1268749959 0.2068748766 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003749986437 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_189">
+          <pose>0.1268749959 0.2106249061 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003749986437 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_190">
+          <pose>0.1268749959 0.2143749356 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003749986437 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_191">
+          <pose>0.1268749959 0.2181249651 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003749986437 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_192">
+          <pose>0.1268749959 0.2218749946 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003749986437 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_193">
+          <pose>0.1268749959 0.2256250241 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003749986437 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_194">
+          <pose>0.1268749959 0.2293750536 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003749986437 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_195">
+          <pose>0.1268749959 0.2331250831 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003749986437 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_196">
+          <pose>0.1306249931 0.2068748766 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_197">
+          <pose>0.1306249931 0.2106249061 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_198">
+          <pose>0.1306249931 0.2256250241 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_199">
+          <pose>0.1306249931 0.2293750536 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_200">
+          <pose>0.1306249931 0.2331250831 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_201">
+          <pose>0.1343750011 0.2068748766 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_202">
+          <pose>0.1343750011 0.2106249061 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_203">
+          <pose>0.1343750011 0.2143749356 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_204">
+          <pose>0.1343750011 0.2218749946 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_205">
+          <pose>0.1343750011 0.2256250241 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_206">
+          <pose>0.1343750011 0.2293750536 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_207">
+          <pose>0.1343750011 0.2331250831 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_208">
+          <pose>0.1381249983 0.2068748766 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003749986437 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_209">
+          <pose>0.1381249983 0.2143749356 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003749986437 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_210">
+          <pose>0.1381249983 0.2181249651 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003749986437 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_211">
+          <pose>0.1381249983 0.2256250241 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003749986437 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_212">
+          <pose>0.1381249983 0.2293750536 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003749986437 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_213">
+          <pose>0.1381249983 0.2331250831 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003749986437 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_214">
+          <pose>0.1418749955 0.2068748766 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_215">
+          <pose>0.1418749955 0.2106249061 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_216">
+          <pose>0.1418749955 0.2143749356 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_217">
+          <pose>0.1418749955 0.2181249651 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_218">
+          <pose>0.1418749955 0.2218749946 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_219">
+          <pose>0.1418749955 0.2256250241 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_220">
+          <pose>0.1418749955 0.2331250831 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_221">
+          <pose>0.1456250035 0.2068748766 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_222">
+          <pose>0.1456250035 0.2106249061 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_223">
+          <pose>0.1456250035 0.2181249651 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_224">
+          <pose>0.1456250035 0.2218749946 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_225">
+          <pose>0.1456250035 0.2293750536 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_226">
+          <pose>0.1456250035 0.2331250831 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_227">
+          <pose>0.1493750007 0.2068748766 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003749986437 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_228">
+          <pose>0.1493750007 0.2218749946 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003749986437 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_229">
+          <pose>0.1493750007 0.2331250831 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003749986437 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_230">
+          <pose>0.1531249979 0.2068748766 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_231">
+          <pose>0.1531249979 0.2106249061 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_232">
+          <pose>0.1531249979 0.2143749356 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_233">
+          <pose>0.1531249979 0.2181249651 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_234">
+          <pose>0.1531249979 0.2218749946 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_235">
+          <pose>0.1531249979 0.2256250241 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_236">
+          <pose>0.1531249979 0.2293750536 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_237">
+          <pose>0.1531249979 0.2331250831 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749986437 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_238">
+          <pose>0.1268749959 -0.2331249996 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003749986437 0.003749999558 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_239">
+          <pose>0.1268749959 -0.2293749999 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003749986437 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_240">
+          <pose>0.1268749959 -0.225625 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003749986437 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_241">
+          <pose>0.1268749959 -0.2218750014 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003749986437 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_242">
+          <pose>0.1268749959 -0.2181250015 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003749986437 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_243">
+          <pose>0.1268749959 -0.2143750016 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003749986437 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_244">
+          <pose>0.1268749959 -0.210624999 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003749986437 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_245">
+          <pose>0.1268749959 -0.2068749991 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003749986437 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_246">
+          <pose>0.1306249931 -0.2331249996 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999558 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_247">
+          <pose>0.1306249931 -0.2293749999 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_248">
+          <pose>0.1306249931 -0.225625 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_249">
+          <pose>0.1306249931 -0.2218750014 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_250">
+          <pose>0.1306249931 -0.210624999 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_251">
+          <pose>0.1306249931 -0.2068749991 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_252">
+          <pose>0.1343750011 -0.2331249996 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999558 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_253">
+          <pose>0.1343750011 -0.2293749999 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_254">
+          <pose>0.1343750011 -0.2218750014 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_255">
+          <pose>0.1343750011 -0.2181250015 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_256">
+          <pose>0.1343750011 -0.2068749991 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_257">
+          <pose>0.1381249983 -0.2331249996 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003749986437 0.003749999558 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_258">
+          <pose>0.1381249983 -0.225625 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003749986437 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_259">
+          <pose>0.1381249983 -0.2218750014 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003749986437 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_260">
+          <pose>0.1381249983 -0.2143750016 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003749986437 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_261">
+          <pose>0.1381249983 -0.2068749991 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003749986437 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_262">
+          <pose>0.1418749955 -0.2331249996 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999558 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_263">
+          <pose>0.1418749955 -0.2181250015 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_264">
+          <pose>0.1418749955 -0.2143750016 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_265">
+          <pose>0.1418749955 -0.2068749991 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_266">
+          <pose>0.1456250035 -0.2331249996 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999558 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_267">
+          <pose>0.1456250035 -0.2181250015 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_268">
+          <pose>0.1456250035 -0.2143750016 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_269">
+          <pose>0.1456250035 -0.210624999 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_270">
+          <pose>0.1456250035 -0.2068749991 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_271">
+          <pose>0.1493750007 -0.2331249996 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003749986437 0.003749999558 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_272">
+          <pose>0.1493750007 -0.225625 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003749986437 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_273">
+          <pose>0.1493750007 -0.2218750014 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003749986437 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_274">
+          <pose>0.1493750007 -0.2068749991 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003749986437 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_275">
+          <pose>0.1531249979 -0.2331249996 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999558 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_276">
+          <pose>0.1531249979 -0.2293749999 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_277">
+          <pose>0.1531249979 -0.225625 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_278">
+          <pose>0.1531249979 -0.2218750014 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_279">
+          <pose>0.1531249979 -0.2181250015 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_280">
+          <pose>0.1531249979 -0.2143750016 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_281">
+          <pose>0.1531249979 -0.210624999 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="ink_282">
+          <pose>0.1531249979 -0.2068749991 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.003750007968 0.003749999894 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 0 1</ambient>
+            <diffuse>0 0 0 1</diffuse>
+          </material>
+        </visual>
+        <visual name="line_-1_0">
+          <pose>-0.16 -0.2 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.00012 0.08 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.5 .5 .5 1</ambient>
+            <diffuse>.5 .5 .5 1</diffuse>
+          </material>
+        </visual>
+        <visual name="line_-1_1">
+          <pose>-0.12 -0.2 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.00012 0.08 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.5 .5 .5 1</ambient>
+            <diffuse>.5 .5 .5 1</diffuse>
+          </material>
+        </visual>
+        <visual name="line_-1_2">
+          <pose>-0.08 -0.2 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.00012 0.08 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.5 .5 .5 1</ambient>
+            <diffuse>.5 .5 .5 1</diffuse>
+          </material>
+        </visual>
+        <visual name="line_-1_3">
+          <pose>-0.04 -0.2 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.00012 0.08 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.5 .5 .5 1</ambient>
+            <diffuse>.5 .5 .5 1</diffuse>
+          </material>
+        </visual>
+        <visual name="line_-1_4">
+          <pose>0 -0.2 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.00012 0.08 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.5 .5 .5 1</ambient>
+            <diffuse>.5 .5 .5 1</diffuse>
+          </material>
+        </visual>
+        <visual name="line_-1_5">
+          <pose>0.04 -0.2 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.00012 0.08 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.5 .5 .5 1</ambient>
+            <diffuse>.5 .5 .5 1</diffuse>
+          </material>
+        </visual>
+        <visual name="line_-1_6">
+          <pose>0.08 -0.2 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.00012 0.08 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.5 .5 .5 1</ambient>
+            <diffuse>.5 .5 .5 1</diffuse>
+          </material>
+        </visual>
+        <visual name="line_-1_7">
+          <pose>0.12 -0.2 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.00012 0.08 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.5 .5 .5 1</ambient>
+            <diffuse>.5 .5 .5 1</diffuse>
+          </material>
+        </visual>
+        <visual name="line_-1_8">
+          <pose>0.16 -0.2 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.00012 0.08 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.5 .5 .5 1</ambient>
+            <diffuse>.5 .5 .5 1</diffuse>
+          </material>
+        </visual>
+        <visual name="col_-1_0">
+          <pose>0 -0.16 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.32 0.00012 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.5 .5 .5 1</ambient>
+            <diffuse>.5 .5 .5 1</diffuse>
+          </material>
+        </visual>
+        <visual name="col_-1_1">
+          <pose>0 -0.2 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.32 0.00012 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.5 .5 .5 1</ambient>
+            <diffuse>.5 .5 .5 1</diffuse>
+          </material>
+        </visual>
+        <visual name="col_-1_2">
+          <pose>0 -0.24 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.32 0.00012 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.5 .5 .5 1</ambient>
+            <diffuse>.5 .5 .5 1</diffuse>
+          </material>
+        </visual>
+        <visual name="line_1_0">
+          <pose>-0.16 0.2 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.00012 0.08 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.5 .5 .5 1</ambient>
+            <diffuse>.5 .5 .5 1</diffuse>
+          </material>
+        </visual>
+        <visual name="line_1_1">
+          <pose>-0.12 0.2 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.00012 0.08 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.5 .5 .5 1</ambient>
+            <diffuse>.5 .5 .5 1</diffuse>
+          </material>
+        </visual>
+        <visual name="line_1_2">
+          <pose>-0.08 0.2 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.00012 0.08 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.5 .5 .5 1</ambient>
+            <diffuse>.5 .5 .5 1</diffuse>
+          </material>
+        </visual>
+        <visual name="line_1_3">
+          <pose>-0.04 0.2 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.00012 0.08 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.5 .5 .5 1</ambient>
+            <diffuse>.5 .5 .5 1</diffuse>
+          </material>
+        </visual>
+        <visual name="line_1_4">
+          <pose>0 0.2 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.00012 0.08 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.5 .5 .5 1</ambient>
+            <diffuse>.5 .5 .5 1</diffuse>
+          </material>
+        </visual>
+        <visual name="line_1_5">
+          <pose>0.04 0.2 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.00012 0.08 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.5 .5 .5 1</ambient>
+            <diffuse>.5 .5 .5 1</diffuse>
+          </material>
+        </visual>
+        <visual name="line_1_6">
+          <pose>0.08 0.2 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.00012 0.08 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.5 .5 .5 1</ambient>
+            <diffuse>.5 .5 .5 1</diffuse>
+          </material>
+        </visual>
+        <visual name="line_1_7">
+          <pose>0.12 0.2 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.00012 0.08 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.5 .5 .5 1</ambient>
+            <diffuse>.5 .5 .5 1</diffuse>
+          </material>
+        </visual>
+        <visual name="line_1_8">
+          <pose>0.16 0.2 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.00012 0.08 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.5 .5 .5 1</ambient>
+            <diffuse>.5 .5 .5 1</diffuse>
+          </material>
+        </visual>
+        <visual name="col_1_0">
+          <pose>0 0.16 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.32 0.00012 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.5 .5 .5 1</ambient>
+            <diffuse>.5 .5 .5 1</diffuse>
+          </material>
+        </visual>
+        <visual name="col_1_1">
+          <pose>0 0.2 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.32 0.00012 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.5 .5 .5 1</ambient>
+            <diffuse>.5 .5 .5 1</diffuse>
+          </material>
+        </visual>
+        <visual name="col_1_2">
+          <pose>0 0.24 0.002505 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.32 0.00012 1e-05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.5 .5 .5 1</ambient>
+            <diffuse>.5 .5 .5 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="king_e1">
+      <pose>0.46 0.02 -0.0458 0 0 1.570796327</pose>
+      <link name="piece">
+        <inertial>
+          <pose>0 0 0.02199999988 0 0 0</pose>
+          <mass>0.032</mass>
+          <inertia>
+            <ixx>7.8933335e-06</ixx>
+            <iyy>7.8933335e-06</iyy>
+            <izz>5.4613342e-06</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="piece">
+          <geometry>
+            <mesh>
+              <uri>model://chessbot/meshes/v4/king.stl</uri>
+              <scale>.001 .001 .001</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>.86 .8 .69 1</ambient>
+            <diffuse>.86 .8 .69 1</diffuse>
+          </material>
+        </visual>
+        <collision name="foot_center">
+          <pose>0 0 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.032 0.016 0.004</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="foot_front">
+          <pose>0 0.012 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.016 0.008 0.004</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="foot_back">
+          <pose>0 -0.012 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.016 0.008 0.004</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.032 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.024</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="king_e8">
+      <pose>0.18 0.02 -0.0458 0 0 -1.570796327</pose>
+      <link name="piece">
+        <inertial>
+          <pose>0 0 0.02199999988 0 0 0</pose>
+          <mass>0.032</mass>
+          <inertia>
+            <ixx>7.8933335e-06</ixx>
+            <iyy>7.8933335e-06</iyy>
+            <izz>5.4613342e-06</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="piece">
+          <geometry>
+            <mesh>
+              <uri>model://chessbot/meshes/v4/king.stl</uri>
+              <scale>.001 .001 .001</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>.17 .19 .21 1</ambient>
+            <diffuse>.17 .19 .21 1</diffuse>
+          </material>
+        </visual>
+        <collision name="foot_center">
+          <pose>0 0 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.032 0.016 0.004</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="foot_front">
+          <pose>0 0.012 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.016 0.008 0.004</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="foot_back">
+          <pose>0 -0.012 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.016 0.008 0.004</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.032 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.024</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="queen_d1">
+      <pose>0.46 -0.02 -0.0458 0 0 1.570796327</pose>
+      <link name="piece">
+        <inertial>
+          <pose>0 0.001909830142 0.01999999955 0 0 0</pose>
+          <mass>0.032</mass>
+          <inertia>
+            <ixx>7.7573795e-06</ixx>
+            <iyy>8.125903e-06</iyy>
+            <izz>7.3499486e-06</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="piece">
+          <geometry>
+            <mesh>
+              <uri>model://chessbot/meshes/v4/queen.stl</uri>
+              <scale>.001 .001 .001</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>.86 .8 .69 1</ambient>
+            <diffuse>.86 .8 .69 1</diffuse>
+          </material>
+        </visual>
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.0098</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.03 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.02</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="queen_d8">
+      <pose>0.18 -0.02 -0.0458 0 0 -1.570796327</pose>
+      <link name="piece">
+        <inertial>
+          <pose>0 0.001909830142 0.01999999955 0 0 0</pose>
+          <mass>0.032</mass>
+          <inertia>
+            <ixx>7.7573795e-06</ixx>
+            <iyy>8.125903e-06</iyy>
+            <izz>7.3499486e-06</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="piece">
+          <geometry>
+            <mesh>
+              <uri>model://chessbot/meshes/v4/queen.stl</uri>
+              <scale>.001 .001 .001</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>.17 .19 .21 1</ambient>
+            <diffuse>.17 .19 .21 1</diffuse>
+          </material>
+        </visual>
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.0098</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.03 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.02</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="bishop_c1">
+      <pose>0.46 -0.06 -0.0458 0 0 1.570796327</pose>
+      <link name="piece">
+        <inertial>
+          <pose>0 0.001416408108 0.01799999923 0 0 0</pose>
+          <mass>0.032</mass>
+          <inertia>
+            <ixx>5.376e-06</ixx>
+            <iyy>5.578699e-06</iyy>
+            <izz>4.0427e-06</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="piece">
+          <geometry>
+            <mesh>
+              <uri>model://chessbot/meshes/v4/bishop.stl</uri>
+              <scale>.001 .001 .001</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>.86 .8 .69 1</ambient>
+            <diffuse>.86 .8 .69 1</diffuse>
+          </material>
+        </visual>
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.012</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="bishop_f1">
+      <pose>0.46 0.06 -0.0458 0 0 1.570796327</pose>
+      <link name="piece">
+        <inertial>
+          <pose>0 0.001416408108 0.01799999923 0 0 0</pose>
+          <mass>0.032</mass>
+          <inertia>
+            <ixx>5.376e-06</ixx>
+            <iyy>5.578699e-06</iyy>
+            <izz>4.0427e-06</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="piece">
+          <geometry>
+            <mesh>
+              <uri>model://chessbot/meshes/v4/bishop.stl</uri>
+              <scale>.001 .001 .001</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>.86 .8 .69 1</ambient>
+            <diffuse>.86 .8 .69 1</diffuse>
+          </material>
+        </visual>
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.012</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="bishop_f8">
+      <pose>0.18 0.06 -0.0458 0 0 -1.570796327</pose>
+      <link name="piece">
+        <inertial>
+          <pose>0 0.001416408108 0.01799999923 0 0 0</pose>
+          <mass>0.032</mass>
+          <inertia>
+            <ixx>5.376e-06</ixx>
+            <iyy>5.578699e-06</iyy>
+            <izz>4.0427e-06</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="piece">
+          <geometry>
+            <mesh>
+              <uri>model://chessbot/meshes/v4/bishop.stl</uri>
+              <scale>.001 .001 .001</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>.17 .19 .21 1</ambient>
+            <diffuse>.17 .19 .21 1</diffuse>
+          </material>
+        </visual>
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.012</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="bishop_c8">
+      <pose>0.18 -0.06 -0.0458 0 0 -1.570796327</pose>
+      <link name="piece">
+        <inertial>
+          <pose>0 0.001416408108 0.01799999923 0 0 0</pose>
+          <mass>0.032</mass>
+          <inertia>
+            <ixx>5.376e-06</ixx>
+            <iyy>5.578699e-06</iyy>
+            <izz>4.0427e-06</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="piece">
+          <geometry>
+            <mesh>
+              <uri>model://chessbot/meshes/v4/bishop.stl</uri>
+              <scale>.001 .001 .001</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>.17 .19 .21 1</ambient>
+            <diffuse>.17 .19 .21 1</diffuse>
+          </material>
+        </visual>
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.012</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="knight_b1">
+      <pose>0.46 -0.1 -0.0458 0 0 1.570796327</pose>
+      <link name="piece">
+        <inertial>
+          <pose>0 0.004999999888 0.01799999923 0 0 0</pose>
+          <mass>0.032</mass>
+          <inertia>
+            <ixx>5.856e-06</ixx>
+            <iyy>6.656e-06</iyy>
+            <izz>5.600001e-06</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="piece">
+          <geometry>
+            <mesh>
+              <uri>model://chessbot/meshes/v4/knight.stl</uri>
+              <scale>.001 .001 .001</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>.86 .8 .69 1</ambient>
+            <diffuse>.86 .8 .69 1</diffuse>
+          </material>
+        </visual>
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.01</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="knight_g1">
+      <pose>0.46 0.1 -0.0458 0 0 1.570796327</pose>
+      <link name="piece">
+        <inertial>
+          <pose>0 0.004999999888 0.01799999923 0 0 0</pose>
+          <mass>0.032</mass>
+          <inertia>
+            <ixx>5.856e-06</ixx>
+            <iyy>6.656e-06</iyy>
+            <izz>5.600001e-06</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="piece">
+          <geometry>
+            <mesh>
+              <uri>model://chessbot/meshes/v4/knight.stl</uri>
+              <scale>.001 .001 .001</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>.86 .8 .69 1</ambient>
+            <diffuse>.86 .8 .69 1</diffuse>
+          </material>
+        </visual>
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.01</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="knight_g8">
+      <pose>0.18 0.1 -0.0458 0 0 -1.570796327</pose>
+      <link name="piece">
+        <inertial>
+          <pose>0 0.004999999888 0.01799999923 0 0 0</pose>
+          <mass>0.032</mass>
+          <inertia>
+            <ixx>5.856e-06</ixx>
+            <iyy>6.656e-06</iyy>
+            <izz>5.600001e-06</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="piece">
+          <geometry>
+            <mesh>
+              <uri>model://chessbot/meshes/v4/knight.stl</uri>
+              <scale>.001 .001 .001</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>.17 .19 .21 1</ambient>
+            <diffuse>.17 .19 .21 1</diffuse>
+          </material>
+        </visual>
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.01</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="knight_b8">
+      <pose>0.18 -0.1 -0.0458 0 0 -1.570796327</pose>
+      <link name="piece">
+        <inertial>
+          <pose>0 0.004999999888 0.01799999923 0 0 0</pose>
+          <mass>0.032</mass>
+          <inertia>
+            <ixx>5.856e-06</ixx>
+            <iyy>6.656e-06</iyy>
+            <izz>5.600001e-06</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="piece">
+          <geometry>
+            <mesh>
+              <uri>model://chessbot/meshes/v4/knight.stl</uri>
+              <scale>.001 .001 .001</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>.17 .19 .21 1</ambient>
+            <diffuse>.17 .19 .21 1</diffuse>
+          </material>
+        </visual>
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.01</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="rook_a1">
+      <pose>0.46 -0.14 -0.0458 0 0 1.570796327</pose>
+      <link name="piece">
+        <inertial>
+          <pose>0 0 0.01799999923 0 0 0</pose>
+          <mass>0.032</mass>
+          <inertia>
+            <ixx>4.9920004e-06</ixx>
+            <iyy>4.9920004e-06</iyy>
+            <izz>3.0720005e-06</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="piece">
+          <geometry>
+            <mesh>
+              <uri>model://chessbot/meshes/v4/rook.stl</uri>
+              <scale>.001 .001 .001</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>.86 .8 .69 1</ambient>
+            <diffuse>.86 .8 .69 1</diffuse>
+          </material>
+        </visual>
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.024 0.024 0.004</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="rook_h1">
+      <pose>0.46 0.14 -0.0458 0 0 1.570796327</pose>
+      <link name="piece">
+        <inertial>
+          <pose>0 0 0.01799999923 0 0 0</pose>
+          <mass>0.032</mass>
+          <inertia>
+            <ixx>4.9920004e-06</ixx>
+            <iyy>4.9920004e-06</iyy>
+            <izz>3.0720005e-06</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="piece">
+          <geometry>
+            <mesh>
+              <uri>model://chessbot/meshes/v4/rook.stl</uri>
+              <scale>.001 .001 .001</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>.86 .8 .69 1</ambient>
+            <diffuse>.86 .8 .69 1</diffuse>
+          </material>
+        </visual>
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.024 0.024 0.004</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="rook_h8">
+      <pose>0.18 0.14 -0.0458 0 0 -1.570796327</pose>
+      <link name="piece">
+        <inertial>
+          <pose>0 0 0.01799999923 0 0 0</pose>
+          <mass>0.032</mass>
+          <inertia>
+            <ixx>4.9920004e-06</ixx>
+            <iyy>4.9920004e-06</iyy>
+            <izz>3.0720005e-06</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="piece">
+          <geometry>
+            <mesh>
+              <uri>model://chessbot/meshes/v4/rook.stl</uri>
+              <scale>.001 .001 .001</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>.17 .19 .21 1</ambient>
+            <diffuse>.17 .19 .21 1</diffuse>
+          </material>
+        </visual>
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.024 0.024 0.004</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="rook_a8">
+      <pose>0.18 -0.14 -0.0458 0 0 -1.570796327</pose>
+      <link name="piece">
+        <inertial>
+          <pose>0 0 0.01799999923 0 0 0</pose>
+          <mass>0.032</mass>
+          <inertia>
+            <ixx>4.9920004e-06</ixx>
+            <iyy>4.9920004e-06</iyy>
+            <izz>3.0720005e-06</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="piece">
+          <geometry>
+            <mesh>
+              <uri>model://chessbot/meshes/v4/rook.stl</uri>
+              <scale>.001 .001 .001</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>.17 .19 .21 1</ambient>
+            <diffuse>.17 .19 .21 1</diffuse>
+          </material>
+        </visual>
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.024 0.024 0.004</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="pawn_a2">
+      <pose>0.42 -0.14 -0.0458 0 0 1.570796327</pose>
+      <link name="piece">
+        <inertial>
+          <pose>3.911495241e-06 0 0.01799999923 0 0 0</pose>
+          <mass>0.032</mass>
+          <inertia>
+            <ixx>4.9914993e-06</ixx>
+            <iyy>4.990998e-06</iyy>
+            <izz>3.070498e-06</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="piece">
+          <geometry>
+            <mesh>
+              <uri>model://chessbot/meshes/v4/pawn.stl</uri>
+              <scale>.001 .001 .001</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>.86 .8 .69 1</ambient>
+            <diffuse>.86 .8 .69 1</diffuse>
+          </material>
+        </visual>
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.012</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="pawn_b2">
+      <pose>0.42 -0.1 -0.0458 0 0 1.570796327</pose>
+      <link name="piece">
+        <inertial>
+          <pose>3.911495241e-06 0 0.01799999923 0 0 0</pose>
+          <mass>0.032</mass>
+          <inertia>
+            <ixx>4.9914993e-06</ixx>
+            <iyy>4.990998e-06</iyy>
+            <izz>3.070498e-06</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="piece">
+          <geometry>
+            <mesh>
+              <uri>model://chessbot/meshes/v4/pawn.stl</uri>
+              <scale>.001 .001 .001</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>.86 .8 .69 1</ambient>
+            <diffuse>.86 .8 .69 1</diffuse>
+          </material>
+        </visual>
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.012</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="pawn_c2">
+      <pose>0.42 -0.06 -0.0458 0 0 1.570796327</pose>
+      <link name="piece">
+        <inertial>
+          <pose>3.911495241e-06 0 0.01799999923 0 0 0</pose>
+          <mass>0.032</mass>
+          <inertia>
+            <ixx>4.9914993e-06</ixx>
+            <iyy>4.990998e-06</iyy>
+            <izz>3.070498e-06</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="piece">
+          <geometry>
+            <mesh>
+              <uri>model://chessbot/meshes/v4/pawn.stl</uri>
+              <scale>.001 .001 .001</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>.86 .8 .69 1</ambient>
+            <diffuse>.86 .8 .69 1</diffuse>
+          </material>
+        </visual>
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.012</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="pawn_d2">
+      <pose>0.42 -0.02 -0.0458 0 0 1.570796327</pose>
+      <link name="piece">
+        <inertial>
+          <pose>3.911495241e-06 0 0.01799999923 0 0 0</pose>
+          <mass>0.032</mass>
+          <inertia>
+            <ixx>4.9914993e-06</ixx>
+            <iyy>4.990998e-06</iyy>
+            <izz>3.070498e-06</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="piece">
+          <geometry>
+            <mesh>
+              <uri>model://chessbot/meshes/v4/pawn.stl</uri>
+              <scale>.001 .001 .001</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>.86 .8 .69 1</ambient>
+            <diffuse>.86 .8 .69 1</diffuse>
+          </material>
+        </visual>
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.012</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="pawn_e2">
+      <pose>0.42 0.02 -0.0458 0 0 1.570796327</pose>
+      <link name="piece">
+        <inertial>
+          <pose>3.911495241e-06 0 0.01799999923 0 0 0</pose>
+          <mass>0.032</mass>
+          <inertia>
+            <ixx>4.9914993e-06</ixx>
+            <iyy>4.990998e-06</iyy>
+            <izz>3.070498e-06</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="piece">
+          <geometry>
+            <mesh>
+              <uri>model://chessbot/meshes/v4/pawn.stl</uri>
+              <scale>.001 .001 .001</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>.86 .8 .69 1</ambient>
+            <diffuse>.86 .8 .69 1</diffuse>
+          </material>
+        </visual>
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.012</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="pawn_f2">
+      <pose>0.42 0.06 -0.0458 0 0 1.570796327</pose>
+      <link name="piece">
+        <inertial>
+          <pose>3.911495241e-06 0 0.01799999923 0 0 0</pose>
+          <mass>0.032</mass>
+          <inertia>
+            <ixx>4.9914993e-06</ixx>
+            <iyy>4.990998e-06</iyy>
+            <izz>3.070498e-06</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="piece">
+          <geometry>
+            <mesh>
+              <uri>model://chessbot/meshes/v4/pawn.stl</uri>
+              <scale>.001 .001 .001</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>.86 .8 .69 1</ambient>
+            <diffuse>.86 .8 .69 1</diffuse>
+          </material>
+        </visual>
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.012</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="pawn_g2">
+      <pose>0.42 0.1 -0.0458 0 0 1.570796327</pose>
+      <link name="piece">
+        <inertial>
+          <pose>3.911495241e-06 0 0.01799999923 0 0 0</pose>
+          <mass>0.032</mass>
+          <inertia>
+            <ixx>4.9914993e-06</ixx>
+            <iyy>4.990998e-06</iyy>
+            <izz>3.070498e-06</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="piece">
+          <geometry>
+            <mesh>
+              <uri>model://chessbot/meshes/v4/pawn.stl</uri>
+              <scale>.001 .001 .001</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>.86 .8 .69 1</ambient>
+            <diffuse>.86 .8 .69 1</diffuse>
+          </material>
+        </visual>
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.012</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="pawn_h2">
+      <pose>0.42 0.14 -0.0458 0 0 1.570796327</pose>
+      <link name="piece">
+        <inertial>
+          <pose>3.911495241e-06 0 0.01799999923 0 0 0</pose>
+          <mass>0.032</mass>
+          <inertia>
+            <ixx>4.9914993e-06</ixx>
+            <iyy>4.990998e-06</iyy>
+            <izz>3.070498e-06</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="piece">
+          <geometry>
+            <mesh>
+              <uri>model://chessbot/meshes/v4/pawn.stl</uri>
+              <scale>.001 .001 .001</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>.86 .8 .69 1</ambient>
+            <diffuse>.86 .8 .69 1</diffuse>
+          </material>
+        </visual>
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.012</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="pawn_h7">
+      <pose>0.22 0.14 -0.0458 0 0 -1.570796327</pose>
+      <link name="piece">
+        <inertial>
+          <pose>3.911495241e-06 0 0.01799999923 0 0 0</pose>
+          <mass>0.032</mass>
+          <inertia>
+            <ixx>4.9914993e-06</ixx>
+            <iyy>4.990998e-06</iyy>
+            <izz>3.070498e-06</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="piece">
+          <geometry>
+            <mesh>
+              <uri>model://chessbot/meshes/v4/pawn.stl</uri>
+              <scale>.001 .001 .001</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>.17 .19 .21 1</ambient>
+            <diffuse>.17 .19 .21 1</diffuse>
+          </material>
+        </visual>
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.012</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="pawn_g7">
+      <pose>0.22 0.1 -0.0458 0 0 -1.570796327</pose>
+      <link name="piece">
+        <inertial>
+          <pose>3.911495241e-06 0 0.01799999923 0 0 0</pose>
+          <mass>0.032</mass>
+          <inertia>
+            <ixx>4.9914993e-06</ixx>
+            <iyy>4.990998e-06</iyy>
+            <izz>3.070498e-06</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="piece">
+          <geometry>
+            <mesh>
+              <uri>model://chessbot/meshes/v4/pawn.stl</uri>
+              <scale>.001 .001 .001</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>.17 .19 .21 1</ambient>
+            <diffuse>.17 .19 .21 1</diffuse>
+          </material>
+        </visual>
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.012</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="pawn_f7">
+      <pose>0.22 0.06 -0.0458 0 0 -1.570796327</pose>
+      <link name="piece">
+        <inertial>
+          <pose>3.911495241e-06 0 0.01799999923 0 0 0</pose>
+          <mass>0.032</mass>
+          <inertia>
+            <ixx>4.9914993e-06</ixx>
+            <iyy>4.990998e-06</iyy>
+            <izz>3.070498e-06</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="piece">
+          <geometry>
+            <mesh>
+              <uri>model://chessbot/meshes/v4/pawn.stl</uri>
+              <scale>.001 .001 .001</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>.17 .19 .21 1</ambient>
+            <diffuse>.17 .19 .21 1</diffuse>
+          </material>
+        </visual>
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.012</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="pawn_e7">
+      <pose>0.22 0.02 -0.0458 0 0 -1.570796327</pose>
+      <link name="piece">
+        <inertial>
+          <pose>3.911495241e-06 0 0.01799999923 0 0 0</pose>
+          <mass>0.032</mass>
+          <inertia>
+            <ixx>4.9914993e-06</ixx>
+            <iyy>4.990998e-06</iyy>
+            <izz>3.070498e-06</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="piece">
+          <geometry>
+            <mesh>
+              <uri>model://chessbot/meshes/v4/pawn.stl</uri>
+              <scale>.001 .001 .001</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>.17 .19 .21 1</ambient>
+            <diffuse>.17 .19 .21 1</diffuse>
+          </material>
+        </visual>
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.012</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="pawn_d7">
+      <pose>0.22 -0.02 -0.0458 0 0 -1.570796327</pose>
+      <link name="piece">
+        <inertial>
+          <pose>3.911495241e-06 0 0.01799999923 0 0 0</pose>
+          <mass>0.032</mass>
+          <inertia>
+            <ixx>4.9914993e-06</ixx>
+            <iyy>4.990998e-06</iyy>
+            <izz>3.070498e-06</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="piece">
+          <geometry>
+            <mesh>
+              <uri>model://chessbot/meshes/v4/pawn.stl</uri>
+              <scale>.001 .001 .001</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>.17 .19 .21 1</ambient>
+            <diffuse>.17 .19 .21 1</diffuse>
+          </material>
+        </visual>
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.012</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="pawn_c7">
+      <pose>0.22 -0.06 -0.0458 0 0 -1.570796327</pose>
+      <link name="piece">
+        <inertial>
+          <pose>3.911495241e-06 0 0.01799999923 0 0 0</pose>
+          <mass>0.032</mass>
+          <inertia>
+            <ixx>4.9914993e-06</ixx>
+            <iyy>4.990998e-06</iyy>
+            <izz>3.070498e-06</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="piece">
+          <geometry>
+            <mesh>
+              <uri>model://chessbot/meshes/v4/pawn.stl</uri>
+              <scale>.001 .001 .001</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>.17 .19 .21 1</ambient>
+            <diffuse>.17 .19 .21 1</diffuse>
+          </material>
+        </visual>
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.012</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="pawn_b7">
+      <pose>0.22 -0.1 -0.0458 0 0 -1.570796327</pose>
+      <link name="piece">
+        <inertial>
+          <pose>3.911495241e-06 0 0.01799999923 0 0 0</pose>
+          <mass>0.032</mass>
+          <inertia>
+            <ixx>4.9914993e-06</ixx>
+            <iyy>4.990998e-06</iyy>
+            <izz>3.070498e-06</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="piece">
+          <geometry>
+            <mesh>
+              <uri>model://chessbot/meshes/v4/pawn.stl</uri>
+              <scale>.001 .001 .001</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>.17 .19 .21 1</ambient>
+            <diffuse>.17 .19 .21 1</diffuse>
+          </material>
+        </visual>
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.012</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="pawn_a7">
+      <pose>0.22 -0.14 -0.0458 0 0 -1.570796327</pose>
+      <link name="piece">
+        <inertial>
+          <pose>3.911495241e-06 0 0.01799999923 0 0 0</pose>
+          <mass>0.032</mass>
+          <inertia>
+            <ixx>4.9914993e-06</ixx>
+            <iyy>4.990998e-06</iyy>
+            <izz>3.070498e-06</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <visual name="piece">
+          <geometry>
+            <mesh>
+              <uri>model://chessbot/meshes/v4/pawn.stl</uri>
+              <scale>.001 .001 .001</scale>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>.17 .19 .21 1</ambient>
+            <diffuse>.17 .19 .21 1</diffuse>
+          </material>
+        </visual>
+        <collision name="foot">
+          <pose>0 0 0.002 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.012</radius>
+              <length>0.004</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <collision name="stem">
+          <pose>0 0 0.012 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.012 0.012 0.016</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="head">
+          <pose>0 0 0.028 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.016</length>
+            </cylinder>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+  </world>
+</sdf>

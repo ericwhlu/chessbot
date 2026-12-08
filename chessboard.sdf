@@ -56,7 +56,7 @@
         <visual name="board_visual">
           <geometry>
             <mesh>
-              <uri>model://chessbot/meshes/chessboard_v1.stl</uri>
+              <uri>model://chessbot/meshes/v1/chessboard_v1.stl</uri>
               <scale>0.000656168 0.000656168 0.000656168</scale>
             </mesh>
           </geometry>
