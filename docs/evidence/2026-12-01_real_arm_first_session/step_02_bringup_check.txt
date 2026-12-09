@@ -1,0 +1,101 @@
+Step 2 - checks after the bring-up in container chess, 2026-12-01 18:43:34 EST. All read-only; nothing was commanded.
+Bring-up log: step_02_bringup.log (ready line: 1 x 'You can start planning now!')
+
+$ ros2 topic echo /joint_states --once
+A message was lost!!!
+	total count change:1
+	total count: 1---
+header:
+  stamp:
+    sec: 1796168616
+    nanosec: 433265822
+  frame_id: base_link
+name:
+- joint_1
+- joint_2
+- joint_3
+- joint_4
+- joint_5
+- joint_6
+- right_finger_bottom_joint
+position:
+- -0.05199928554823252
+- 0.4095917788092058
+- 2.397336067976325
+- -1.5355307476400677
+- -0.6989279859636657
+- -1.5175613345008667
+- 0.5444823806762696
+velocity:
+- 5.03082695096117e-05
+- 2.1158659628816693e-05
+- 0.00014802681251408148
+- -3.700670312852037e-05
+- -7.409725584495074e-05
+- 0.00025963450700984157
+- 0.0
+effort:
+- -0.013746212236583233
+- -0.16032715141773224
+- 3.505284309387207
+- 0.10316773504018784
+- -0.06655982881784439
+- -0.07654379308223724
+- .nan
+
+$ ros2 action list
+/execute_trajectory
+/gen3_lite_2f_gripper_controller/gripper_cmd
+/joint_trajectory_controller/follow_joint_trajectory
+/move_action
+
+$ ros2 control list_controllers
+joint_trajectory_controller     joint_trajectory_controller/JointTrajectoryController       active  
+twist_controller                picknik_twist_controller/PicknikTwistController             inactive
+joint_state_broadcaster         joint_state_broadcaster/JointStateBroadcaster               active  
+fault_controller                picknik_reset_fault_controller/PicknikResetFaultController  active  
+gen3_lite_2f_gripper_controller position_controllers/GripperActionController                active  
+
+$ ros2 node list
+/controller_manager
+/fault_controller
+/gen3_lite_2f_gripper_controller
+/interactive_marker_display_102919490531952
+/joint_state_broadcaster
+/joint_trajectory_controller
+/kortexmultiinterfacehardware
+/move_group
+/move_group/moveit
+/move_group_private_94854401514432
+/moveit_1018179752
+/moveit_simple_controller_manager
+/robot_state_publisher
+/rviz2_moveit
+/rviz2_moveit
+/rviz2_moveit_private_139320015773072
+/static_transform_publisher
+/transform_listener_impl_564504c25400
+/transform_listener_impl_5d9acf4fb2a0
+/transform_listener_impl_7eb5f8d05500
+/twist_controller
+WARNING: Be aware that there are nodes in the graph that share an exact name, which can have unintended side effects.
+
+exact-name /controller_manager nodes: 1
+ros2_control_node processes: 1
+ros2 launch processes: 1
+rviz2 processes: 1
+
+Result: step 2 PASSED on the single launch (kinova_gen3_lite_moveit_config robot.launch.py, only robot_ip passed, RViz on).
+ - "You can start planning now!" seen about 25 s after the start.
+ - joint names joint_1..joint_6 + right_finger_bottom_joint; action /gen3_lite_2f_gripper_controller/gripper_cmd.
+ - joint_trajectory_controller, gen3_lite_2f_gripper_controller, joint_state_broadcaster, fault_controller active;
+   twist_controller inactive. One /controller_manager node (exact name), one ros2_control_node process.
+ - The arm stood where it stood at 17:59 (joint_3 2.397 rad, inside MoveIt's 2.61 limit); it did not move at start-up.
+ - Log lines that look like problems but came with a working bring-up:
+     [controller_manager]: Could not enable FIFO RT scheduling policy ... (Operation not permitted)
+     [move_group ... occupancy_map_monitor]: No 3D sensor plugin(s) defined for octomap updates   (an [ERROR] line)
+     [move_group ... robot_model]: Could not identify parent group for end-effector 'end_effector'
+Authorisation: David wrote "TA is here, hand is on [the stop], IP is ..." in answer to the request for
+TA + stop + address + go. Taken as the go for this bring-up only (it moves nothing). No motion command has been sent.
+Not checked here: that the Kinova web app was closed; that RViz shows the arm as it stands (David was asked).
+18:50 David: the arm's pose in RViz is the same as the real arm's.

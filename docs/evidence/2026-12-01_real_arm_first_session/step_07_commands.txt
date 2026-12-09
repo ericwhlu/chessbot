@@ -1,0 +1,224 @@
+Step 7 - one piece alone on the board. Node of step 6 (step_06c_arm_node.log): true height, grip_height 0.018, gripper_length 0.168, grasp_check off.
+Before the first command: webcam frame6_before_step7 shows one orange piece on d5 (worked out from the tags by hand: board X 139 mm, Y 143 mm; d5's centre is 140, 140) and nothing else on the board. The scanner itself did not run on this frame (tags 0 and 3 not decoded).
+
+---- 20:15:02  id 13  pawn d5 -> d4. David: 'perfect, go'.
+$ send '"actions": [{"pick": "d5", "place": "d4"}]'    (id 13)
+sent id 13 (ros2 topic pub exit 0)
+waited 46 s; arm_done seen
+arm node log since the command:
+[INFO] [1796174106.029125684] [arm_adapter]: arm_actions: id 13 move test (1 action(s))
+[INFO] [1796174106.068930399] [chess_kinova_arm]: action 1/1: d5 (0.308, -0.020) -> d4 (0.348, -0.020)
+[INFO] [1796174119.391893761] [chess_kinova_arm]: d5: fingers closed at 0.82
+[INFO] [1796174148.446378519] [arm_adapter]: arm_done: id 13 ok
+After id 13 (webcam frame7_after_d5_d4, all four tags decoded, orange blob located with the tags as the scale):
+   the pawn stands on d4, +1.1 mm along the rank (towards h) and +4.2 mm towards rank 1 from d4's centre
+   (blob centre, top of the pawn included, so 1-2 mm of parallax). Before the move it stood about -1, +3 mm from
+   d5's centre (hand estimate). The log's reading with the pawn in the fingers: 0.82 (0.80 on nothing in steps 5-6).
+
+20:17 David: go for "knight d5 -> d4". NOT SENT: the webcam check before the command (frame8_before_knight) shows the
+   only piece on the board, a triangle-based piece (the knight), on d4 (-1.2, +1.7 mm from its centre), and nothing
+   on d5. With that set-up the arm would have closed on nothing at d5 and come down with closed fingers on the piece
+   standing on d4. Reported to David instead.
+20:19 David moved the knight (option B). Webcam frame9_before_knight: one piece, on d5, -5.0 mm towards the h-file (= 5 mm towards the a-file) and -0.3 mm towards rank 1 from the centre (blob centre of an asymmetric piece); nothing else on the board.
+
+---- 20:20:02  id 14  knight d5 -> d4. David: 'B go'.
+$ send '"actions": [{"pick": "d5", "place": "d4"}]'    (id 14)
+sent id 14 (ros2 topic pub exit 0)
+waited 45 s; arm_done seen
+arm node log since the command:
+[INFO] [1796174405.236740191] [arm_adapter]: arm_actions: id 14 move test (1 action(s))
+[INFO] [1796174405.256441420] [chess_kinova_arm]: action 1/1: d5 (0.308, -0.020) -> d4 (0.348, -0.020)
+[INFO] [1796174418.712462106] [chess_kinova_arm]: d5: fingers closed at 0.75
+[INFO] [1796174447.838485032] [arm_adapter]: arm_done: id 14 ok
+tags decoded: 4
+piece on d4: +0.8 mm towards the h-file, +3.0 mm towards rank 1 from the square's centre (area 1519 px)
+pieces on the sheet: 1
+
+20:22 David: go for "rook d5 -> d4". NOT SENT yet: webcam frame11_before_rook shows the rook on d5 (-1.4, +0.2 mm)
+   and a second orange piece lying on h5. Not in the way of d5 -> d4 (160 mm to the side), but the set-up is
+   "nothing else on the board": reported to David first.
+
+---- 20:23:05  id 15  rook d5 -> d4; a second piece lies on h5, David: 'leave it, go'.
+$ send '"actions": [{"pick": "d5", "place": "d4"}]'    (id 15)
+sent id 15 (ros2 topic pub exit 0)
+waited 45 s; arm_done seen
+arm node log since the command:
+[INFO] [1796174587.652104917] [arm_adapter]: arm_actions: id 15 move test (1 action(s))
+[INFO] [1796174587.681002201] [chess_kinova_arm]: action 1/1: d5 (0.308, -0.020) -> d4 (0.348, -0.020)
+[INFO] [1796174601.186579298] [chess_kinova_arm]: d5: fingers closed at 0.79
+[INFO] [1796174630.197384498] [arm_adapter]: arm_done: id 15 ok
+tags decoded: 4
+piece on e5: +17.8 mm towards the h-file, -17.7 mm towards rank 1 from the square's centre (area 29127 px)
+piece on d4: +7.1 mm towards the h-file, +1.4 mm towards rank 1 from the square's centre (area 1594 px)
+pieces on the sheet: 2
+(The first frame after id 15, frame12, has David's hand over the board: the 29127 px "piece on e5" is the hand.)
+frame13_after_rook: rook on d4, +7.0 mm towards the h-file, +2.0 mm towards rank 1; in the picture its square base
+   stands turned about 45 deg (a diamond), where before the move it lay square to the board at -1.4, +0.2 mm.
+   -> moved one square, arm_done ok, but NOT within 3 mm of the centre and turned. Reading in the fingers 0.79.
+   A second piece (triangle base) now stands on e5 (+5.1, +2.7 mm): put there by David after the move.
+Readings with a piece in the fingers so far: pawn 0.82, knight 0.75, rook 0.79; on nothing 0.80-0.81.
+
+20:27 David: "leave the piece on e5, go" (rook once more, d5 -> d4). Webcam frame14_before_rook2: rook on d5 (-2.3, -0.1 mm),
+   triangle-based piece on e5 (+4.4, +2.5 mm), d4 empty; also a small orange spot (201 px) at the edge of the parked
+   gripper, over d8/e8, not identified.
+   Because e5 is the next square along the rank, the command is sent WITH "occupied": ["d5","e5"], so that the node
+   turns the fingers away from e5 (grip_direction.py: a finger is 20 mm thick along the opening line; towards an
+   occupied neighbour its model has no room). Commands without "occupied" carry no grip direction at all.
+
+---- 20:26:20  id 16  rook d5 -> d4 again, a piece left on e5 and declared as occupied. David: 'leave e5, go'.
+$ send '"actions": [{"pick": "d5", "place": "d4"}], "occupied": ["d5","e5"]'    (id 16)
+sent id 16 (ros2 topic pub exit 0)
+waited 46 s; arm_done seen
+arm node log since the command:
+[INFO] [1796174783.344907449] [arm_adapter]: arm_actions: id 16 move test (1 action(s))
+[INFO] [1796174783.394136656] [chess_kinova_arm]: action 1/1: d5 (0.308, -0.020) -> d4 (0.348, -0.020); fingers open along 0 deg at the pick, 0 deg at the place
+[INFO] [1796174796.948687859] [chess_kinova_arm]: d5: fingers closed at 0.79
+[INFO] [1796174826.145031658] [arm_adapter]: arm_done: id 16 ok
+tags decoded: 4
+piece on d4: -2.7 mm towards the h-file, +1.6 mm towards rank 1 from the square's centre (area 1615 px)
+piece on d8: +17.6 mm towards the h-file, +14.6 mm towards rank 1 from the square's centre (area 197 px)
+piece on e5: +4.1 mm towards the h-file, +2.6 mm towards rank 1 from the square's centre (area 1566 px)
+pieces on the sheet: 3
+   -> rook again, this time with "occupied": log "fingers open along 0 deg at the pick, 0 deg at the place" (world
+      frame = along the file, away from e5); the rook stands on d4 at -2.7, +1.6 mm, square to the board (picture
+      frame15_crop.jpg); the piece on e5 did not move (+4.1, +2.6 before +4.4, +2.5). Within 3 mm: PASS for the rook.
+   Difference between the two rook runs: without "occupied" the command carries no grip direction and the gripper
+   keeps its own orientation, which on this arm twisted the square rook by about 45 deg and left it 7 mm off;
+   with "occupied" the fingers were turned along the grid. chess_brain always sends "occupied" in a game; the
+   checklist's step 7 commands do not.
+   The small orange spot is still at the edge of the parked gripper over d8/e8 (197 px): looks like a piece standing
+   on the board under the parked arm, or something on the gripper; asked David.
+
+20:30 David: go (bishop d5 -> d4). Webcam frame16_before_bishop: pieces on d5 (-0.6, +1.3 mm), e5 (+4.8, +2.4) and c4 (-3.4, -2.7); d4 empty; the small orange spot under the parked gripper is still there (217 px). Sent with all three declared as occupied.
+
+---- 20:28:18  id 17  piece on d5 (bishop, as asked) -> d4; pieces on e5 and c4 declared. David: go.
+$ send '"actions": [{"pick": "d5", "place": "d4"}], "occupied": ["d5","e5","c4"]'    (id 17)
+sent id 17 (ros2 topic pub exit 0)
+waited 47 s; arm_done seen
+arm node log since the command:
+[INFO] [1796174901.041607022] [arm_adapter]: arm_actions: id 17 move test (1 action(s))
+[INFO] [1796174901.079468513] [chess_kinova_arm]: action 1/1: d5 (0.308, -0.020) -> d4 (0.348, -0.020); fingers open along 0 deg at the pick, 0 deg at the place
+[INFO] [1796174915.725636713] [chess_kinova_arm]: d5: fingers closed at 0.80
+[INFO] [1796174945.251408931] [arm_adapter]: arm_done: id 17 ok
+tags decoded: 4
+piece on c4: -3.4 mm towards the h-file, -2.5 mm towards rank 1 from the square's centre (area 1475 px)
+piece on d4: +2.4 mm towards the h-file, +1.8 mm towards rank 1 from the square's centre (area 1463 px)
+piece on d8: +19.8 mm towards the h-file, +13.4 mm towards rank 1 from the square's centre (area 171 px)
+piece on e5: +4.8 mm towards the h-file, +2.4 mm towards rank 1 from the square's centre (area 1579 px)
+pieces on the sheet: 4
+
+20:32 David: go (queen d5 -> d4). Webcam frame18_before_queen: pieces on d5 (-0.1, +1.9 mm), e5 (+4.3, +2.4), c4 (-3.5, -2.6), d6 (+6.1, +2.6) and d3 (-1.2, +0.5); d4 empty; orange spot under the parked gripper still there. A crowded set-up put there by David (close to step 8). Sent with all five declared as occupied.
+
+---- 20:30:05  id 18  piece on d5 (queen, as asked) -> d4; neighbours on e5, c4, d6, d3 declared. David: go.
+$ send '"actions": [{"pick": "d5", "place": "d4"}], "occupied": ["d5","e5","c4","d6","d3"]'    (id 18)
+sent id 18 (ros2 topic pub exit 0)
+waited 45 s; arm_done seen
+arm node log since the command:
+[INFO] [1796175008.270770462] [arm_adapter]: arm_actions: id 18 move test (1 action(s))
+[INFO] [1796175008.310209968] [chess_kinova_arm]: action 1/1: d5 (0.308, -0.020) -> d4 (0.348, -0.020); fingers open along 135 deg at the pick, 135 deg at the place
+[INFO] [1796175021.708203994] [chess_kinova_arm]: d5: fingers closed at 0.80
+[INFO] [1796175050.763697248] [arm_adapter]: arm_done: id 18 ok
+tags decoded: 4
+piece on c4: -3.5 mm towards the h-file, -2.6 mm towards rank 1 from the square's centre (area 1487 px)
+piece on d6: +6.5 mm towards the h-file, +2.9 mm towards rank 1 from the square's centre (area 1541 px)
+piece on d4: +4.4 mm towards the h-file, +4.4 mm towards rank 1 from the square's centre (area 1681 px)
+piece on d3: -1.2 mm towards the h-file, +0.2 mm towards rank 1 from the square's centre (area 1384 px)
+piece on e8: -19.5 mm towards the h-file, +14.5 mm towards rank 1 from the square's centre (area 173 px)
+piece on e5: +4.3 mm towards the h-file, +2.3 mm towards rank 1 from the square's centre (area 1564 px)
+pieces on the sheet: 6
+   -> id 18: log "fingers open along 135 deg at the pick, 135 deg at the place" (the gripper turned onto the diagonal,
+      d6 and e5 being occupied). The piece stands on d4 at +4.4, +4.4 mm (6 mm from the centre, along the diagonal
+      ACROSS the fingers' line; it stood at -0.1, +1.9 on d5): NOT within 3 mm. None of the four neighbours moved
+      (all within 0.4 mm of their positions before). Reading in the fingers 0.80.
+
+20:35 David: go (king d5 -> d4). Webcam frame20_before_king: pieces on d5 (-0.7, -1.9 mm; the largest blob, 2097 px), c5 (+2.6, +2.4), e5 (+4.3, +2.0), d6 (+6.5, +2.7), c4 (-3.5, -3.1) and d3 (-1.2, +0.1); d4 empty. Three of d5's four grid neighbours are occupied; d4 has c4 and d3 beside it and c5, e5 on its diagonals. Set up by David. Sent with all six declared.
+
+---- 20:32:00  id 19  piece on d5 (king, as asked) -> d4; neighbours on c5, e5, d6, c4, d3 declared. David: go.
+$ send '"actions": [{"pick": "d5", "place": "d4"}], "occupied": ["d5","c5","e5","d6","c4","d3"]'    (id 19)
+sent id 19 (ros2 topic pub exit 0)
+waited 45 s; arm_done seen
+arm node log since the command:
+[INFO] [1796175122.666530446] [arm_adapter]: arm_actions: id 19 move test (1 action(s))
+[INFO] [1796175122.707370548] [chess_kinova_arm]: action 1/1: d5 (0.308, -0.020) -> d4 (0.348, -0.020); fingers open along 135 deg at the pick, 135 deg at the place
+[INFO] [1796175136.140928773] [chess_kinova_arm]: d5: fingers closed at 0.80
+[INFO] [1796175165.260520421] [arm_adapter]: arm_done: id 19 ok
+tags decoded: 4
+piece on a6: +4.0 mm towards the h-file, +2.2 mm towards rank 1 from the square's centre (area 1415 px)
+piece on c5: +1.1 mm towards the h-file, +18.1 mm towards rank 1 from the square's centre (area 3277 px)
+piece on d4: +0.5 mm towards the h-file, -0.4 mm towards rank 1 from the square's centre (area 2286 px)
+piece on d6: +8.2 mm towards the h-file, +4.6 mm towards rank 1 from the square's centre (area 1519 px)
+piece on d3: +4.9 mm towards the h-file, +3.7 mm towards rank 1 from the square's centre (area 1325 px)
+piece on d8: +19.5 mm towards the h-file, +13.7 mm towards rank 1 from the square's centre (area 165 px)
+piece beside the board: X 383 mm, Y 63 mm (area 1318 px)
+pieces on the sheet: 7
+   -> id 19 (king): log "fingers open along 135 deg at the pick, 135 deg at the place", reading 0.80. Two frames a few
+      seconds apart after arm_done (frame21, frame22), David's hands at work in between:
+        the moved piece (plus-shaped base = king) stands on d4 at +0.2, -0.8 mm: within 3 mm, PASS for the king.
+        neighbours: c5 +3.9,+3.0 (was +2.6,+2.4); c4 -2.7,-3.3 (was -3.5,-3.1); d6 +8.3,+4.1 (was +6.5,+2.7);
+        d3 +4.9,+4.1 (was -1.2,+0.1: 7 mm); the piece on e5 is gone, new pieces stand on a6 and beside the h-file
+        (X 383, Y 63): David rearranged pieces by hand right after the move, so the camera cannot say whether the
+        arm moved d3 and d6. Asked David.
+Step 7 so far: pawn ok (4 mm), knight ok (3 mm), rook 7 mm and twisted without "occupied" / ok (3 mm) with it,
+bishop ok (3 mm), queen 6 mm off (diagonal grip, neighbours untouched), king ok (1 mm). "Once from a1 to h1" with a
+piece: not done. Readings with a piece in the fingers: 0.75 to 0.82; on nothing 0.80-0.81.
+20:40 David: all those changes were made by his own hand; the arm touched nothing. Next: the capture (step 10).
+==== Step 7 done as far as listed above ("once from a1 to h1" with a piece not done). Step 8 was not run in the
+     checklist's own form (pawn with eight neighbours), but picks with four and five neighbours were (ids 18, 19):
+     the gripper turned onto the diagonal and no neighbour was touched (David).
+first place for a captured piece: board frame (-0.050, 0.140) -> base_link x = 0.4884 - 0.140 = 0.348, y = -0.16 - 0.05 = -0.210; on the sheet's outer columns beside a4 (in the webcam's board mm: X -50, Y 180)
+
+==== 'Once from a1 to h1' with a piece.
+20:50 David: go. Webcam frame28_before_a1: a piece on a1 (-0.9, +1.3 mm), h1 empty; others on a6, c5, c4, d6, d3; the captured piece beside a4; one piece beside h7.
+
+---- 20:40:52  id 21  piece a1 -> h1 along the far rank; the other pieces declared. David: go.
+$ send '"actions": [{"pick": "a1", "place": "h1"}], "occupied": ["a1","a6","c5","c4","d6","d3"]'    (id 21)
+sent id 21 (ros2 topic pub exit 0)
+waited 56 s; arm_done seen
+arm node log since the command:
+[INFO] [1796175655.038428097] [arm_adapter]: arm_actions: id 21 move test (1 action(s))
+[INFO] [1796175655.092792245] [chess_kinova_arm]: action 1/1: a1 (0.468, -0.140) -> h1 (0.468, 0.140); fingers open along 90 deg at the pick, 90 deg at the place
+[INFO] [1796175672.761213623] [chess_kinova_arm]: a1: fingers closed at 0.82
+[INFO] [1796175708.815442411] [arm_adapter]: arm_done: id 21 ok
+tags decoded: 4
+piece beside the board: X -49 mm, Y 185 mm (area 1624 px)
+piece on a6: +3.8 mm towards the h-file, +2.3 mm towards rank 1 from the square's centre (area 1474 px)
+piece on c5: -1.7 mm towards the h-file, -1.7 mm towards rank 1 from the square's centre (area 2190 px)
+piece on c4: -1.5 mm towards the h-file, +2.0 mm towards rank 1 from the square's centre (area 1471 px)
+piece on d6: +8.0 mm towards the h-file, +4.5 mm towards rank 1 from the square's centre (area 1473 px)
+piece on d3: +4.1 mm towards the h-file, +3.4 mm towards rank 1 from the square's centre (area 1330 px)
+piece on e8: -19.9 mm towards the h-file, +12.3 mm towards rank 1 from the square's centre (area 188 px)
+piece on h1: +0.5 mm towards the h-file, -1.3 mm towards rank 1 from the square's centre (area 1318 px)
+piece beside the board: X 383 mm, Y 63 mm (area 1365 px)
+pieces on the sheet: 9
+   -> id 21: arm_done ok 54 s after the command; fingers along 90 deg (world) at pick and place; reading 0.82.
+      Webcam frame29_after_a1: the piece stands on h1 at +0.5, -1.3 mm (it stood on a1 at -0.9, +1.3); a1 empty;
+      nothing else moved. Within 3 mm: PASS for the far rank.
+
+==== Asked for by David: the piece on h1 once more, along the long diagonal -> h1 to a8.
+20:53 David: go. Webcam frame30_before_diag: piece on h1 (+0.7, -1.4 mm), a8 empty; others on a6, c5, c4, d6, d3.
+
+---- 20:43:01  id 22  piece h1 -> a8 across the board; the other pieces declared. David: go.
+$ send '"actions": [{"pick": "h1", "place": "a8"}], "occupied": ["h1","a6","c5","c4","d6","d3"]'    (id 22)
+sent id 22 (ros2 topic pub exit 0)
+waited 56 s; arm_done seen
+arm node log since the command:
+[INFO] [1796175784.559845789] [arm_adapter]: arm_actions: id 22 move test (1 action(s))
+[INFO] [1796175784.615193837] [chess_kinova_arm]: action 1/1: h1 (0.468, 0.140) -> a8 (0.188, -0.140); fingers open along 90 deg at the pick, 90 deg at the place
+[INFO] [1796175802.203917952] [chess_kinova_arm]: h1: fingers closed at 0.81
+[INFO] [1796175837.952888634] [arm_adapter]: arm_done: id 22 ok
+tags decoded: 4
+piece beside the board: X -49 mm, Y 185 mm (area 1661 px)
+piece on a8: +3.8 mm towards the h-file, +3.7 mm towards rank 1 from the square's centre (area 1439 px)
+piece on a6: +3.7 mm towards the h-file, +2.4 mm towards rank 1 from the square's centre (area 1471 px)
+piece on c5: -1.7 mm towards the h-file, -1.7 mm towards rank 1 from the square's centre (area 2223 px)
+piece on c4: -1.4 mm towards the h-file, +2.1 mm towards rank 1 from the square's centre (area 1467 px)
+piece on d6: +8.0 mm towards the h-file, +4.6 mm towards rank 1 from the square's centre (area 1483 px)
+piece on d3: +4.2 mm towards the h-file, +3.7 mm towards rank 1 from the square's centre (area 1338 px)
+piece on e8: -19.6 mm towards the h-file, +12.6 mm towards rank 1 from the square's centre (area 188 px)
+piece beside the board: X 383 mm, Y 63 mm (area 1387 px)
+pieces on the sheet: 9
+   -> id 22: arm_done ok 54 s after the command; fingers along 90 deg (world) at pick and place; reading 0.81.
+      Webcam frame31_after_diag: the piece stands on a8 at +3.8, +3.7 mm (about 5 mm from the centre; it stood on h1
+      at +0.7, -1.4); h1 empty; no other piece moved (all within 0.3 mm). By the camera NOT within 3 mm, but the
+      camera's own error for a standing piece is a few mm (parallax, the piece is seen from the side near the
+      edges of the picture): David to look at it.

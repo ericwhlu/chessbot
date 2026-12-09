@@ -1,0 +1,133 @@
+Step 5 - commands sent to the arm node (surface given 50 mm too high). One at a time, each after a go from David.
+
+---- 19:36:25  id 1  a1 -> h1, 50 mm too high, board empty. David: go.
+$ send '"actions": [{"pick": "a1", "place": "h1"}]'    (id 1)
+sent id 1 (ros2 topic pub exit 0)
+waited 53 s; arm_done seen
+arm node log since the command:
+[INFO] [1796171789.230690939] [arm_adapter]: arm_actions: id 1 move test (1 action(s))
+[INFO] [1796171789.264120778] [chess_kinova_arm]: action 1/1: a1 (0.472, -0.140) -> h1 (0.472, 0.140)
+[INFO] [1796171806.253700010] [chess_kinova_arm]: a1: fingers closed at 0.80
+[INFO] [1796171838.325213883] [arm_adapter]: arm_done: id 1 ok
+
+---- 19:37:51  id 2  a1 -> h1 again, 50 mm too high, board empty. David: 'do that one again, I did not observe it'.
+$ send '"actions": [{"pick": "a1", "place": "h1"}]'    (id 2)
+sent id 2 (ros2 topic pub exit 0)
+waited 52 s; arm_done seen
+arm node log since the command:
+[INFO] [1796171874.194321759] [arm_adapter]: arm_actions: id 2 move test (1 action(s))
+[INFO] [1796171874.235334761] [chess_kinova_arm]: action 1/1: a1 (0.472, -0.140) -> h1 (0.472, 0.140)
+[INFO] [1796171890.992150162] [chess_kinova_arm]: a1: fingers closed at 0.80
+[INFO] [1796171923.180215610] [arm_adapter]: arm_done: id 2 ok
+
+Both commands: arm_done ok, 49 s each from the command to arm_done; "a1: fingers closed at 0.80"; joints back at WORK
+(0.399 0.019 2.271 -1.570 -0.840 1.971). David did not watch the first one and asked for it again.
+Webcam frames of command 1: ~/chess_vision_scan_2026-12-01/results/step05_cmd1_a1_h1/ (2 per second) and
+step05_cmd1_sheet.jpg. From above the wrist hides the gripper and the parallax at this height is 15 mm or more,
+so the frames do not show whether the gripper was centred over a1 / h1: David's eyes decide.
+
+19:40 webcam frame frame4_at_work (arm at WORK). The camera itself was turned between 19:31 and 19:36 (whole scene
+rotated about 6 deg in the picture); the board against the mount plate, measured in the picture with the board's
+own tags as the scale (no lens correction, about +-2 mm):
+   - gap from the plate's front edge to rank 8's outer edge: about 13-17 mm (first pixel that is not mat: median
+     16.4 mm over 18 rows, the plate's lower edge nearer 13 mm). The parameters assume m = 20 mm.
+   - rank 8's edge parallel to the plate's edge within 0.2 deg; plate's side edge at board X = 5-6 mm where
+     7.6 mm is expected for c = 0: centred within about 2 mm.
+   - earlier (18:36 -> 19:31, camera not moved then: plate +1 px) the board had moved about 11 px = 7 mm towards the arm.
+   -> the board probably lies about 5 mm nearer the arm than board_x 0.4924 says. Asked David to measure the gap.
+The pile of pieces is still beside the arm's base on its right (inside the area for captured pieces); the steel
+ruler still lies beyond rank 1.
+
+19:42 David, after the second a1 -> h1: the gripper comes straight down; roughly over the square; the fingertips
+stop "about 5 cm" above the board (by eye). Expected from the parameters: 50 + 14 = 64 mm (checklist: 60 to 70).
+   -> by eye about 14 mm lower than expected. Not accepted as a pass and not lowered further before it is measured:
+      at the true height the fingertips are meant to stop 14 mm above the board.
+Read-only, arm standing at WORK (tf): end_effector_link at (0.201, 0.013, 0.264), tool pointing down within 3 deg
+(RPY 178.8, 2.6, 180.0 deg); finger joint 0.579. With gripper_length 0.157 the fingertips should be at z 0.107,
+that is 167.7 mm above a board whose surface is at -0.0607. Asked David to measure this height with the ruler,
+and the gap between the mount plate and the board at both ends.
+David: the gap between the mount plate and the board is "about 16 mm" (one number; the picture gave 13-17 mm).
+   -> m = 0.016, board_x = 0.1524 + 0.016 + 0.32 = 0.4884 (was 0.4924 with m = 0.020). To be used at the next start.
+   The fingertip height at WORK has not been measured yet: asked again.
+David, ruler, arm standing at WORK, fingers at 0.58: lowest point of the fingertips 157 mm above the board.
+   Expected 167.7 mm -> the real fingertips are 10.7 mm lower than the parameters say (matches "about 5 cm" at the
+   corners, where 64 mm was expected: 64 - 10.7 = 53 mm).
+   Effective gripper_length at open_position 0.58: 0.264 - (-0.0607 + 0.157) = 0.1677 (default 0.157, "Lab 6,
+   fingers open"). Which of the two is off, the gripper's length with the fingers nearly closed or the height of
+   the arm's base above the mat (62.7 mm assumed), was not measured.
+   Proposed to David: -p gripper_length:=0.168. NOT a correction the checklist describes; a command-line parameter.
+Step 5 is NOT passed yet: h8 -> a8 was never sent, and the height was outside 60-70 mm.
+19:46 David: later a platform 17.7 mm thick will go under the board (message cut off; not said whether today).
+David: the platform comes later, not today. Today stays flat (paper on the 2 mm sheet on the mat).
+
+==== 19:48 node restarted with board_x 0.4884 and gripper_length 0.168 (log: step_05b_arm_node.log); reach check passed for these numbers.
+
+---- 19:49:33  id 3  a1 -> h1 with the corrected numbers, 50 mm too high. David: go.
+$ send '"actions": [{"pick": "a1", "place": "h1"}]'    (id 3)
+sent id 3 (ros2 topic pub exit 0)
+waited 52 s; arm_done seen
+arm node log since the command:
+[INFO] [1796172576.344275472] [arm_adapter]: arm_actions: id 3 move test (1 action(s))
+[INFO] [1796172576.390096187] [chess_kinova_arm]: action 1/1: a1 (0.468, -0.140) -> h1 (0.468, 0.140)
+[INFO] [1796172593.294222757] [chess_kinova_arm]: a1: fingers closed at 0.80
+[INFO] [1796172625.565558200] [arm_adapter]: arm_done: id 3 ok
+
+---- 19:50:40  id 4  a1 -> h1 once more (corrected numbers, 50 mm too high). David: 'once more'.
+$ send '"actions": [{"pick": "a1", "place": "h1"}]'    (id 4)
+sent id 4 (ros2 topic pub exit 0)
+waited 52 s; arm_done seen
+arm node log since the command:
+[INFO] [1796172643.271520622] [arm_adapter]: arm_actions: id 4 move test (1 action(s))
+[INFO] [1796172643.315054795] [chess_kinova_arm]: action 1/1: a1 (0.468, -0.140) -> h1 (0.468, 0.140)
+[INFO] [1796172660.298040180] [chess_kinova_arm]: a1: fingers closed at 0.80
+[INFO] [1796172692.595444433] [arm_adapter]: arm_done: id 4 ok
+
+---- 19:51:41  id 5  a1 -> h1 a third time (corrected numbers, 50 mm too high). David: 'once more'.
+$ send '"actions": [{"pick": "a1", "place": "h1"}]'    (id 5)
+sent id 5 (ros2 topic pub exit 0)
+waited 52 s; arm_done seen
+arm node log since the command:
+[INFO] [1796172704.375888928] [arm_adapter]: arm_actions: id 5 move test (1 action(s))
+[INFO] [1796172704.442765219] [chess_kinova_arm]: action 1/1: a1 (0.468, -0.140) -> h1 (0.468, 0.140)
+[INFO] [1796172721.349590879] [chess_kinova_arm]: a1: fingers closed at 0.80
+[INFO] [1796172753.735640505] [arm_adapter]: arm_done: id 5 ok
+
+---- 19:52:49  id 6  a1 -> h1 a fourth time (corrected numbers, 50 mm too high). David: 'once more'.
+$ send '"actions": [{"pick": "a1", "place": "h1"}]'    (id 6)
+sent id 6 (ros2 topic pub exit 0)
+waited 53 s; arm_done seen
+arm node log since the command:
+[INFO] [1796172772.863149740] [arm_adapter]: arm_actions: id 6 move test (1 action(s))
+[INFO] [1796172772.906291124] [chess_kinova_arm]: action 1/1: a1 (0.468, -0.140) -> h1 (0.468, 0.140)
+[INFO] [1796172789.654392007] [chess_kinova_arm]: a1: fingers closed at 0.80
+[INFO] [1796172821.989177198] [arm_adapter]: arm_done: id 6 ok
+
+a1 -> h1 with the corrected numbers was run four times (ids 3-6), each arm_done ok after 49 s.
+19:55 David: "its motion is as expected" (asked for: fingertips about 64 mm above the board, over the centres of
+a1 and h1). No number given for the height. No go for the next command in that message.
+
+---- 19:59:39  id 7  h8 -> a8 (corrected numbers, 50 mm too high). David: go.
+$ send '"actions": [{"pick": "h8", "place": "a8"}]'    (id 7)
+sent id 7 (ros2 topic pub exit 0)
+waited 42 s; arm_done seen
+arm node log since the command:
+[INFO] [1796173182.213401894] [arm_adapter]: arm_actions: id 7 move test (1 action(s))
+[INFO] [1796173182.236795554] [chess_kinova_arm]: action 1/1: h8 (0.188, 0.140) -> a8 (0.188, -0.140)
+[INFO] [1796173192.756614179] [chess_kinova_arm]: h8: fingers closed at 0.81
+[INFO] [1796173221.782159012] [arm_adapter]: arm_done: id 7 ok
+
+---- 20:00:57  id 8  h8 -> a8 once more (corrected numbers, 50 mm too high). David: 'once more'.
+$ send '"actions": [{"pick": "h8", "place": "a8"}]'    (id 8)
+sent id 8 (ros2 topic pub exit 0)
+waited 42 s; arm_done seen
+arm node log since the command:
+[INFO] [1796173260.013321668] [arm_adapter]: arm_actions: id 8 move test (1 action(s))
+[INFO] [1796173260.042781631] [chess_kinova_arm]: action 1/1: h8 (0.188, 0.140) -> a8 (0.188, -0.140)
+[INFO] [1796173270.498256690] [chess_kinova_arm]: h8: fingers closed at 0.81
+[INFO] [1796173299.375672035] [arm_adapter]: arm_done: id 8 ok
+
+h8 -> a8 was run twice (ids 7, 8), each arm_done ok after 40 s; "h8: fingers closed at 0.81".
+20:02 David about the near corners: "everything is normal" (asked: fingertips about 64 mm up, over h8 and a8, no
+contact with the arm itself or the plate).
+==== Step 5 PASSED with board_x 0.4884 and gripper_length 0.168 (by David's eye; no height number given).
+     With the first numbers (board_x 0.4924, gripper_length 0.157) the fingertips stopped about 50 mm up, not 60-70.

@@ -1,0 +1,233 @@
+$ ros2 launch kinova_gen3_lite_moveit_config robot.launch.py --show-args
+Arguments (pass arguments as '<name>:=<value>'):
+
+    'robot_ip':
+        IP address by which the robot can be reached.
+
+    'use_fake_hardware':
+        Start robot with fake hardware mirroring command to its states.
+        (default: 'false')
+
+    'gripper_max_velocity':
+        Max velocity for gripper commands
+        (default: '100.0')
+
+    'gripper_max_force':
+        Max force for gripper commands
+        (default: '100.0')
+
+    'use_internal_bus_gripper_comm':
+        Use arm's internal gripper connection
+        (default: 'true')
+
+    'use_external_cable':
+        Max force for gripper commands
+        (default: 'false')
+
+    'use_sim_time':
+        Use simulated clock
+        (default: 'false')
+
+    'launch_rviz':
+        Launch RViz?
+        (default: 'true')
+
+$ ros2 launch kortex_bringup gen3_lite.launch.py --show-args
+Arguments (pass arguments as '<name>:=<value>'):
+
+    'robot_type':
+        Type/series of robot.
+        (default: 'gen3_lite')
+
+    'robot_hand_controller':
+        Gripper controller for the Gen3 Lite
+        (default: 'gen3_lite_2f_gripper_controller')
+
+    'robot_ip':
+        IP address by which the robot can be reached.
+
+    'use_fake_hardware':
+        Start robot with fake hardware mirroring command to its states.
+        (default: 'false')
+
+    'fake_sensor_commands':
+        Enable fake command interfaces for sensors used for simple simulations.             Used only if 'use_fake_hardware' parameter is true.
+        (default: 'false')
+
+    'robot_controller':
+        Robot controller to start.
+        (default: 'joint_trajectory_controller')
+
+    'controllers_file':
+        Robot controller to start.
+        (default: 'ros2_controllers.yaml')
+
+    'gripper':
+        Name of the gripper attached to the arm
+        (default: 'gen3_lite_2f')
+
+    'gripper_joint_name':
+        Name of the gripper attached to the arm
+        (default: 'right_finger_bottom_joint')
+
+    'use_internal_bus_gripper_comm':
+        Use internal bus for gripper communication?
+        (default: 'true')
+
+    'gripper_max_velocity':
+        Max velocity for gripper commands
+        (default: '100.0')
+
+    'gripper_max_force':
+        Max force for gripper commands
+        (default: '100.0')
+
+    'description_file':
+        URDF file to use
+        (default: 'gen3_lite_gen3_lite_2f.xacro')
+
+    'launch_rviz':
+        Launch RViz?
+        (default: 'true')
+
+$ grep -n -B1 -A12 "Kinova Environment" /root/.bashrc   (the address in the ROBOT_IP line is masked in this file)
+135:# === Kinova Environment ===
+136-[ -f /opt/kortex_ws/install/setup.bash ] && source /opt/kortex_ws/install/setup.bash
+137-
+138-export ROBOT_IP=${ROBOT_IP:-<default address, not recorded>}
+139-export ROBOT=gen3_lite
+140-export GRIPPER=gen3_lite_2f
+141-
+142-# === Launch Aliases ===
+143-# Real hardware. kinova-moveit starts the driver, controllers, MoveIt, and RViz in one
+144-# launch. kinova-driver is the driver and controllers without MoveIt; running both
+145-# starts two controller managers and the controllers fail.
+146-alias kinova-driver='ros2 launch kortex_bringup gen3_lite.launch.py robot_ip:=$ROBOT_IP gripper:=$GRIPPER launch_rviz:=false'
+147-alias kinova-moveit='ros2 launch kinova_gen3_lite_moveit_config robot.launch.py robot_ip:=$ROBOT_IP'
+148-
+149-# Fake hardware (no physical robot). kinova-fake-moveit is the full stack; the same
+
+$ sed -n (the part of robot.launch.py that declares its arguments)
+def generate_launch_description():
+    # Declare arguments
+    declared_arguments = []
+    declared_arguments.append(
+        DeclareLaunchArgument(
+            "robot_ip",
+            description="IP address by which the robot can be reached.",
+        )
+    )
+    declared_arguments.append(
+        DeclareLaunchArgument(
+            "use_fake_hardware",
+            default_value="false",
+            description="Start robot with fake hardware mirroring command to its states.",
+        )
+    )
+    declared_arguments.append(
+        DeclareLaunchArgument(
+            "gripper_max_velocity",
+            default_value="100.0",
+            description="Max velocity for gripper commands",
+        )
+    )
+    declared_arguments.append(
+        DeclareLaunchArgument(
+            "gripper_max_force",
+            default_value="100.0",
+            description="Max force for gripper commands",
+        )
+    )
+    declared_arguments.append(
+        DeclareLaunchArgument(
+            "use_internal_bus_gripper_comm",
+            default_value="true",
+            description="Use arm's internal gripper connection",
+        )
+    )
+    declared_arguments.append(
+        DeclareLaunchArgument(
+            "use_external_cable",
+            default_value="false",
+            description="Max force for gripper commands",
+        )
+    )
+    declared_arguments.append(
+        DeclareLaunchArgument(
+            "use_sim_time",
+            default_value="false",
+            description="Use simulated clock",
+        )
+    )
+    declared_arguments.append(
+        DeclareLaunchArgument("launch_rviz", default_value="true", description="Launch RViz?")
+    )
+
+    return LaunchDescription(declared_arguments + [OpaqueFunction(function=launch_setup)])
+
+$ grep -n launch_driver in both packages launch dirs
+(no match: launch_driver is not an argument of any launch file here)
+
+================================================================================
+Added 17:2x EST: what the course website says (read on 2026-12-01; addresses masked here)
+Sources: https://mems-intro-to-robotics.github.io/references/
+         https://mems-intro-to-robotics.github.io/guides/kinova_lab_operating_guide/
+         https://mems-intro-to-robotics.github.io/labs/lab_06/   (Part 6: Optional, Run on the Real Arm)
+         https://mems-intro-to-robotics.github.io/guides/kinova_gen3_lite_moveit2_guide/
+         https://mems-intro-to-robotics.github.io/troubleshooting/
+
+Lab 6, Part 6 (quoted):
+  - ping -c 2 ROBOT_IP with the IP posted at the station. If it fails, tell a TA.
+  - In the Kinova web app at http://ROBOT_IP/, move the arm to Home. The built-in Retract pose puts
+    joint 3 just past MoveIt's limit, so MoveIt cannot plan from that pose.
+  - In one container terminal: ros2 launch kinova_gen3_lite_moveit_config robot.launch.py robot_ip:=ROBOT_IP.
+    This one launch starts the driver, the controllers, MoveIt, and RViz. Do not start a second driver
+    with kortex_bringup or kinova-driver; with two drivers running, the controllers fail.
+  - Shut down: check that RViz shows nothing attached, stop the launch, follow the station's
+    power-down procedure
+
+Kinova Gen3 Lite Lab Operating Guide (quoted or summarised):
+  - Equipment: arm powered on; USB cable connecting robot to lab computer; E-stop device plugged into
+    wall power and connected to robot; network configured so the lab computer can reach the arm.
+  - "All code must be demonstrated in a live simulation before running on hardware. Video recordings
+    are not accepted."
+  - Step 2: web interface at the arm's address; status green = proceed, yellow = warning to
+    acknowledge, red = reset with the red button. "Once ROS 2 connects, the robot enters low-level
+    servoing mode and the web interface cannot be used for movement."
+  - Step 3, the course container command:
+      xhost +local:docker
+      docker run --rm -it --name kinova --net=host --gpus all -e DISPLAY=$DISPLAY \
+        -e ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST -v /tmp/.X11-unix:/tmp/.X11-unix:ro \
+        -v ~/workspaces:/root/workspaces ghcr.io/mems-intro-to-robotics/mems-robotics-toolkit:kinova-jazzy-latest
+    (--gpus all: "If docker run reports could not select device driver, rerun the command without this flag.")
+  - Step 4: "First, use the web interface (Step 2) to move the arm to its Home position. MoveIt will
+    not plan from a start pose outside its joint limits, and the arm's built-in Retract pose puts
+    joint 3 slightly past MoveIt's limit (2.62 to 2.63 rad against a 2.61 rad limit)."
+    Then kinova-moveit = ros2 launch kinova_gen3_lite_moveit_config robot.launch.py robot_ip:=$ROBOT_IP
+    "This single launch starts the Kortex driver, the controllers, MoveIt, and RViz. Do not also run
+    kinova-driver. It starts a second driver and controller manager, and the controllers fail."
+    "RViz should open showing the robot model. Verify the displayed robot pose matches the physical
+    robot's actual position."
+  - Step 5: "always perform a dry run first without those objects present"
+  - Troubleshooting: "Driver fails to connect: close the web interface before launching the driver";
+    "ros2 node list | grep controller_manager should list exactly one controller manager";
+    "Every plan fails, or MoveIt reports the start state is out of bounds: the arm is probably in its
+    built-in Retract pose ... Stop the launch, move the arm to Home in the web interface, and start
+    kinova-moveit again"
+
+Kinova Gen3 Lite + MoveIt 2 guide:
+  - "The simplest direct computer connection is USB over RNDIS."  (so the arm is expected on a USB
+    network interface of this computer, not on eno1)
+  - "If power is cut, the arm can fall under its own weight. Keep the workspace clear and only power
+    up, reboot, or shut down when the robot is in a stable pose."
+  - Do not backdrive the joints by hand while the robot is powered on.
+
+USB webcam guide (not for today): the container needs --device /dev/video0 at docker run, and the
+  driver is installed with apt-get (ros-jazzy-v4l2-camera, or ros-jazzy-usb-cam for MJPG).
+
+Differences from docs/real_arm_first_session.md @ c074d04:
+  1. Step 2 starts two launches; the course site and the image say one (the MoveIt robot.launch.py).
+  2. The checklist does not say: move the arm to Home in the web app before bring-up, and close the
+     web app before the driver starts.
+  3. The course flow keeps RViz and checks that its pose matches the real arm; the checklist's step 2
+     passes launch_rviz:=false to the driver launch and says nothing about RViz for MoveIt.

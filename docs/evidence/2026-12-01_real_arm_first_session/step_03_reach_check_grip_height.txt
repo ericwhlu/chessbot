@@ -1,0 +1,72 @@
+Step 3 once more - reach check for a lower gripping height (nothing moves). David asked for grip_height 0.015 or 0.012.
+
+==== grip_height 0.012, started 19:20:11
+$ ros2 run chess_brain reach_check --ros-args -p square_size:=0.04 -p board_x:=0.4924 -p board_y:=-0.16 -p board_yaw_deg:=90.0 -p offboard_drop:=0.0 -p discard_x:=-0.05 -p discard_y:=0.14 -p surface_z:=-0.0607 -p grip_height:=0.012 -p spare_q_w_x:=0.38 -p spare_q_b_x:=0.38
+[INFO] [1796170819.768857709] [chess_reach_check]: MoveIt is ready.
+[INFO] [1796170819.810890974] [chess_reach_check]: end_effector_link: this package's kinematics and MoveIt differ by 0.00 mm.
+[INFO] [1796170820.358554989] [chess_reach_check]: Added the table and mount to MoveIt's planning scene.
+[INFO] [1796170820.470550176] [chess_reach_check]: checking the board: a1 at (0.472, -0.140), h8 at (0.192, 0.140), surface z -0.0607; carrying at z 0.246, gripping at z 0.108 (end_effector_link in base_link); 30 places for captured pieces; asking MoveIt's compute_ik (collision-aware), starting from this package's own solutions. This takes several minutes.
+  ... 16 of 192 poses checked
+  ... 32 of 192 poses checked
+  ... 48 of 192 poses checked
+  ... 64 of 192 poses checked
+  ... 80 of 192 poses checked
+  ... 96 of 192 poses checked
+  ... 112 of 192 poses checked
+  ... 128 of 192 poses checked
+  ... 144 of 192 poses checked
+  ... 160 of 192 poses checked
+  ... 176 of 192 poses checked
+  ... 192 of 192 poses checked
+  8  # # # # # # # #
+  7  # # # # # # # #
+  6  # # # # # # # #
+  5  # # # # # # # #
+  4  # # # # # # # #
+  3  # # # # # # # #
+  2  # # # # # # # #
+  1  # # # # # # # #
+     a b c d e f g h
+  squares fully reachable: 64 of 64
+  places for captured pieces, in the order they are filled (8 per column): ######## ######## ######## ######
+  room for all 30 captured pieces (a game can need 30)
+  off-board: SPARE_Q_B #  SPARE_Q_W #
+  by joint angles alone (no collision check): 64 of 64 squares
+  MoveIt and the kinematics agree on every location, at both heights
+exit code: 0
+
+==== grip_height 0.015, started 19:22:37
+$ ros2 run chess_brain reach_check --ros-args -p square_size:=0.04 -p board_x:=0.4924 -p board_y:=-0.16 -p board_yaw_deg:=90.0 -p offboard_drop:=0.0 -p discard_x:=-0.05 -p discard_y:=0.14 -p surface_z:=-0.0607 -p grip_height:=0.015 -p spare_q_w_x:=0.38 -p spare_q_b_x:=0.38
+[INFO] [1796170965.554220879] [chess_reach_check]: MoveIt is ready.
+[INFO] [1796170965.579608023] [chess_reach_check]: end_effector_link: this package's kinematics and MoveIt differ by 0.00 mm.
+[INFO] [1796170966.130948543] [chess_reach_check]: Added the table and mount to MoveIt's planning scene.
+[INFO] [1796170966.178509122] [chess_reach_check]: checking the board: a1 at (0.472, -0.140), h8 at (0.192, 0.140), surface z -0.0607; carrying at z 0.246, gripping at z 0.111 (end_effector_link in base_link); 30 places for captured pieces; asking MoveIt's compute_ik (collision-aware), starting from this package's own solutions. This takes several minutes.
+  ... 16 of 192 poses checked
+  ... 32 of 192 poses checked
+  ... 48 of 192 poses checked
+  ... 64 of 192 poses checked
+  ... 80 of 192 poses checked
+  ... 96 of 192 poses checked
+  ... 112 of 192 poses checked
+  ... 128 of 192 poses checked
+  ... 144 of 192 poses checked
+  ... 160 of 192 poses checked
+  ... 176 of 192 poses checked
+  ... 192 of 192 poses checked
+  8  # # # # # # # #
+  7  # # # # # # # #
+  6  # # # # # # # #
+  5  # # # # # # # #
+  4  # # # # # # # #
+  3  # # # # # # # #
+  2  # # # # # # # #
+  1  # # # # # # # #
+     a b c d e f g h
+  squares fully reachable: 64 of 64
+  places for captured pieces, in the order they are filled (8 per column): ######## ######## ######## ######
+  room for all 30 captured pieces (a game can need 30)
+  off-board: SPARE_Q_B #  SPARE_Q_W #
+  by joint angles alone (no collision check): 64 of 64 squares
+  MoveIt and the kinematics agree on every location, at both heights
+exit code: 0
+Finished 19:25:02.

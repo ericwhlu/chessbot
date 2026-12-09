@@ -1,0 +1,57 @@
+Camera scan with the teammates' stand-alone scanner (not part of the checklist; asked for by David)
+Date: 2026-12-01 18:30-18:40 EST. The arm was not driven (no launch running). Our repository untouched (c074d04).
+
+Set-up, all outside the repository:
+  ~/chess_vision_scan_2026-12-01/chess_vision_poc   = git archive of origin/jog-branch @ 4dd78dc
+  ~/chess_vision_scan_2026-12-01/.venv              = python3 -m venv; pip install -r requirements.txt
+       (opencv-python-headless 4.13.0, numpy 2.4.3, chess 1.11.2, Flask)
+  Camera: Logitech C920 at /dev/video0, opened by the scanner as 1920x1080 MJPG. No ROS, no calibration.
+
+1) Live scan, as its README says:
+   $ printf '\nq\n' | python -m chess_vision.camera --camera 0 --output ~/chess_vision_scan_2026-12-01/results
+   No detection: AprilTags missing: [0]. Keep all four corner tags in view.
+
+2) One frame grabbed with the same camera settings (results/frame1-raw.png) and plain cv2.aruco:
+   tag 0: centre (798, 1026) px, side 49 px     <- 54 px from the bottom edge of the 1080 px frame
+   tag 1: centre (678, 343) px, side 47 px
+   tag 2: centre (1120, 264) px, side 47 px
+   tag 3: centre (1242, 955) px, side 47 px
+   So all four tags can be found, but tag 0 sits at the very edge of the picture; about 1.6 px per mm.
+
+3) The scanner on that saved frame:
+   $ python -m chess_vision.camera --image results/frame1-raw.png
+   Scan status: review
+   Placement FEN: 8/8/8/8/1RQNBRB1/8/8/8
+   Occupied capture slots: none
+   b4, c4, d4, e4: weak template match or ambiguous silhouette
+   b4, c4, d4, e4, f4: partial, oversized or off-center orange shape
+   f1: possible obstruction or unrecognized piece color      (the gripper is in the picture there)
+   Files: results/20261201-183428-433117-{raw,debug,mask}.png and .json
+
+What this shows (one frame, six pieces in a row on b4..g4):
+  - board found and squared up; the six occupied squares are the right six, no piece invented elsewhere;
+  - piece types: by the base shapes seen in the picture (plus, star, triangle, circle, square, pentagon =
+    K Q N P R B, the line-up of the scanner's own README) the scanner read R Q N B R B: 4 of 6 right,
+    king read as rook, pawn read as bishop. The true pieces were NOT confirmed by David yet.
+
+Orientation of the sheet as the camera sees it: the edge with tags 2 and 3 (rank 1) is the edge next to the
+arm; tags 0 and 1 (rank 8) are on the far side. The checklist's layout is the other way round (rank 8
+towards the arm, a-file on the arm's right, board_yaw_deg 90).
+Also seen: the gripper hangs over f1/g1; a clear plastic sheet and a green cutting mat around the board;
+glare on the side away from the arm.
+
+---- 18:36 EST, after David turned the sheet by 180 degrees (option A)
+Frame results/frame2-raw.png, plain cv2.aruco:
+   tag 0: centre (1118, 263) px     tag 1: centre (1234, 948) px      <- these two are now on the arm's side
+   tag 2: centre (793, 1023) px     tag 3: centre (672, 335) px       <- tag 2 is now the one at the frame's edge
+   -> rank 8 (tags 0 and 1) is next to the arm, the a-file (tags 0 and 3) on the arm's right: the checklist's layout.
+   The sheet is where it was (the corner tags are within about 8 px = 5 mm of the earlier ones).
+Scanner on that frame:
+   Scan status: review
+   Placement FEN: 8/8/8/1P6/1KQNPRB1/8/8/8
+   b5, b4, d4, e4: weak template match or ambiguous silhouette
+   b5, b4, c4, d4, e4: partial, oversized or off-center orange shape
+   c8: possible obstruction or unrecognized piece color      (the gripper is in the picture there)
+   Files: results/20261201-183638-081584-*.png / .json
+   -> the six pieces on b4..g4 read K Q N P R B (all six as the line-up says), plus one piece that is not
+      there: a "P" on b5 (the pieces stand off-centre towards rank 5; the king's shape reaches into b5).
