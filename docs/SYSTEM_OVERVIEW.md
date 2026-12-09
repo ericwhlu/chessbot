@@ -262,11 +262,12 @@ All files are under `docs/evidence/`. Where no branch is named, the file is on
 
 ## 9. Where the code is
 
-Nothing below is merged into `main` yet.
+Everything below except `jog-branch` was merged into `main` on 2026-12-08, so the code and
+the files under `docs/evidence/` can all be read on `main`. The branches are kept.
 
 | Branch | Contents |
 |---|---|
-| `main` | Eric's CAD and v4 sheet; the first `chess_brain` (PR #1) |
+| `main` | Eric's CAD and v4 sheet; all the code and records of the rows below except `jog-branch` |
 | `feature/mujoco-vision` | Hao's simulation |
 | `jog-branch` | Atharva's detector and scanner |
 | `feature/camera-occupancy` | the code that ran on the real arm on 2026-12-04 (everything of mine, on top of Hao's branch) |
