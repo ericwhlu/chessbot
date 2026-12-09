@@ -1,0 +1,50 @@
+
+---- 21:12:12  id 8  capture cells 1 and 2 (outer column beside a3, a4): pawns from c4 and d3. Before (camera): 27 squares as listed, capture columns empty; David's go covers ids 8-10
+$ send '"actions": [{"pick": "c4", "place": "DISCARD"}, {"pick": "d3", "place": "DISCARD"}], "occupied": ["a1","a2","a7","b1","b2","b7","c4","c6","c7","c8","d1","d3","d6","d7","d8","e2","e4","e5","f2","f7","g1","g4","g7","g8","h2","h6","h8"]'    (id 8)
+sent id 8 (ros2 topic pub exit 0)
+waited 90 s; arm_done seen
+arm node log since the command:
+[INFO] [1796436734.900966537] [arm_adapter]: arm_actions: id 8 move test (2 action(s))
+[INFO] [1796436734.912009686] [chess_kinova_arm]: action 1/2: c4 (0.337, -0.060) -> DISCARD (0.377, -0.220); fingers open along 135 deg at the pick, 135 deg at the place
+[INFO] [1796436751.367093616] [chess_kinova_arm]: c4: fingers closed at 0.80
+[INFO] [1796436776.273446396] [chess_kinova_arm]: action 2/2: d3 (0.377, -0.020) -> DISCARD (0.337, -0.220); fingers open along 90 deg at the pick, 90 deg at the place
+[INFO] [1796436789.835232934] [chess_kinova_arm]: d3: fingers closed at 0.80
+[INFO] [1796436822.259676633] [arm_adapter]: arm_done: id 8 ok
+detect: (25, 'a1 a2 a7 b1 b2 b7 c6 c7 c8 d1 d6 d7 d8 e2 e4 e5 f2 f7 g1 g4 g7 g8 h2 h6 h8')
+
+---- 21:14:50  id 9  capture cells 3 and 4 (outer column beside a5, a6): pawns from e4 and g4. Before (camera): 25 squares as listed; cells 1, 2 hold pawns at +5.0/-3.3 and +6.6/+3.6 mm from their centres (camera)
+$ send '"actions": [{"pick": "e4", "place": "DISCARD"}, {"pick": "g4", "place": "DISCARD"}], "occupied": ["a1","a2","a7","b1","b2","b7","c6","c7","c8","d1","d6","d7","d8","e2","e4","e5","f2","f7","g1","g4","g7","g8","h2","h6","h8"]'    (id 9)
+sent id 9 (ros2 topic pub exit 0)
+waited 94 s; arm_done seen
+arm node log since the command:
+[INFO] [1796436894.001837015] [arm_adapter]: arm_actions: id 9 move test (2 action(s))
+[INFO] [1796436894.030515058] [chess_kinova_arm]: action 1/2: e4 (0.337, 0.020) -> DISCARD (0.297, -0.220); fingers open along 90 deg at the pick, 90 deg at the place
+[INFO] [1796436909.999651864] [chess_kinova_arm]: e4: fingers closed at 0.80
+[INFO] [1796436934.785933816] [chess_kinova_arm]: action 2/2: g4 (0.337, 0.100) -> DISCARD (0.257, -0.220); fingers open along 90 deg at the pick, 90 deg at the place
+[INFO] [1796436950.143835287] [chess_kinova_arm]: g4: fingers closed at 0.80
+[INFO] [1796436984.863983642] [arm_adapter]: arm_done: id 9 ok
+detect: (23, 'a1 a2 a7 b1 b2 b7 c6 c7 c8 d1 d6 d7 d8 e2 e5 f2 f7 g1 g7 g8 h2 h6 h8')
+
+---- 21:16:40  id 10  capture cells 5 and 6 (inner column beside a2, a3): pawns from f2 and h2. Before (camera): 23 squares as listed; cells 1-4 filled
+$ send '"actions": [{"pick": "f2", "place": "DISCARD"}, {"pick": "h2", "place": "DISCARD"}], "occupied": ["a1","a2","a7","b1","b2","b7","c6","c7","c8","d1","d6","d7","d8","e2","e5","f2","f7","g1","g7","g8","h2","h6","h8"]'    (id 10)
+sent id 10 (ros2 topic pub exit 0)
+waited 97 s; arm_done seen
+arm node log since the command:
+[INFO] [1796437004.987189933] [arm_adapter]: arm_actions: id 10 move test (2 action(s))
+[INFO] [1796437005.006282813] [chess_kinova_arm]: action 1/2: f2 (0.417, 0.060) -> DISCARD (0.417, -0.180); fingers open along 0 deg at the pick, 0 deg at the place
+[INFO] [1796437022.583848452] [chess_kinova_arm]: f2: fingers closed at 0.80
+[INFO] [1796437047.068317082] [chess_kinova_arm]: action 2/2: h2 (0.417, 0.140) -> DISCARD (0.377, -0.180); fingers open along 45 deg at the pick, 45 deg at the place
+[INFO] [1796437062.212206475] [chess_kinova_arm]: h2: fingers closed at 0.80
+[INFO] [1796437097.155879651] [arm_adapter]: arm_done: id 10 ok
+detect: (21, 'a1 a2 a7 b1 b2 b7 c6 c7 c8 d1 d6 d7 d8 e2 e5 f7 g1 g7 g8 h6 h8')
+captured pawns after id 10, camera (sheet mm), against the cell centres:
+  cell 1 centre (  -60,  220): pawn at ( -53.4,  223.5)  ->  +6.6 mm towards the board,  +3.5 mm towards rank 1
+  cell 2 centre (  -60,  180): pawn at ( -55.1,  176.5)  ->  +4.9 mm towards the board,  -3.5 mm towards rank 1
+  cell 3 centre (  -60,  140): pawn at ( -56.0,  142.8)  ->  +4.0 mm towards the board,  +2.8 mm towards rank 1
+  cell 4 centre (  -60,  100): pawn at ( -58.5,   99.7)  ->  +1.5 mm towards the board,  -0.3 mm towards rank 1
+  cell 5 centre (  -20,  260): pawn at ( -18.0,  255.8)  ->  +2.0 mm towards the board,  -4.2 mm towards rank 1
+  cell 6 centre (  -20,  220): pawn at ( -22.8,  223.6)  ->  -2.8 mm towards the board,  +3.6 mm towards rank 1
+g1: before id 10 at  +3.5,  +2.6 mm from the square's centre (towards h, towards rank 1), box angle 76.6 deg; after at  -0.3,  +7.9, angle 61.7 deg; moved 6.5 mm
+a2: before id 10 at  -6.4,  +0.2 mm from the square's centre (towards h, towards rank 1), box angle  0.0 deg; after at  +1.4,  +3.5, angle  0.0 deg; moved 8.5 mm
+a1: before id 10 at  -4.1,  +0.6 mm from the square's centre (towards h, towards rank 1), box angle  3.5 deg; after at  -1.9, +13.5, angle  0.0 deg; moved 13.1 mm
+b2: before id 10 at  -2.5,  -5.1 mm from the square's centre (towards h, towards rank 1), box angle  0.0 deg; after at  -2.5,  -5.1, angle  0.0 deg; moved 0.0 mm

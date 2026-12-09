@@ -1,0 +1,20 @@
+Step 2 - bring-up, 2026-12-04
+Attempt 1 (bash -l): ROBOT_IP empty in a login shell, the masking sed failed, nothing started.
+Attempt 2 (bash -ic): driver connected but activation refused: WRONG_SERVOING_MODE ("must be low level servoing mode").
+  Cause found: David's own container "kinova" had its own robot.launch.py (driver, MoveIt, RViz) + realsense camera
+  running for 2.5 h on the same arm. Our leftover launch stopped with SIGINT. Container chess then exited (--rm, cause unknown;
+  it died ~27 s before kinova was stopped). With David's go: docker stop kinova. David restarted chess; env + setup_deps redone.
+Attempt 3 (bash -ic, single launch): "KortexMultiInterfaceHardware successfully activated", "You can start planning now!".
+  Also "Kortex exception while setting control mode ... srv: 10, fct: 7" once after it: the same line appears once in the
+  2026-12-01 bring-up log, which worked.
+Checks:
+  ros2 node list | grep -cx /controller_manager -> 1
+  controllers: joint_trajectory_controller active, gen3_lite_2f_gripper_controller active, fault_controller active, twist_controller inactive
+  action: /gen3_lite_2f_gripper_controller/gripper_cmd
+  joint names: joint_1..joint_6, right_finger_bottom_joint
+  positions at Home: -0.0006 -0.2827 1.3164 -0.0036 -1.0474 0.0009 | finger 0.0001
+
+Second bring-up, after the container restart with --device /dev/video0 (arm left at RETRACT, David's go):
+  "KortexMultiInterfaceHardware successfully activated", "You can start planning now!"; the one "Kortex exception while setting control mode" line again.
+  /controller_manager count 1; joint_trajectory_controller, gen3_lite_2f_gripper_controller, joint_state_broadcaster active.
+  positions: -0.0537 0.3674 2.5953 -1.5332 -0.6991 -1.5182 | finger 0.5787  (RETRACT; joint_3 was 2.5907 before the driver was stopped, MoveIt limit 2.61)

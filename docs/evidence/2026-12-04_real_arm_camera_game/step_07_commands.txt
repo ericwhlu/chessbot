@@ -1,0 +1,56 @@
+
+---- 19:48:16  id 3  rook d5 -> d4, grip_height 0.022, along the rank. Before (camera): d5 +2.1/+0.9 mm, also a piece on a1; go from David
+$ send '"actions": [{"pick": "d5", "place": "d4"}], "occupied": ["d5"]'    (id 3)
+sent id 3 (ros2 topic pub exit 0)
+waited 46 s; arm_done seen
+arm node log since the command:
+[INFO] [1796431699.380575854] [arm_adapter]: arm_actions: id 3 move test (1 action(s))
+[INFO] [1796431699.418441003] [chess_kinova_arm]: action 1/1: d5 (0.297, -0.020) -> d4 (0.337, -0.020); fingers open along 90 deg at the pick, 90 deg at the place
+[INFO] [1796431713.627083836] [chess_kinova_arm]: d5: fingers closed at 0.80
+[INFO] [1796431742.583329334] [arm_adapter]: arm_done: id 3 ok
+tags decoded: 4
+piece on a1: +2.9 mm towards the h-file, +4.0 mm towards rank 1 from the square's centre (area 1470 px)
+piece on d4: +0.9 mm towards the h-file, +1.7 mm towards rank 1 from the square's centre (area 1725 px)
+pieces on the sheet: 2
+
+---- 19:49:42  id 4  rook d4 -> d5 (back), grip_height 0.022, along the rank. Before (camera, after id 3): d4 +0.9/+1.7 mm; go from David ('A go')
+$ send '"actions": [{"pick": "d4", "place": "d5"}], "occupied": ["d4"]'    (id 4)
+sent id 4 (ros2 topic pub exit 0)
+waited 46 s; arm_done seen
+arm node log since the command:
+[INFO] [1796431785.117604078] [arm_adapter]: arm_actions: id 4 move test (1 action(s))
+[INFO] [1796431785.151487219] [chess_kinova_arm]: action 1/1: d4 (0.337, -0.020) -> d5 (0.297, -0.020); fingers open along 90 deg at the pick, 90 deg at the place
+[INFO] [1796431799.961153560] [chess_kinova_arm]: d4: fingers closed at 0.80
+[INFO] [1796431827.982780887] [arm_adapter]: arm_done: id 4 ok
+tags decoded: 4
+piece on a1: +3.0 mm towards the h-file, +3.9 mm towards rank 1 from the square's centre (area 1485 px)
+piece on d5: +2.4 mm towards the h-file, +1.9 mm towards rank 1 from the square's centre (area 1518 px)
+pieces on the sheet: 2
+
+---- 19:52:35  id 5  rook d5 -> d4, grip_height 0.010, along the rank. Before (camera): d5 +2.3/+1.7 mm, d4 empty; go from David ('发 id 5')
+$ send '"actions": [{"pick": "d5", "place": "d4"}], "occupied": ["d5"]'    (id 5)
+sent id 5 (ros2 topic pub exit 0)
+waited 47 s; arm_done seen
+arm node log since the command:
+[INFO] [1796431957.841014510] [arm_adapter]: arm_actions: id 5 move test (1 action(s))
+[INFO] [1796431957.869148722] [chess_kinova_arm]: action 1/1: d5 (0.297, -0.020) -> d4 (0.337, -0.020); fingers open along 90 deg at the pick, 90 deg at the place
+[INFO] [1796431972.423818543] [chess_kinova_arm]: d5: fingers closed at 0.80
+[INFO] [1796432002.144297687] [arm_adapter]: arm_done: id 5 ok
+tags decoded: 4
+piece on a1: +2.8 mm towards the h-file, +3.8 mm towards rank 1 from the square's centre (area 1502 px)
+piece on d4: -1.3 mm towards the h-file, +3.4 mm towards rank 1 from the square's centre (area 1703 px)
+pieces on the sheet: 2
+
+---- 19:54:44  id 6  rook d4 -> d5 (back), grip_height 0.010, along the rank. Before (camera, after id 5): d4 -1.3/+3.4 mm, d5 empty; David: '再夹一次'
+$ send '"actions": [{"pick": "d4", "place": "d5"}], "occupied": ["d4"]'    (id 6)
+sent id 6 (ros2 topic pub exit 0)
+waited 47 s; arm_done seen
+arm node log since the command:
+[INFO] [1796432087.391315313] [arm_adapter]: arm_actions: id 6 move test (1 action(s))
+[INFO] [1796432087.436328209] [chess_kinova_arm]: action 1/1: d4 (0.337, -0.020) -> d5 (0.297, -0.020); fingers open along 90 deg at the pick, 90 deg at the place
+[INFO] [1796432102.726788613] [chess_kinova_arm]: d4: fingers closed at 0.80
+[INFO] [1796432131.710789453] [arm_adapter]: arm_done: id 6 ok
+piece on a1: +2.7 mm towards the h-file, +3.9 mm towards rank 1 from the square's centre (area 1498 px)
+piece on d5: -0.3 mm towards the h-file, +0.9 mm towards rank 1 from the square's centre (area 1513 px)
+piece on f7: -16.6 mm towards the h-file, -18.6 mm towards rank 1 from the square's centre (area 303 px)
+pieces on the sheet: 3

@@ -1,0 +1,4 @@
+End of the session, 2026-12-04 21:23:14
+- After id 10 the arm parked at RETRACT: joints -0.0532 0.3660 2.5909 -1.5341 -0.6991 -1.5181 (joint_3 inside MoveIt's 2.61), finger 0.58.
+- arm_adapter_node and webcam_node stopped (SIGINT), then the bring-up launch (SIGINT). Only the ros2 daemon is left in the container.
+- The arm is powered and stands folded at RETRACT; powering it down is David's / the TA's.

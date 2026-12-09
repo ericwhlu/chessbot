@@ -1,0 +1,20 @@
+
+---- 19:42:35  id 1  raised pass a1 -> h1, surface_z +0.050, go from David ('gp=o')
+$ send '"actions": [{"pick": "a1", "place": "h1"}], "occupied": ["a1"]'    (id 1)
+sent id 1 (ros2 topic pub exit 0)
+waited 64 s; arm_done seen
+arm node log since the command:
+[INFO] [1796431358.159804679] [arm_adapter]: arm_actions: id 1 move test (1 action(s))
+[INFO] [1796431358.180319279] [chess_kinova_arm]: action 1/1: a1 (0.457, -0.140) -> h1 (0.457, 0.140); fingers open along 90 deg at the pick, 90 deg at the place
+[INFO] [1796431379.381069627] [chess_kinova_arm]: a1: fingers closed at 0.80
+[INFO] [1796431419.379685088] [arm_adapter]: arm_done: id 1 ok
+
+---- 19:44:53  id 2  raised pass a1 -> h1 again, David asked to see it again ('你再动一次')
+$ send '"actions": [{"pick": "a1", "place": "h1"}], "occupied": ["a1"]'    (id 2)
+sent id 2 (ros2 topic pub exit 0)
+waited 62 s; arm_done seen
+arm node log since the command:
+[INFO] [1796431495.783972301] [arm_adapter]: arm_actions: id 2 move test (1 action(s))
+[INFO] [1796431495.815103469] [chess_kinova_arm]: action 1/1: a1 (0.457, -0.140) -> h1 (0.457, 0.140); fingers open along 90 deg at the pick, 90 deg at the place
+[INFO] [1796431515.218188935] [chess_kinova_arm]: a1: fingers closed at 0.80
+[INFO] [1796431555.338856315] [arm_adapter]: arm_done: id 2 ok

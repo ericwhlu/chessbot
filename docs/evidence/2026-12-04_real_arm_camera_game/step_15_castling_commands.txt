@@ -1,0 +1,15 @@
+
+---- 20:53:15  id 7  queenside castling as chess_brain sends it (king e8 -> c8, then rook a8 -> d8), grip_height 0.010, park retract. Before (camera): 27 squares as listed, b8 c8 d8 empty. The purple queen stands off the board about 50 mm from a8; David: leave it, go
+$ send '"actions": [{"pick": "e8", "place": "c8"}, {"pick": "a8", "place": "d8"}], "occupied": ["a1","a2","a7","a8","b1","b2","b7","c4","c6","c7","d1","d3","d6","d7","e2","e4","e5","e8","f2","f7","g1","g4","g7","g8","h2","h6","h8"]'    (id 7)
+sent id 7 (ros2 topic pub exit 0)
+waited 97 s; arm_done seen
+arm node log since the command:
+[INFO] [1796435597.728652751] [arm_adapter]: arm_actions: id 7 move test (2 action(s))
+[INFO] [1796435597.773506357] [chess_kinova_arm]: action 1/2: e8 (0.177, 0.020) -> c8 (0.177, -0.060); fingers open along 90 deg at the pick, 90 deg at the place
+[INFO] [1796435612.993688734] [chess_kinova_arm]: e8: fingers closed at 0.80
+[INFO] [1796435642.884251432] [chess_kinova_arm]: action 2/2: a8 (0.177, -0.140) -> d8 (0.177, -0.020); fingers open along 135 deg at the pick, 135 deg at the place
+[INFO] [1796435657.164836720] [chess_kinova_arm]: a8: fingers closed at 0.80
+[INFO] [1796435692.543172298] [arm_adapter]: arm_done: id 7 ok
+detect: (27, 'a1 a2 a7 b1 b2 b7 c4 c6 c7 c8 d1 d3 d6 d7 d8 e2 e4 e5 f2 f7 g1 g4 g7 g8 h2 h6 h8')
+shares >= 0.03: {'c4': 0.53, 'c6': 0.57, 'd3': 0.53, 'd6': 0.65, 'e4': 0.57, 'e5': 0.62, 'g4': 0.56, 'h6': 0.42}
+largest blob mm2: 796

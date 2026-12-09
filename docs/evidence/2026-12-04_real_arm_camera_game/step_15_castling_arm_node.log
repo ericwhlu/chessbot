@@ -1,0 +1,16 @@
+# Castling test (queenside, black): arm node alone, park at RETRACT. Started 2026-12-04 20:52:11 after David's go.
+# $ ros2 run chess_brain arm_adapter_node --ros-args -p executor:=chess_brain.kinova_executor:pick_and_place -p square_size:=0.04 -p board_x:=0.4774 -p board_y:=-0.16 -p board_yaw_deg:=90.0 -p offboard_drop:=0.0 -p discard_x:=-0.05 -p discard_y:=0.07 -p surface_z:=-0.045 -p open_position:=0.58 -p grip_gap:=0.029 -p grip_piece_radius:=0.010 -p missed_reading:=0.80 -p grip_height:=0.010 -p gripper_length:=0.168 -p grasp_check:=false -p park:=retract
+[WARN] [1796435533.577171838] [arm_adapter]: preparing the executor now: THE ARM MAY MOVE
+[INFO] [1796435533.580080044] [arm_adapter]: arm_adapter ready: executor chess_brain.kinova_executor:pick_and_place; a1 at (0.457, -0.140, -0.0450), h8 at (0.177, 0.140, -0.0450); grip direction: auto; looking at the board before moving: off
+[INFO] [1796435534.050425885] [chess_kinova_arm]: kinova_executor: Settings(gripper_length=0.168, grip_height=0.01, travel_clearance=0.15, place_clearance=0.003, open_position=0.58, speed=0.2, slow_speed=0.1, max_speed=0.2, grasp_check=False, missed_reading=0.8, park='retract', floor_z=-0.0627)
+[INFO] [1796435538.875974659] [chess_kinova_arm]: MoveIt is ready.
+[INFO] [1796435538.895117214] [chess_kinova_arm]: end_effector_link: this package's kinematics and MoveIt differ by 0.00 mm.
+[INFO] [1796435539.429546839] [chess_kinova_arm]: Added the table and mount to MoveIt's planning scene.
+[INFO] [1796435539.629887718] [chess_kinova_arm]: arm ready at the RETRACT pose
+[INFO] [1796435539.677332582] [arm_adapter]: executor prepared: the arm is ready
+[INFO] [1796435597.728652751] [arm_adapter]: arm_actions: id 7 move test (2 action(s))
+[INFO] [1796435597.773506357] [chess_kinova_arm]: action 1/2: e8 (0.177, 0.020) -> c8 (0.177, -0.060); fingers open along 90 deg at the pick, 90 deg at the place
+[INFO] [1796435612.993688734] [chess_kinova_arm]: e8: fingers closed at 0.80
+[INFO] [1796435642.884251432] [chess_kinova_arm]: action 2/2: a8 (0.177, -0.140) -> d8 (0.177, -0.020); fingers open along 135 deg at the pick, 135 deg at the place
+[INFO] [1796435657.164836720] [chess_kinova_arm]: a8: fingers closed at 0.80
+[INFO] [1796435692.543172298] [arm_adapter]: arm_done: id 7 ok

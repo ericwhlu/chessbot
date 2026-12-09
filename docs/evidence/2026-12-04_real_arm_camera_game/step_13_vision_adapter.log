@@ -1,0 +1,393 @@
+# $ ros2 run chess_brain vision_adapter_node --ros-args -p detector:=chess_brain.tag_color_detector:detect -p output:=occupancy -p period:=1.0
+[INFO] [1796433677.219700017] [vision_adapter]: vision_adapter ready: detector chess_brain.tag_color_detector:detect; output occupancy; images from 'chessbot/camera/image'; detecting every 1s and on request
+[WARN] [1796433677.256670735] [vision_adapter]: detection requested (periodic) but no camera image has arrived yet
+[WARN] [1796433678.257326694] [vision_adapter]: detection requested (periodic) but no camera image has arrived yet
+[INFO] [1796433679.306750606] [vision_adapter]: detected_occupancy (first_image): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433680.157208939] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433681.107065696] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433682.156410015] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433683.157123571] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[WARN] [1796433684.156843097] [vision_adapter]: no detection published (periodic): detector returned None (board not readable)
+[INFO] [1796433685.207035911] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433686.207121958] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433687.207089214] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433688.256262498] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433689.307079317] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[WARN] [1796433690.306872431] [vision_adapter]: no detection published (periodic): detector returned None (board not readable)
+[INFO] [1796433691.356409575] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433692.356565134] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433693.356350704] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433694.407098857] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433695.407104121] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433696.456973039] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433697.456934915] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433698.506492666] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433699.507216393] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433700.557142724] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433701.556311741] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433702.607179000] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433703.657127264] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433704.657064142] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433705.656976795] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433706.707114561] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433707.756628699] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433708.758876990] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433709.807971648] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433710.807968661] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433711.806699389] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433712.857055587] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433713.857041667] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433714.907044715] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433715.906801057] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433716.957090824] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433717.957152841] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433719.006535245] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433720.007028057] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433721.056593047] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433722.057090825] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433723.056974631] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433724.057142686] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433725.107027275] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433726.107030899] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433727.107103700] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433728.157022439] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433729.156511117] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433730.207921412] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433731.206326160] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433732.257039216] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433733.307479002] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433734.357026311] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433735.356481852] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433736.357117308] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433737.357069233] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433738.407125845] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433739.407100520] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[WARN] [1796433740.456953823] [vision_adapter]: no detection published (periodic): detector returned None (board not readable)
+[INFO] [1796433741.506822277] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433742.506567944] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433743.557013106] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433744.556383676] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433745.557019256] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433746.607048111] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433747.657072302] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433748.706222320] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433749.756979781] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433750.757087227] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433751.756953835] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433752.757234571] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433753.807129400] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433754.857103826] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433755.907059665] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433756.907076862] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433757.957092310] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433759.007004636] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433760.057129652] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433761.107063987] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433762.107976184] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433763.157126065] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433764.157095056] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433765.157134565] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433766.207129187] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433767.206658214] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433768.257151623] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433769.256251953] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433770.307069569] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433771.357168042] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433772.357148224] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433773.407033979] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433774.458124762] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433775.457958305] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433776.507102487] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433777.507094178] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433778.557049519] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433779.557081683] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433780.606999731] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433781.607139095] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433782.657485224] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433783.657084412] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433784.708102597] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433785.756294897] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433786.755989673] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433787.757089739] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433788.807196719] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433789.857044993] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433790.857034803] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433791.906864180] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433792.957170056] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433794.006928570] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433795.056741907] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433796.106929997] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433797.107092330] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[WARN] [1796433798.106982027] [vision_adapter]: no detection published (periodic): detector returned None (board not readable)
+[INFO] [1796433799.106492708] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433800.106554702] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433801.157056619] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[WARN] [1796433802.206860746] [vision_adapter]: no detection published (periodic): detector returned None (board not readable)
+[INFO] [1796433803.207001273] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433804.257099821] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433805.256860191] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433806.257093748] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433807.306459436] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433808.357205631] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433809.356877615] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433810.407147111] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433811.407903785] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433812.407148738] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433813.407101535] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433814.456248711] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433815.456281825] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433816.506213190] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433817.506396528] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433818.507059778] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433819.557328298] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433820.607030039] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433821.606694933] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433822.657159188] [vision_adapter]: detected_occupancy (periodic): 33 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f6 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433823.706190144] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433824.706822833] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+# restarted 20:23:55 with tightened colours (purple H>=112 S>=100, orange S>=100, min_fraction 0.25), period 0.5
+[INFO] [1796433837.400411758] [vision_adapter]: vision_adapter ready: detector chess_brain.tag_color_detector:detect; output occupancy; images from 'chessbot/camera/image'; detecting every 0.5s and on request
+[WARN] [1796433837.436950422] [vision_adapter]: detection requested (periodic) but no camera image has arrived yet
+[WARN] [1796433837.987326883] [vision_adapter]: detection requested (periodic) but no camera image has arrived yet
+[WARN] [1796433838.487502296] [vision_adapter]: detection requested (periodic) but no camera image has arrived yet
+[INFO] [1796433839.138194992] [vision_adapter]: detected_occupancy (first_image): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433839.437296223] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433839.937352434] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433840.487220842] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433841.037240192] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433841.537279175] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433842.087217335] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433842.637235554] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433843.187262105] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433843.687280641] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433844.237211503] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433844.787273266] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433845.287245128] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433845.787438307] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433846.337745902] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[WARN] [1796433846.787589903] [vision_adapter]: no detection published (periodic): detector returned None (board not readable)
+[INFO] [1796433847.338207282] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433847.887575359] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433848.387384508] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433848.936586089] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433849.437706653] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433849.987442615] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433850.487286782] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433851.036685030] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433851.587248877] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433852.137449217] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433852.636608677] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433853.187230137] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433853.687208031] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433854.237239876] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433854.736833174] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433855.286925520] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433855.787234626] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433856.337277980] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433856.837309704] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433857.387290058] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433857.937315375] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433858.437276305] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433858.987329786] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433859.536912077] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433860.087607013] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433860.637799773] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[WARN] [1796433861.186898579] [vision_adapter]: no detection published (periodic): detector returned None (board not readable)
+[INFO] [1796433861.687328412] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433862.187401894] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433862.688051464] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433863.186673095] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433863.737324294] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433864.287864393] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433864.837812339] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433865.336976703] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433865.887852500] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[WARN] [1796433866.387607390] [vision_adapter]: no detection published (periodic): detector returned None (board not readable)
+[INFO] [1796433866.886977860] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433867.436933218] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433867.987289628] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433868.487351289] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433869.037283316] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433869.537312829] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433870.087296357] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433870.587369037] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433871.136983441] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433871.686897296] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433872.237280181] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433872.737239084] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433873.287233081] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433873.787297036] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[WARN] [1796433874.337136399] [vision_adapter]: no detection published (periodic): detector returned None (board not readable)
+[INFO] [1796433874.887271445] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433875.436976965] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[WARN] [1796433875.987856119] [vision_adapter]: no detection published (periodic): detector returned None (board not readable)
+[INFO] [1796433876.537300161] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433877.087309030] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433877.637349192] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433878.137527648] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433878.688115973] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433879.187863767] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433879.737263478] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433880.237267353] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433880.787356455] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433881.337819987] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433881.887297747] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433882.387350428] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[WARN] [1796433882.937047578] [vision_adapter]: no detection published (periodic): detector returned None (board not readable)
+[INFO] [1796433883.487367448] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433884.036965162] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433884.587047606] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433885.137377562] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433885.687405652] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433886.187286599] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433886.737270829] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433887.286513792] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433887.787311221] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433888.336994828] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433888.887056258] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433889.437340755] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433889.987389121] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433890.536548686] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433891.037332725] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433891.587378694] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433892.136783672] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433892.637306932] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433893.136928613] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[WARN] [1796433893.687732486] [vision_adapter]: no detection published (periodic): detector returned None (board not readable)
+[INFO] [1796433894.237276100] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433894.787818747] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433895.286393817] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433895.787425075] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433896.337073321] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433896.837385557] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433897.337212497] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433897.887281644] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433898.387329527] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433898.937250877] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433899.487404266] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433899.986303629] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433900.536414760] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433901.086885760] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433901.637213440] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433902.187329923] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433902.687309408] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433903.187421012] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433903.687374691] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433904.238254439] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433904.787357273] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[WARN] [1796433905.287600598] [vision_adapter]: no detection published (periodic): detector returned None (board not readable)
+[INFO] [1796433905.836277325] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433906.387222260] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433906.887270202] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433907.387492055] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433907.937321184] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433908.437209751] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433908.937254462] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433909.437273898] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433909.987798604] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433910.487071430] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433910.987726330] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433911.538062905] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433912.036233756] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[WARN] [1796433912.536192820] [vision_adapter]: no detection published (periodic): detector returned None (board not readable)
+[INFO] [1796433913.036220152] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433913.586412003] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433914.137310984] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433914.687349476] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433915.237228138] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433915.737223242] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433916.237286588] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433916.787001995] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433917.286887657] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433917.786927079] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433918.336225177] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433918.886598655] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433919.437366056] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433919.887171632] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433920.487340276] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433920.986498450] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433921.537016202] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433922.036236349] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433922.586314860] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433923.136835424] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433923.637212436] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433924.136557689] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433924.636206876] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433925.237376419] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433925.787435584] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433926.336440847] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433926.887739198] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433927.437367640] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433927.987378580] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433928.537341346] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433929.087366364] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[WARN] [1796433929.637151289] [vision_adapter]: no detection published (periodic): detector returned None (board not readable)
+[INFO] [1796433930.136530758] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433930.686826032] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433931.187345355] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433931.687310768] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433932.236458439] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433932.787377157] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433933.337383576] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433933.886699343] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433934.387155568] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433934.936472082] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433935.437255909] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433935.986573298] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433936.487510815] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433937.036493585] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433937.587373830] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433938.138153018] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433938.637381238] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433939.187954782] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433939.736751395] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433940.237389072] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433940.787241347] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433941.287392699] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433941.837252477] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433942.387310883] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433942.937322680] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433943.437283679] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433943.987418211] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433944.537246132] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433945.087207166] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433945.637359481] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433946.137314436] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433946.686653646] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433947.237248566] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[WARN] [1796433947.737176190] [vision_adapter]: no detection published (periodic): detector returned None (board not readable)
+[INFO] [1796433948.287045844] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433948.837245905] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433949.387413535] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433949.887372861] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433950.437330700] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433950.987657381] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433951.487331402] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433952.037311382] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433952.587360597] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433953.087294537] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433953.586410158] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433954.138138749] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433954.687216587] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433955.187166416] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433955.687305390] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433956.187187944] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433956.736488833] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433957.287326726] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433957.837238710] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433958.337292417] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433958.837252812] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433959.387509794] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433959.887349779] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433960.437398843] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433960.938099264] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433961.437309642] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433961.986830103] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433962.486810352] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433963.037409411] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433963.536583777] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433964.087029111] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433964.587986954] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433965.137251276] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433965.686333589] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8
+[INFO] [1796433966.187637493] [vision_adapter]: detected_occupancy (periodic): 32 squares: a1 a2 a7 a8 b1 b2 b7 b8 c1 c2 c7 c8 d1 d2 d7 d8 e1 e2 e7 e8 f1 f2 f7 f8 g1 g2 g7 g8 h1 h2 h7 h8

@@ -1,0 +1,9 @@
+Step 0 - repository, container, build (no arm involved). 2026-12-04.
+The PC had been reset after a power-off: no repository, no records, no container.
+- gh auth login (David, his own account); gh repo clone ericwhlu/chessbot /home/labuser/chessbot; git switch feature/integration -> c074d04, clean, level with origin.
+- origin/real-arm-session-2026-12-01 = 5e5fd52 (rewritten). Its evidence folder extracted with git archive into ~/chess_real_arm_2026-12-01/ (31 files). Webcam frames of 2026-12-01 were never committed: lost.
+- Container chess started by David (course command). /tmp/chess_env.sh = entrypoint's four source lines + /chessbot/ros2_ws/install/setup.bash if present.
+- setup_deps.sh exit 0 (stockfish, python-chess 1.11.2 for /usr/bin/python3); colcon build --symlink-install --packages-select chess_brain: finished; build dirs chowned to the host user.
+- Checks: 7 executables listed; /usr/bin/python3 imports chess, chess_brain.kinova_arm, pymoveit2; arm_adapter_node shebang /usr/bin/python3.
+- ROBOT_IP: not set on the host shell; set in the container's /root/.bashrc (login shells).
+No ROS node was started; the arm was not involved.

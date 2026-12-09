@@ -2,7 +2,7 @@
 
 Owner: David Zeng · Role: chess rules, Stockfish integration, game-state tracking, robot move selection
 Repo: `ericwhlu/chessbot` · Stack: ROS 2 Jazzy + Gazebo Harmonic, Kinova arm, Docker image `mems-robotics-toolkit:kinova-jazzy-latest`
-Status: **v0.4 — 2026-11-14**. v0.2 was revised after three plan reviews (§11); v0.3 records what changed while implementing the node (§12); v0.4 adds the simulator and operator tools (§13).
+Status: **v0.5 — 2026-11-17**. v0.2 was revised after three plan reviews (§11); v0.3 records what changed while implementing the node (§12); v0.4 adds the simulator and operator tools (§13); v0.5 adds the vision and arm adapters (§14).
 
 ---
 
@@ -333,3 +333,34 @@ Neither the detector nor the arm pipeline is in the repository yet, so Objective
 | 5 | `outcome_of(board)` shared by the brain and the simulator | One draw policy in one place |
 
 Still open for Objective 3: the detector as a ROS 2 node on a Gazebo camera topic, honouring `detect_request`.
+
+## 14. Adapters: plug-in points for the detector and the arm (v0.5, 2026-11-17)
+
+Still no vision or arm code in the repository. To make integration a matter of supplying one function each, the glue on both sides is now written and tested:
+
+| # | Addition | What a teammate has to supply |
+|---|---|---|
+| 1 | `vision_adapter_node` (+ `vision_adapter.py`): subscribes to the camera (`sensor_msgs/Image`), answers every `detect_request` by running the detector once on the latest frame, publishes `detected_fen`; optional continuous mode; never blocks ROS (worker thread); publishes nothing when there is no fresh image or the board is unreadable | `detect(image_bgr) -> placement FEN or None`, named by `-p detector:=package.module:function` |
+| 2 | `arm_adapter_node` (+ `arm_adapter.py`): subscribes to `arm_actions`, validates the whole command before any motion, resolves squares / `DISCARD` / `SPARE_Q_*` to world coordinates, calls the executor once per action, replies on `arm_done` with `failed_action_index` and a reason on failure; a newer command replaces one that has not started; repeated ids are ignored | `pick_and_place(pick_xyz, place_xyz, info)`, named by `-p executor:=package.module:function`. Without it the node runs dry (logs coordinates, waits, reports ok) |
+| 3 | `board_frame.py`: square → metres per `docs/board_setup.md`, board pose in the world (`board_x`, `board_y`, `board_yaw_deg`), discard slots and spare-queen positions in the board frame | the measured board pose |
+| 4 | `robot.launch.py`: brain + both adapters | - |
+
+Verified so far: unit tests for the geometry, command execution and image conversion; all three nodes run together through an in-process stand-in for rclpy with two plug-in functions acting on a shared fake table (60 plies, the brain's own `detect_request` after each robot move answered by the vision adapter). Not yet verified: the adapters on real ROS 2, a real camera topic, a real arm.
+
+
+## 15. Target platform fixed: the course's Kinova Gen3 Lite through MoveIt (v0.6, 2026-11-25)
+
+The final demo runs on the arm used in Lab 6 and the midterm (Kinova Gen3 Lite, 6 joints, its own two-finger gripper), driven through ROS 2 + MoveIt (`pymoveit2`) in the course container; Gazebo first, then the same code on the real arm. The MuJoCo simulation on `feature/mujoco-vision` models a different arm (7-joint Gen3 + Robotiq 2F-85) with its own IK and no ROS, so its motion code does not transfer; its vision ideas (AprilTag board localisation, piece detection) do.
+
+| # | Addition | Notes |
+|---|---|---|
+| 1 | `kinova_executor.py`: `pick_and_place` for `arm_adapter_node`, the Lab 6 top-down sequence with heights derived from the board surface | pure logic, tested with a simulated arm that flags unsafe actions |
+| 2 | `kinova_arm.py`: the ROS node behind it (MoveIt2 + gripper + finger reading), adapted from the course's Lab 6 helpers; every motion speed-limited (0.2 max outside simulation unless the `max_speed` parameter sets another limit), straight lines planned completely and collision-checked, plan/execution timeouts | needs the course container |
+| 3 | `reach_check`: MoveIt IK for all 64 squares, the discard column and the spare queens at the carrying and gripping heights | decides where the board can stand |
+| 4 | `arm_adapter_node`: optional `prepare` and `operator` hooks of the executor; `PlacedButFailed` so a discard slot filled by a failed action is not reused; `offboard_drop` for captured pieces standing on the table | brings the arm to WORK before the first move; `retry` tells the arm its gripper was emptied |
+
+Independent review of the first draft (2026-11-25) found four problems that mattered on a real arm; all are fixed and covered by tests: (1) a piece left in the gripper after a failure could be dropped by the next command; (2) finger commands were never verified; (3) nothing stopped a wrong `surface_z` from sending the fingers into the table; (4) after a failed descent the arm could move sideways from among the pieces. The invariants are now: sideways only at the carrying height, the gripper opens only at the gripping height, a gripped piece ends on its target, back on its square, or in the closed gripper with all further moves refused.
+
+chess_brain itself is unchanged. Run in Gazebo on 2026-11-26 with the Lab 6 blocks as stand-in pieces (`docs/evidence/2026-11-26_gazebo_executor_moves.txt`); the reach check there says the 400 mm board does not fit (`docs/evidence/2026-11-25_gazebo_reach_check_50mm.txt`). Not yet verified: chess pieces, the real arm.
+
+Open physical questions the code cannot answer: (a) can a top-down Gen3 Lite reach all of a 400 mm board (run `reach_check`); (b) do the open fingers fit between pieces on 50 mm squares (`open_position`); (c) where the camera is mounted at the lab station and whether the parked arm hides the board.

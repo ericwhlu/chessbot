@@ -1,0 +1,28 @@
+# Step 11, game, David as the vision. Started 2026-12-04 20:02:17 after David's instruction ('我们先用A来下').
+# $ ros2 launch chess_brain robot.launch.py executor:=chess_brain.kinova_executor:pick_and_place square_size:=0.04 board_x:=0.4774 board_y:=-0.16 board_yaw_deg:=90.0 surface_z:=-0.045 offboard_drop:=0.0 discard_x:=-0.05 discard_y:=0.14 open_position:=0.58 grip_gap:=0.029 grip_piece_radius:=0.010 missed_reading:=0.80 grip_height:=0.010 gripper_length:=0.168 grasp_check:=false
+[INFO] [launch]: All log files can be found below /root/.ros/log/2026-12-05-01-02-19-277026-gl-6-linux-2339
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [brain_node-1]: process started with pid [2380]
+[INFO] [vision_adapter_node-2]: process started with pid [2381]
+[INFO] [arm_adapter_node-3]: process started with pid [2382]
+[arm_adapter_node-3] [33m[WARN] [1796432539.682179830] [arm_adapter]: preparing the executor now: THE ARM MAY MOVE[0m
+[arm_adapter_node-3] [0m[INFO] [1796432539.686678171] [arm_adapter]: arm_adapter ready: executor chess_brain.kinova_executor:pick_and_place; a1 at (0.457, -0.140, -0.0450), h8 at (0.177, 0.140, -0.0450); grip direction: auto; looking at the board before moving: off[0m
+[vision_adapter_node-2] [0m[INFO] [1796432539.707726720] [vision_adapter]: vision_adapter ready: NO DETECTOR (set -p detector:=package.module:function); output fen; images from 'chessbot/camera/image'; detecting on request[0m
+[brain_node-1] [0m[INFO] [1796432539.875214803] [chess_brain]: chess_brain ready: engine=Stockfish 16 (/usr/games/stockfish), robot=black, stable_time=1s, allow_promotion=False, first arm_actions id=253901[0m
+[arm_adapter_node-3] [0m[INFO] [1796432539.905315010] [chess_kinova_arm]: kinova_executor: Settings(gripper_length=0.168, grip_height=0.01, travel_clearance=0.15, place_clearance=0.003, open_position=0.58, speed=0.2, slow_speed=0.1, max_speed=0.2, grasp_check=False, missed_reading=0.8, park='work', floor_z=-0.0627)[0m
+[brain_node-1] [0m[INFO] [1796432539.961206809] [chess_brain]: status: setup / setup waiting for a stable detection of the start position (or cmd: start)[0m
+[vision_adapter_node-2] [33m[WARN] [1796432539.991470588] [vision_adapter]: detection requested (setup) but no detector is configured[0m
+[arm_adapter_node-3] [0m[INFO] [1796432542.308414859] [chess_kinova_arm]: MoveIt is ready.[0m
+[arm_adapter_node-3] [0m[INFO] [1796432542.347237534] [chess_kinova_arm]: end_effector_link: this package's kinematics and MoveIt differ by 0.00 mm.[0m
+[arm_adapter_node-3] [0m[INFO] [1796432542.875059417] [chess_kinova_arm]: Added the table and mount to MoveIt's planning scene.[0m
+[arm_adapter_node-3] [0m[INFO] [1796432543.259499502] [chess_kinova_arm]: arm ready at the WORK pose[0m
+[arm_adapter_node-3] [0m[INFO] [1796432543.304237190] [arm_adapter]: executor prepared: the arm is ready[0m
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [arm_adapter_node-3]: sending signal 'SIGINT' to process[arm_adapter_node-3]
+[INFO] [vision_adapter_node-2]: sending signal 'SIGINT' to process[vision_adapter_node-2]
+[INFO] [brain_node-1]: sending signal 'SIGINT' to process[brain_node-1]
+[INFO] [vision_adapter_node-2]: process has finished cleanly [pid 2381]
+[INFO] [brain_node-1]: process has finished cleanly [pid 2380]
+[INFO] [launch]: process[brain_node-1] was required: shutting down launched system
+[INFO] [arm_adapter_node-3]: process has finished cleanly [pid 2382]
+# stopped 20:11:21 at David's instruction ('直接测相机吧'); no game was started (no start command arrived)

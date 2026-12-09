@@ -22,3 +22,5 @@ Use the world name printed between /world/ and /create. Replace the four base va
 The current v4 layout uses 40 mm squares. Use the [v4 true-size sheet](docs/Chessbot_480x320mm_True_Size.pdf) for this layout.
 
 For the historical 400 mm board with 50 mm squares, see [board setup and printer calibration](docs/board_setup.md#printing). Its original PDF is for true 100% printing. A printer-specific V2 compensation PDF is also available; print and measure its test page before assembling that board.
+
+[MuJoCo vision and contact-only pick-and-place demo](chessbot_sim/README.md)

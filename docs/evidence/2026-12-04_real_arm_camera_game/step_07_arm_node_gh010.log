@@ -1,0 +1,18 @@
+# grip_height 0.010 (David: 'grip 12 mm lower' after ids 3-4 at 0.022). Started 2026-12-04 19:51:09 after David's go.
+# $ ros2 run chess_brain arm_adapter_node --ros-args -p executor:=chess_brain.kinova_executor:pick_and_place -p square_size:=0.04 -p board_x:=0.4774 -p board_y:=-0.16 -p board_yaw_deg:=90.0 -p offboard_drop:=0.0 -p discard_x:=-0.05 -p discard_y:=0.14 -p surface_z:=-0.045 -p open_position:=0.58 -p grip_gap:=0.029 -p grip_piece_radius:=0.010 -p missed_reading:=0.80 -p grip_height:=0.010 -p gripper_length:=0.168 -p grasp_check:=false
+[WARN] [1796431870.946139073] [arm_adapter]: preparing the executor now: THE ARM MAY MOVE
+[INFO] [1796431870.952323764] [arm_adapter]: arm_adapter ready: executor chess_brain.kinova_executor:pick_and_place; a1 at (0.457, -0.140, -0.0450), h8 at (0.177, 0.140, -0.0450); grip direction: auto; looking at the board before moving: off
+[INFO] [1796431871.408803950] [chess_kinova_arm]: kinova_executor: Settings(gripper_length=0.168, grip_height=0.01, travel_clearance=0.15, place_clearance=0.003, open_position=0.58, speed=0.2, slow_speed=0.1, max_speed=0.2, grasp_check=False, missed_reading=0.8, park='work', floor_z=-0.0627)
+[INFO] [1796431874.444447767] [chess_kinova_arm]: MoveIt is ready.
+[INFO] [1796431874.461871862] [chess_kinova_arm]: end_effector_link: this package's kinematics and MoveIt differ by 0.00 mm.
+[INFO] [1796431874.984483130] [chess_kinova_arm]: Added the table and mount to MoveIt's planning scene.
+[INFO] [1796431875.347724153] [chess_kinova_arm]: arm ready at the WORK pose
+[INFO] [1796431875.353789393] [arm_adapter]: executor prepared: the arm is ready
+[INFO] [1796431957.841014510] [arm_adapter]: arm_actions: id 5 move test (1 action(s))
+[INFO] [1796431957.869148722] [chess_kinova_arm]: action 1/1: d5 (0.297, -0.020) -> d4 (0.337, -0.020); fingers open along 90 deg at the pick, 90 deg at the place
+[INFO] [1796431972.423818543] [chess_kinova_arm]: d5: fingers closed at 0.80
+[INFO] [1796432002.144297687] [arm_adapter]: arm_done: id 5 ok
+[INFO] [1796432087.391315313] [arm_adapter]: arm_actions: id 6 move test (1 action(s))
+[INFO] [1796432087.436328209] [chess_kinova_arm]: action 1/1: d4 (0.337, -0.020) -> d5 (0.297, -0.020); fingers open along 90 deg at the pick, 90 deg at the place
+[INFO] [1796432102.726788613] [chess_kinova_arm]: d4: fingers closed at 0.80
+[INFO] [1796432131.710789453] [arm_adapter]: arm_done: id 6 ok
